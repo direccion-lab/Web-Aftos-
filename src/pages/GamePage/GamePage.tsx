@@ -1,4 +1,4 @@
-import gameCover from '@assets/game.png'
+import gameCover from '@assets/game-cover.webp'
 import ANIMATICA from '@assets/trailer.mp4'
 import { GameCard, type GameData } from '@features/index'
 import { useState } from 'react'
