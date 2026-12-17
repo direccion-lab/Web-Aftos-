@@ -19,19 +19,29 @@ let memory: CookieConsent | null = null
 const isConsent = (value: unknown): value is CookieConsent =>
   value === 'accepted' || value === 'rejected'
 
-export const getCookieConsent = (): CookieConsent | null => {
+// null: no hay elección guardada (o caducó); undefined: el navegador no deja leer
+const readStored = (): CookieConsent | null | undefined => {
+  let raw: string | null
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) {
-      const { value, date } = JSON.parse(raw)
-      if (isConsent(value) && typeof date === 'number' && Date.now() - date < MAX_AGE_MS) {
-        return value
-      }
+    raw = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return undefined
+  }
+  if (!raw) return null
+  try {
+    const { value, date } = JSON.parse(raw)
+    if (isConsent(value) && typeof date === 'number' && Date.now() - date < MAX_AGE_MS) {
+      return value
     }
   } catch {
-    // sin acceso al almacenamiento: se usa la copia en memoria
+    // valor estropeado: se vuelve a preguntar
   }
-  return memory
+  return null
+}
+
+export const getCookieConsent = (): CookieConsent | null => {
+  const stored = readStored()
+  return stored === undefined ? memory : stored
 }
 
 export const setCookieConsent = (value: CookieConsent) => {
