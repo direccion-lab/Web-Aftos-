@@ -14,7 +14,6 @@ const NAV_ITEMS: NavItem[] = [
   { type: 'section', labelKey: TRANSLATION.NAV.GAMES, sectionId: SECTION_IDS.GAMES },
   { type: 'section', labelKey: TRANSLATION.NAV.ABOUT, sectionId: SECTION_IDS.ABOUT },
   { type: 'section', labelKey: TRANSLATION.NAV.CONTACT, sectionId: SECTION_IDS.CONTACT },
-  { type: 'route', labelKey: TRANSLATION.NAV.STORE, path: ROUTES.STORE },
 ]
 
 const scrollToSection = (sectionId: string) => {

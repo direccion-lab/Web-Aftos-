@@ -1,10 +1,9 @@
 import INSTRAGRAM from '@assets/instagram.png'
 import LINKEDIN from '@assets/linkedin.png'
 import STEAM from '@assets/steam.png'
-import TIKTOK from '@assets/tik-tok.png'
-import TWITTER from '@assets/x.png'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { openCookieSettings } from '@/components/CookieBanner/cookieConsent'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { ROUTES, SECTION_IDS } from '@/router/Routes.type'
 import * as S from './Footer.styled'
@@ -49,20 +48,6 @@ export const Footer = () => {
                 <img src={INSTRAGRAM} alt="x" />
               </S.SocialLink>
               <S.SocialLink
-                href="https://x.com/Aftos_Studio"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={TWITTER} alt="twitter" />
-              </S.SocialLink>
-              <S.SocialLink
-                href="https://www.tiktok.com/@aftos_studio"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={TIKTOK} alt="tiktok" />
-              </S.SocialLink>
-              <S.SocialLink
                 href="https://www.linkedin.com/company/aftos-studio/?originalSubdomain=es"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -93,9 +78,6 @@ export const Footer = () => {
             <S.FooterLink onClick={() => handleSectionClick(SECTION_IDS.ABOUT)}>
               {t(TRANSLATION.NAV.ABOUT)}
             </S.FooterLink>
-            <S.FooterLink onClick={() => navigate(ROUTES.STORE)}>
-              {t(TRANSLATION.FOOTER.LINK_STORE)}
-            </S.FooterLink>
           </S.LinkColumn>
 
           <S.LinkColumn>
@@ -121,6 +103,9 @@ export const Footer = () => {
             </S.ColumnTitle>
             <S.FooterLink onClick={() => handleSectionClick(SECTION_IDS.CONTACT)}>
               {t(TRANSLATION.NAV.CONTACT)}
+            </S.FooterLink>
+            <S.FooterLink onClick={openCookieSettings}>
+              {t(TRANSLATION.FOOTER.LINK_COOKIES)}
             </S.FooterLink>
           </S.LinkColumn>
         </S.FooterTop>

@@ -10,14 +10,11 @@
     "games": "Games",
     "about": "About",
     "contact": "Contact",
-    "donate": "Donate",
-    "store": "Store"
+    "donate": "Donate"
   },
   "home": {
     "slide1Title": "Afesis, the Four Steps",
     "slide1Desc": "Discover the village of Valdejara in this interactive story full of suspense. Christian tradition comes alive in our story. Investigate the wounds of our characters' past, face the shadows that threaten faith and feel the weight of every choice.",
-    "slide2Title": "Check us out",
-    "slide2Desc": "Help us make this project possible by joining the villagers of Valdejara in this adventure",
     "slide3Title": "Join our Discord community",
     "slide3Desc": "Join for devlogs, testing, opportunities, and more",
     "slide4Title": "Aftos Studio",
@@ -101,30 +98,18 @@
     "member1Name": "Javier Pardo de Santayana del Río",
     "member1Role": "Project Director",
     "member1Bio": "\"Not all those who wander are lost, nor is all that glitters gold.\"",
-    "member2Name": "Alex García",
-    "member2Role": "Producer",
-    "member2Bio": "\"Turn your life on the flip of this coin\"",
     "member3Name": "Julia García",
     "member3Role": "Art Lead",
     "member3Bio": "\"Just keep swimming, just keep swimming, swimming, swimming!\"",
     "member4Name": "Daniel Serrano",
     "member4Role": "Digital Artist",
     "member4Bio": "\"Palea jacta est\"",
-    "member5Name": "Claudia López-Rubio",
-    "member5Role": "Junior Artist",
-    "member5Bio": "\"I accept bribes in the form of bollicaos and Adobe licenses\"",
     "member6Name": "Iván Manjón",
     "member6Role": "Programmer",
     "member6Bio": "\"Master in the arts of infomancy.\"",
-    "member7Name": "Gonzalo Pérez",
-    "member7Role": "Designer",
-    "member7Bio": "\"If we believe in others, we will make our dreams come true.\"",
     "member8Name": "Fernando de la Sota",
     "member8Role": "Human Resources",
-    "member8Bio": "\"I don't just hire you... I also approve your vacations\"",
-    "member9Name": "Andrea Bremes",
-    "member9Role": "Marketing",
-    "member9Bio": "\"Cádiz courage and a keen eye for marketing that makes you say 'ayyy how beautifulll', picha.\""
+    "member8Bio": "\"I don't just hire you... I also approve your vacations\""
   },
   "donations": {
     "eyebrow": "Support Us",
@@ -209,15 +194,16 @@
     "success": "Message sent successfully! We'll get back to you soon.",
     "error": "Something went wrong. Please try again or contact us directly by email."
   },
-  "store": {
-    "pageTitle": "Store",
-    "subtitle": "Our official merch and game keys will be available here soon. Stay tuned!",
-    "comingSoon": "Coming Soon"
-  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
     "button": "Back to Home"
+  },
+  "cookies": {
+    "title": "This cookie needs your approval.",
+    "text": "Can we count how many people stop by?",
+    "accept": "Yum, I accept",
+    "reject": "No, thanks"
   },
   "footer": {
     "description": "Independent video game development studio. We create experiences that inspire and connect players worldwide.",
@@ -226,7 +212,7 @@
     "colContact": "Contact",
     "linkTeam": "Team",
     "linkSponsors": "Sponsors",
-    "linkStore": "Store",
+    "linkCookies": "Cookie settings",
     "copyright": "\u00a9 2026 Aftos Studio. All rights reserved.",
     "madeWith": "Made with"
   }
