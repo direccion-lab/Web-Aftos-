@@ -1,5 +1,4 @@
 import DiscordBg from '@assets/Discordx2.png'
-import kickstarter from '@assets/KickStarterx2.png'
 import trailer2 from '@assets/video-2.mp4'
 import { HeroCarousel, type HeroSlide } from '@features/index'
 import trailerVideo from '@/assets/trailer.mp4'
@@ -50,13 +49,6 @@ export const HomePage = () => {
       backgroundVideo: trailer2,
       titleKey: TRANSLATION.HOME.SLIDE_4_TITLE,
       descriptionKey: TRANSLATION.HOME.SLIDE_4_DESC,
-    },
-    {
-      id: 'game-2',
-      backgroundImage: kickstarter,
-      logoImage: '',
-      titleKey: TRANSLATION.HOME.SLIDE_2_TITLE,
-      descriptionKey: TRANSLATION.HOME.SLIDE_2_DESC,
     },
     {
       id: 'game-3',

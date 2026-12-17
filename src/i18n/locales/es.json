@@ -10,14 +10,11 @@
     "games": "Juegos",
     "about": "Nosotros",
     "contact": "Contacto",
-    "donate": "Donaciones",
-    "store": "Tienda"
+    "donate": "Donaciones"
   },
   "home": {
     "slide1Title": "Afesis, los Cuatro Peldaños",
     "slide1Desc": "Descubre el pueblo de Valdejara en esta historia interactiva llena de suspense. La tradición cristiana cobra vida en nuestra historia. Investiga las heridas del pasado de nuestros personajes, enfréntate a las sombras que amenazan la fe y siente el peso de cada elección.",
-    "slide2Title": "Échanos un vistazo",
-    "slide2Desc": "Ayúdanos a hacer posible este proyecto uniéndote a los habitantes de Valdejara en esta aventura.",
     "slide3Title": "Únete a nuestra comunidad de Discord.",
     "slide3Desc": "Únete para seguir nuestros blogs de desarrollo, testeo, oportunidades y mucho más.",
     "slide4Title": "Aftos Studio",
@@ -101,30 +98,18 @@
     "member1Name": "Javier Pardo de Santayana del Río",
     "member1Role": "Director del Proyecto",
     "member1Bio": "\"No es oro todo lo que reluce ni toda la gente errante anda perdida.\"",
-    "member2Name": "Alex García",
-    "member2Role": "Productora",
-    "member2Bio": "\"Turn your life on the flip of this coin\"",
     "member3Name": "Julia García",
     "member3Role": "Lead de Arte",
     "member3Bio": "\"Sigue nadando, sigue nadando, nadando, nadando!\"",
     "member4Name": "Daniel Serrano",
     "member4Role": "Artista Digital",
     "member4Bio": "\"Palea jacta est\"",
-    "member5Name": "Claudia López-Rubio",
-    "member5Role": "Artista Junior",
-    "member5Bio": "\"Acepto sobornos en forma de bollicaos y licencias de Adobe\"",
     "member6Name": "Iván Manjón",
     "member6Role": "Programador",
     "member6Bio": "\"Maestro en las artes de la infomancia.\"",
-    "member7Name": "Gonzalo Pérez",
-    "member7Role": "Diseñador",
-    "member7Bio": "\"Si creemos en los demas haremos nuestros sueños realidad.\"",
     "member8Name": "Fernando de la Sota",
     "member8Role": "Recursos Humanos",
-    "member8Bio": "\"No solo te contrato... También te apruebo las vacaciones\"",
-    "member9Name": "Andrea Bremes",
-    "member9Role": "Marketing",
-    "member9Bio": "\"Coraje gaditano y la visión bien puesta en el marketing que hace decir 'ayyy qué bonitooo', picha.\""
+    "member8Bio": "\"No solo te contrato... También te apruebo las vacaciones\""
   },
   "donations": {
     "eyebrow": "Apóyanos",
@@ -209,11 +194,6 @@
     "success": "¡Mensaje enviado correctamente! Te responderemos lo antes posible.",
     "error": "Algo salió mal. Inténtalo de nuevo o contáctanos directamente por email."
   },
-  "store": {
-    "pageTitle": "Tienda",
-    "subtitle": "Nuestro merch oficial y claves de juegos estarán disponibles aquí pronto. ¡Estén atentos!",
-    "comingSoon": "Próximamente"
-  },
   "notFound": {
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o ha sido movida. Vamos a llevarte de vuelta al inicio.",
@@ -226,7 +206,6 @@
     "colContact": "Contacto",
     "linkTeam": "Equipo",
     "linkSponsors": "Sponsors",
-    "linkStore": "Tienda",
     "copyright": "© 2026 Aftos Studio. Todos los derechos reservados.",
     "madeWith": "Hecho con"
   }
