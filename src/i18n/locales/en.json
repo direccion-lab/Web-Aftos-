@@ -199,6 +199,12 @@
     "description": "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
     "button": "Back to Home"
   },
+  "cookies": {
+    "title": "This cookie needs your approval.",
+    "text": "Can we count how many people stop by?",
+    "accept": "Yum, I accept",
+    "reject": "No, thanks"
+  },
   "footer": {
     "description": "Independent video game development studio. We create experiences that inspire and connect players worldwide.",
     "colNavigation": "Navigation",
@@ -206,6 +212,7 @@
     "colContact": "Contact",
     "linkTeam": "Team",
     "linkSponsors": "Sponsors",
+    "linkCookies": "Cookie settings",
     "copyright": "\u00a9 2026 Aftos Studio. All rights reserved.",
     "madeWith": "Made with"
   }

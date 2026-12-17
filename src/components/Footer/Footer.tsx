@@ -3,6 +3,7 @@ import LINKEDIN from '@assets/linkedin.png'
 import STEAM from '@assets/steam.png'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { openCookieSettings } from '@/components/CookieBanner/cookieConsent'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { ROUTES, SECTION_IDS } from '@/router/Routes.type'
 import * as S from './Footer.styled'
@@ -102,6 +103,9 @@ export const Footer = () => {
             </S.ColumnTitle>
             <S.FooterLink onClick={() => handleSectionClick(SECTION_IDS.CONTACT)}>
               {t(TRANSLATION.NAV.CONTACT)}
+            </S.FooterLink>
+            <S.FooterLink onClick={openCookieSettings}>
+              {t(TRANSLATION.FOOTER.LINK_COOKIES)}
             </S.FooterLink>
           </S.LinkColumn>
         </S.FooterTop>

@@ -10,6 +10,7 @@ const BASE_KEY_NAMES = {
   DONATIONS: 'donations',
   CONTACT: 'contact',
   NOT_FOUND: 'notFound',
+  COOKIES: 'cookies',
   FOOTER: 'footer',
   GAME_MODAL: 'gameModal',
 } as const
@@ -231,6 +232,12 @@ export const TRANSLATION = {
     DESCRIPTION: 'description',
     BUTTON: 'button',
   }),
+  COOKIES: generateTranslationKeys(BASE_KEYS.COOKIES, {
+    TITLE: 'title',
+    TEXT: 'text',
+    ACCEPT: 'accept',
+    REJECT: 'reject',
+  }),
   FOOTER: generateTranslationKeys(BASE_KEYS.FOOTER, {
     DESCRIPTION: 'description',
     COL_NAVIGATION: 'colNavigation',
@@ -238,6 +245,7 @@ export const TRANSLATION = {
     COL_CONTACT: 'colContact',
     LINK_TEAM: 'linkTeam',
     LINK_SPONSORS: 'linkSponsors',
+    LINK_COOKIES: 'linkCookies',
     COPYRIGHT: 'copyright',
     MADE_WITH: 'madeWith',
   }),

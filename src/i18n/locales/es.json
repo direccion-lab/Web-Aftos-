@@ -199,6 +199,12 @@
     "description": "La página que buscas no existe o ha sido movida. Vamos a llevarte de vuelta al inicio.",
     "button": "Volver al Inicio"
   },
+  "cookies": {
+    "title": "Esta galleta necesita tu aprobación.",
+    "text": "¿Nos dejas contar cuántas personas pasan por aquí?",
+    "accept": "Ñam, acepto",
+    "reject": "No, gracias"
+  },
   "footer": {
     "description": "Estudio independiente de desarrollo de videojuegos. Creamos experiencias que inspiran y conectan a jugadores de todo el mundo.",
     "colNavigation": "Navegación",
@@ -206,6 +212,7 @@
     "colContact": "Contacto",
     "linkTeam": "Equipo",
     "linkSponsors": "Sponsors",
+    "linkCookies": "Configurar cookies",
     "copyright": "© 2026 Aftos Studio. Todos los derechos reservados.",
     "madeWith": "Hecho con"
   }

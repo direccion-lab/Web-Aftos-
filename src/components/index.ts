@@ -1,3 +1,4 @@
+export { CookieBanner } from './CookieBanner/CookieBanner'
 export { CTABanner } from './CTABanner/CTABanner'
 export { DonationBanner } from './DonationBanner/DonationBanner'
 export { Footer } from './Footer/Footer'
