@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { Flag, type FlagCode } from '@/components/Flag/Flag'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { ROUTES, SECTION_IDS } from '@/router/Routes.type'
 import * as S from './Navbar.styled'
@@ -13,11 +14,11 @@ const NAV_ITEMS = [
   { labelKey: TRANSLATION.NAV.CONTACT, sectionId: SECTION_IDS.CONTACT },
 ]
 
-// Cada idioma se muestra con su propio nombre
-const LANGUAGES = [
-  { code: 'es', label: 'Español' },
-  { code: 'en', label: 'English' },
-  { code: 'ru', label: 'Русский' },
+// Cada idioma se muestra con su propio nombre y su bandera
+const LANGUAGES: { code: string; label: string; flag: FlagCode }[] = [
+  { code: 'es', label: 'Español', flag: 'es' },
+  { code: 'en', label: 'English', flag: 'gb' },
+  { code: 'ru', label: 'Русский', flag: 'ru' },
 ]
 
 const scrollToSection = (sectionId: string) => {
@@ -96,6 +97,7 @@ export const Navbar = () => {
               aria-expanded={langOpen}
               onClick={() => setLangOpen((open) => !open)}
             >
+              <Flag code={current.flag} />
               {current.label}
             </S.LangButton>
             {langOpen && (
@@ -108,6 +110,7 @@ export const Navbar = () => {
                     aria-pressed={lang.code === current.code}
                     onClick={() => chooseLanguage(lang.code)}
                   >
+                    <Flag code={lang.flag} />
                     {lang.label}
                   </S.LangOption>
                 ))}

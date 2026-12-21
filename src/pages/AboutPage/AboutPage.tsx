@@ -31,16 +31,22 @@ const paragraphs = (text: string) =>
     .map((part) => part.trim())
     .filter(Boolean)
 
+type Layer = PillarId | 'none'
+
+// Todas las variantes se apilan en el mismo hueco: la zona mide lo que la más
+// alta, así nada de debajo se mueve al abrir o cerrar un banner.
+const LAYERS: Layer[] = ['none', 'mission', 'values', 'vision']
+
 export const AboutPage = () => {
   const { t } = useTranslation()
   const [open, setOpen] = useState<PillarId | null>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const closeRefs = useRef<Partial<Record<PillarId, HTMLButtonElement | null>>>({})
   const wordRefs = useRef<Partial<Record<PillarId, HTMLButtonElement | null>>>({})
   const lastOpened = useRef<PillarId | null>(null)
 
   // Al abrir, el foco va a la X; al cerrar, vuelve a la palabra
   useEffect(() => {
-    if (open) closeRef.current?.focus()
+    if (open) closeRefs.current[open]?.focus()
     else if (lastOpened.current) wordRefs.current[lastOpened.current]?.focus()
   }, [open])
 
@@ -53,9 +59,11 @@ export const AboutPage = () => {
     if (event.key === 'Escape') setOpen(null)
   }
 
-  const closeButton = (
+  const closeButton = (id: PillarId) => (
     <S.CloseButton
-      ref={closeRef}
+      ref={(el) => {
+        closeRefs.current[id] = el
+      }}
       type="button"
       aria-label={t(TRANSLATION.ABOUT.CLOSE)}
       onClick={() => setOpen(null)}
@@ -64,19 +72,56 @@ export const AboutPage = () => {
     </S.CloseButton>
   )
 
-  const word = (id: PillarId, labelKey: string) => (
+  // En la fila cerrada, guardamos la palabra para devolverle el foco
+  const word = (pillar: (typeof PILLARS)[number], layer: Layer) => (
     <S.Word
-      key={id}
-      ref={(el) => {
-        wordRefs.current[id] = el
-      }}
+      key={pillar.id}
+      ref={
+        layer === 'none'
+          ? (el) => {
+              wordRefs.current[pillar.id] = el
+            }
+          : undefined
+      }
       type="button"
-      $accent={id === 'values'}
-      onClick={() => show(id)}
+      $accent={pillar.id === 'values'}
+      onClick={() => show(pillar.id)}
     >
-      {t(labelKey)}
+      {t(pillar.labelKey)}
     </S.Word>
   )
+
+  const renderLayer = (layer: Layer) => {
+    if (layer === 'values') {
+      return (
+        <S.Opened $wide role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
+          <S.ValuesGrid>
+            {VALUES.map((value) => (
+              <S.Box key={value.titleKey} $centered>
+                <S.BoxTitle>{t(value.titleKey)}</S.BoxTitle>
+                <S.BoxText>{t(value.descKey)}</S.BoxText>
+              </S.Box>
+            ))}
+          </S.ValuesGrid>
+          {closeButton('values')}
+        </S.Opened>
+      )
+    }
+    return PILLARS.map((pillar) =>
+      pillar.id !== 'values' && layer === pillar.id ? (
+        <S.Opened key={pillar.id} role="region" aria-label={t(pillar.labelKey)}>
+          <S.Box>
+            {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
+              <S.BoxText key={text}>{text}</S.BoxText>
+            ))}
+          </S.Box>
+          {closeButton(pillar.id)}
+        </S.Opened>
+      ) : (
+        word(pillar, layer)
+      )
+    )
+  }
 
   return (
     <S.Section>
@@ -90,39 +135,14 @@ export const AboutPage = () => {
       </S.Banner>
 
       <S.Pillars onKeyDown={onKeyDown}>
-        {open === 'values' ? (
-          <S.Opened
-            key="values"
-            $wide
-            role="region"
-            aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}
-          >
-            <S.ValuesGrid>
-              {VALUES.map((value) => (
-                <S.Box key={value.titleKey} $centered>
-                  <S.BoxTitle>{t(value.titleKey)}</S.BoxTitle>
-                  <S.BoxText>{t(value.descKey)}</S.BoxText>
-                </S.Box>
-              ))}
-            </S.ValuesGrid>
-            {closeButton}
-          </S.Opened>
-        ) : (
-          PILLARS.map((pillar) =>
-            pillar.id !== 'values' && open === pillar.id ? (
-              <S.Opened key={pillar.id} role="region" aria-label={t(pillar.labelKey)}>
-                <S.Box>
-                  {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
-                    <S.BoxText key={text}>{text}</S.BoxText>
-                  ))}
-                </S.Box>
-                {closeButton}
-              </S.Opened>
-            ) : (
-              word(pillar.id, pillar.labelKey)
-            )
+        {LAYERS.map((layer) => {
+          const active = (open ?? 'none') === layer
+          return (
+            <S.Layer key={layer} $active={active} aria-hidden={!active} inert={!active}>
+              {renderLayer(layer)}
+            </S.Layer>
           )
-        )}
+        })}
       </S.Pillars>
     </S.Section>
   )

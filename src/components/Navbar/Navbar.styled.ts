@@ -101,8 +101,11 @@ export const LangWrapper = styled.div`
 `
 
 export const LangButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 36px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   font-family: ${({ theme }) => theme.fonts.hand};
   font-size: 0.95rem;
   text-transform: uppercase;
@@ -138,6 +141,9 @@ export const LangMenu = styled.div`
 `
 
 export const LangOption = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
   padding: 8px 12px;
   font-family: ${({ theme }) => theme.fonts.hand};

@@ -1,4 +1,3 @@
-import { fadeIn } from '@theme/animations'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
@@ -7,23 +6,21 @@ export const Section = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 56px 16px 24px;
+  padding: 40px 0 24px;
 
   ${media.md} {
-    padding: 40px 12px 16px;
+    padding: 28px 0 16px;
   }
 `
 
-// Foto del equipo a todo lo ancho con la tarjeta amarilla encima
+// Foto del equipo a sangre (de borde a borde) con la tarjeta amarilla encima
 export const Banner = styled.div`
   position: relative;
   width: 100%;
-  max-width: 1880px;
-  min-height: clamp(380px, 33vw, 640px);
+  min-height: clamp(380px, 33vw, 680px);
   display: flex;
   justify-content: flex-end;
   padding-right: 20%;
-  border-radius: 40px;
   overflow: hidden;
 
   ${media.lg} {
@@ -34,7 +31,6 @@ export const Banner = styled.div`
     min-height: 0;
     flex-direction: column;
     padding-right: 0;
-    border-radius: 28px;
   }
 `
 
@@ -95,17 +91,33 @@ export const CardText = styled.p`
 export const Pillars = styled.div`
   width: 100%;
   max-width: 1160px;
-  min-height: 140px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 56px auto 24px;
+  padding: 0 16px;
+
+  ${media.md} {
+    margin: 36px auto 8px;
+    padding: 0 12px;
+  }
+`
+
+export const Layer = styled.div<{ $active: boolean }>`
+  grid-area: 1 / 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-top: 48px;
+  visibility: ${({ $active }) => ($active ? 'visible' : 'hidden')};
+  opacity: ${({ $active }) => ($active ? 1 : 0)};
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
 
   ${media.md} {
     flex-wrap: wrap;
+    align-content: center;
     gap: 16px 8px;
-    min-height: 0;
-    margin-top: 32px;
   }
 `
 
@@ -136,10 +148,14 @@ export const Word = styled.button<{ $accent: boolean }>`
 
 export const Opened = styled.div<{ $wide?: boolean }>`
   flex: ${({ $wide }) => ($wide ? '1 1 100%' : '1 1 0')};
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  animation: ${fadeIn} 0.3s ease;
+
+  ${media.lg} {
+    flex-grow: ${({ $wide }) => ($wide ? 1 : 2)};
+  }
 
   ${media.md} {
     flex-basis: 100%;
@@ -173,12 +189,27 @@ export const CloseButton = styled.button`
 
 export const ValuesGrid = styled.div`
   flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 4vw, 56px);
 
-  ${media.lg} {
-    grid-template-columns: 1fr;
+  /* En el móvil, las tres tarjetas se deslizan en horizontal */
+  ${media.md} {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > div {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
   }
 `
 

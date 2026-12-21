@@ -1,4 +1,5 @@
 export { CookieBanner } from './CookieBanner/CookieBanner'
+export { Flag, type FlagCode } from './Flag/Flag'
 export { Footer } from './Footer/Footer'
 export { Navbar } from './Navbar/Navbar'
 export { HandTitle, PillTitle } from './SectionTitle/SectionTitle'

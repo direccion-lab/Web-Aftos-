@@ -10,30 +10,26 @@ export const Title = styled(HandTitle)`
 
 export const Section = styled.div`
   width: 100%;
-  padding: 24px 16px 40px;
+  padding: 24px 0 40px;
 
   ${media.md} {
-    padding: 16px 12px 32px;
+    padding: 16px 0 32px;
   }
 `
 
-// Fondo con el pueblo de Afesis en azul
+// Fondo con el pueblo de Afesis en azul, a sangre (de borde a borde)
 export const Panel = styled.div`
   width: 100%;
-  max-width: 1880px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(36px, 5vw, 84px);
   padding: clamp(48px, 7vw, 130px) 20px clamp(90px, 9vw, 150px);
   background: url(${GAME_BG}) center bottom / cover no-repeat;
-  border-radius: 0 0 40px 40px;
 
   ${media.md} {
     padding: 40px 12px 64px;
     background-size: auto 100%;
-    border-radius: 0 0 28px 28px;
   }
 `
 
