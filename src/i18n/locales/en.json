@@ -43,22 +43,20 @@
   },
   "about": {
     "missionEyebrow": "Mission",
-    "missionTitle": "Creating experiences that inspire",
-    "missionDesc": "We want to give young people and adults a new perspective with which to focus their lives and their context. And what better way than through focused entertainment with values. Using a current and expressive medium to transmit our ideas, to create a deep emotional footprint. Following Christian ideas and values, we can help young people understand personal concepts or situations through the hand of fantasy.",
+    "missionDesc": "Our main mission is to make video games that, beyond entertaining, offer a different perspective on life and our society.\n\nWe use the narrative and expressive potential of the medium to convey ideas, stir emotions and encourage reflection, drawing on the values of Christian humanism.",
     "visionEyebrow": "Vision",
-    "visionTitle": "Making our mark in the Indie industry",
-    "visionDesc": "Young creators deserve an opportunity to create and transmit new ideas, especially in this increasingly crowded industry. Our goal is to establish ourselves as an independent studio that gives opportunities to new creators. A studio that opens its doors to young people and their ideas, always following the Christian path, but open to anyone and what they can contribute to others.",
+    "visionDesc": "We aspire to establish ourselves as a studio known for its creativity and personality, committed to bringing new ways of understanding entertainment, and to be a place of opportunity for young creators where they can develop their talent, share ideas and contribute to a diverse, enriching and open-minded industry.",
     "valuesEyebrow": "Values",
-    "valuesTitle": "What defines us",
-    "value1Title": "Young Studio",
-    "value1Desc": "We believe in new creatives and new ideas, we are proactive and serious about our goal of bringing a breath of fresh air to current entertainment.",
-    "value2Title": "The Path of Jesus",
-    "value2Desc": "Our goal is to bring young people the ideas of forgiveness, love and charity embodied in Jesus Christ. We are honest about our evangelizing objective, but we don't seek to create propaganda; we want to tell stories that help understand life and what happens to us from the teachings of Christianity.",
-    "value3Title": "Openness and Respect",
-    "value3Desc": "We want to propose ideas from a different and current perspective. We deal with deep and (possibly) somewhat controversial topics, but always from a position of respect and trying to avoid confrontation. Both our team and our creative objective are diverse and open, and we actively work on developing a product with a universal language that everyone can enjoy.",
+    "value1Title": "Christian inspiration",
+    "value1Desc": "Our identity is rooted in Christian humanism. The principles of love, forgiveness, charity and human dignity inspire our philosophy and the way we approach creation.",
+    "value2Title": "Openness and commitment",
+    "value2Desc": "We believe in diversity of thought, respect and dialogue as the pillars of a creative environment. We aim to create honest work with a personality of its own, able to convey ideas and spark reflection.",
+    "value3Title": "Youth and creativity",
+    "value3Desc": "We believe in the talent of new generations, in experimentation and in innovative ideas. Fresh perspectives and creative freedom are essential to enrich the industry and open up new possibilities.",
     "aboutTitle": "About us",
     "aboutP1": "Aftos Studio is a studio of young creatives who explore the potential of video games as a way to express and share ideas. We believe in creativity, collaboration and emerging talent, creating experiences that go beyond entertainment.",
-    "aboutP2": "Inspired by the principles of Christian humanism, we believe in the power of stories to convey values, explore the human condition and spark reflection."
+    "aboutP2": "Inspired by the principles of Christian humanism, we believe in the power of stories to convey values, explore the human condition and spark reflection.",
+    "close": "Close"
   },
   "sponsors": {
     "pageTitle": "Sponsors"
@@ -178,7 +176,8 @@
     "title": "This cookie needs your approval.",
     "text": "Can we count how many people stop by?",
     "accept": "Yum, I accept",
-    "reject": "No, thanks"
+    "reject": "No, thanks",
+    "more": "More information"
   },
   "footer": {
     "linkCookies": "Cookies",
@@ -193,6 +192,19 @@
     "noticeBody": "This text is a placeholder. Aftos Studio's legal notice will go here: who owns this website, their contact details and the site's terms of use.\n\nIf you have any questions, write to us at info@aftosstudio.com.",
     "privacyTitle": "Privacy policy",
     "privacyBody": "This text is a placeholder. Aftos Studio's privacy policy will go here: what data we collect (for example, what you send us through the contact form), what we use it for, how long we keep it and how you can exercise your rights.\n\nIf you have any questions, write to us at info@aftosstudio.com.",
-    "back": "Back to home"
+    "back": "Back to home",
+    "cookiesTitle": "Cookie policy",
+    "cookiesBody": "A cookie is a small file that a website stores in your browser to remember something about your visit. Similar techniques, such as the browser's local storage, follow the same rules, so we treat them the same way here.\n\nRight now this website does not use analytics or advertising cookies. The only thing we store is your answer to the cookie notice, so we don't ask you again on every visit.\n\nIf we add a visit counter in the future, it will only switch on if you click “Yum, I accept”. You can change your mind at any time with the button on this page.\n\nYou can also delete cookies and stored data from your browser settings. If you do, the website will show you the notice again.",
+    "cookiesTableTitle": "What we store in your browser",
+    "cookiesColName": "Name",
+    "cookiesColPurpose": "What it is for",
+    "cookiesColDuration": "Duration",
+    "cookiesConsentPurpose": "Remember whether you accept or reject the visit counter",
+    "cookiesConsentDuration": "1 year",
+    "cookiesStatusLabel": "Your current choice:",
+    "cookiesStatusAccepted": "you have accepted the visit counter.",
+    "cookiesStatusRejected": "you have rejected the visit counter.",
+    "cookiesStatusNone": "you haven't chosen yet.",
+    "cookiesChange": "Change my choice"
   }
 }

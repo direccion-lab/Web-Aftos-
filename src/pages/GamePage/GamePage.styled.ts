@@ -1,4 +1,4 @@
-import BLUEPRINT from '@assets/afesis-blueprint.webp'
+import GAME_BG from '@assets/game-bg.webp'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 import { HandTitle } from '@/components/SectionTitle/SectionTitle'
@@ -27,7 +27,7 @@ export const Panel = styled.div`
   align-items: center;
   gap: clamp(36px, 5vw, 84px);
   padding: clamp(48px, 7vw, 130px) 20px clamp(90px, 9vw, 150px);
-  background: url(${BLUEPRINT}) center bottom / cover no-repeat;
+  background: url(${GAME_BG}) center bottom / cover no-repeat;
   border-radius: 0 0 40px 40px;
 
   ${media.md} {

@@ -27,6 +27,10 @@ const routes: RouteObject[] = [
         path: ROUTES.PRIVACY,
         element: <LegalPage kind="privacy" />,
       },
+      {
+        path: ROUTES.COOKIES,
+        element: <LegalPage kind="cookies" />,
+      },
     ],
   },
   {

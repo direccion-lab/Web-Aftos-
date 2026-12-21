@@ -5,6 +5,7 @@ export const ROUTES = {
   DONATIONS: `${BASE_PATH}donations`,
   LEGAL_NOTICE: `${BASE_PATH}aviso-legal`,
   PRIVACY: `${BASE_PATH}privacidad`,
+  COOKIES: `${BASE_PATH}cookies`,
 } as const
 
 export const SECTION_IDS = {

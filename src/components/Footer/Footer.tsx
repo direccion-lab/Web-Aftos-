@@ -2,7 +2,6 @@ import LOGO from '@assets/logo-light.png'
 import { ArrowUp, Cookie, Scale, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { openCookieSettings } from '@/components/CookieBanner/cookieConsent'
 import { SocialIcon, STUDIO_EMAIL, STUDIO_SOCIALS } from '@/components/SocialIcons/SocialIcons'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { ROUTES } from '@/router/Routes.type'
@@ -62,7 +61,7 @@ export const Footer = () => {
               <ShieldCheck size={30} strokeWidth={1.6} />
               {t(TRANSLATION.FOOTER.PRIVACY)}
             </S.LegalLink>
-            <S.LegalLink type="button" onClick={openCookieSettings}>
+            <S.LegalLink type="button" onClick={() => navigate(ROUTES.COOKIES)}>
               <Cookie size={30} strokeWidth={1.6} />
               {t(TRANSLATION.FOOTER.LINK_COOKIES)}
             </S.LegalLink>

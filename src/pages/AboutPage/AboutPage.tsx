@@ -1,16 +1,22 @@
 import BANNER from '@assets/Banner_team.png'
-import { type KeyboardEvent, useRef, useState } from 'react'
+import { X } from 'lucide-react'
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './AboutPage.styled'
 
-type TabId = 'mission' | 'values' | 'vision'
+type PillarId = 'mission' | 'values' | 'vision'
 
-const TABS: { id: TabId; labelKey: string }[] = [
+const PILLARS: { id: PillarId; labelKey: string }[] = [
   { id: 'mission', labelKey: TRANSLATION.ABOUT.MISSION_EYEBROW },
   { id: 'values', labelKey: TRANSLATION.ABOUT.VALUES_EYEBROW },
   { id: 'vision', labelKey: TRANSLATION.ABOUT.VISION_EYEBROW },
 ]
+
+const TEXT_KEYS: Record<'mission' | 'vision', string> = {
+  mission: TRANSLATION.ABOUT.MISSION_DESC,
+  vision: TRANSLATION.ABOUT.VISION_DESC,
+}
 
 const VALUES = [
   { titleKey: TRANSLATION.ABOUT.VALUE_1_TITLE, descKey: TRANSLATION.ABOUT.VALUE_1_DESC },
@@ -18,24 +24,59 @@ const VALUES = [
   { titleKey: TRANSLATION.ABOUT.VALUE_3_TITLE, descKey: TRANSLATION.ABOUT.VALUE_3_DESC },
 ]
 
+// Una línea en blanco en el texto separa los párrafos
+const paragraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+
 export const AboutPage = () => {
   const { t } = useTranslation()
-  const [active, setActive] = useState<TabId>('values')
-  const tabRefs = useRef<Record<TabId, HTMLButtonElement | null>>({
-    mission: null,
-    values: null,
-    vision: null,
-  })
+  const [open, setOpen] = useState<PillarId | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const wordRefs = useRef<Partial<Record<PillarId, HTMLButtonElement | null>>>({})
+  const lastOpened = useRef<PillarId | null>(null)
 
-  // Flechas izquierda/derecha para moverse entre pestañas
-  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-    const index = TABS.findIndex((tab) => tab.id === active)
-    const step = event.key === 'ArrowRight' ? 1 : -1
-    const next = TABS[(index + step + TABS.length) % TABS.length].id
-    setActive(next)
-    tabRefs.current[next]?.focus()
+  // Al abrir, el foco va a la X; al cerrar, vuelve a la palabra
+  useEffect(() => {
+    if (open) closeRef.current?.focus()
+    else if (lastOpened.current) wordRefs.current[lastOpened.current]?.focus()
+  }, [open])
+
+  const show = (id: PillarId) => {
+    lastOpened.current = id
+    setOpen(id)
   }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') setOpen(null)
+  }
+
+  const closeButton = (
+    <S.CloseButton
+      ref={closeRef}
+      type="button"
+      aria-label={t(TRANSLATION.ABOUT.CLOSE)}
+      onClick={() => setOpen(null)}
+    >
+      <X size={40} strokeWidth={2.6} />
+    </S.CloseButton>
+  )
+
+  const word = (id: PillarId, labelKey: string) => (
+    <S.Word
+      key={id}
+      ref={(el) => {
+        wordRefs.current[id] = el
+      }}
+      type="button"
+      $accent={id === 'values'}
+      onClick={() => show(id)}
+    >
+      {t(labelKey)}
+    </S.Word>
+  )
 
   return (
     <S.Section>
@@ -48,60 +89,41 @@ export const AboutPage = () => {
         </S.Card>
       </S.Banner>
 
-      <S.Tabs role="tablist" aria-label={t(TRANSLATION.ABOUT.ABOUT_TITLE)}>
-        {TABS.map((tab) => (
-          <S.Tab
-            key={tab.id}
-            ref={(el) => {
-              tabRefs.current[tab.id] = el
-            }}
-            id={`about-tab-${tab.id}`}
-            type="button"
-            role="tab"
-            aria-selected={active === tab.id}
-            aria-controls={`about-panel-${tab.id}`}
-            tabIndex={active === tab.id ? 0 : -1}
-            $active={active === tab.id}
-            onClick={() => setActive(tab.id)}
-            onKeyDown={onTabKeyDown}
+      <S.Pillars onKeyDown={onKeyDown}>
+        {open === 'values' ? (
+          <S.Opened
+            key="values"
+            $wide
+            role="region"
+            aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}
           >
-            {t(tab.labelKey)}
-          </S.Tab>
-        ))}
-      </S.Tabs>
-
-      <S.Panel
-        key={active}
-        id={`about-panel-${active}`}
-        role="tabpanel"
-        aria-labelledby={`about-tab-${active}`}
-      >
-        {active === 'mission' && (
-          <>
-            <S.PanelTitle>{t(TRANSLATION.ABOUT.MISSION_TITLE)}</S.PanelTitle>
-            <S.PanelText>{t(TRANSLATION.ABOUT.MISSION_DESC)}</S.PanelText>
-          </>
-        )}
-        {active === 'vision' && (
-          <>
-            <S.PanelTitle>{t(TRANSLATION.ABOUT.VISION_TITLE)}</S.PanelTitle>
-            <S.PanelText>{t(TRANSLATION.ABOUT.VISION_DESC)}</S.PanelText>
-          </>
-        )}
-        {active === 'values' && (
-          <>
-            <S.PanelTitle>{t(TRANSLATION.ABOUT.VALUES_TITLE)}</S.PanelTitle>
             <S.ValuesGrid>
               {VALUES.map((value) => (
-                <S.ValueCard key={value.titleKey}>
-                  <S.ValueTitle>{t(value.titleKey)}</S.ValueTitle>
-                  <S.ValueText>{t(value.descKey)}</S.ValueText>
-                </S.ValueCard>
+                <S.Box key={value.titleKey} $centered>
+                  <S.BoxTitle>{t(value.titleKey)}</S.BoxTitle>
+                  <S.BoxText>{t(value.descKey)}</S.BoxText>
+                </S.Box>
               ))}
             </S.ValuesGrid>
-          </>
+            {closeButton}
+          </S.Opened>
+        ) : (
+          PILLARS.map((pillar) =>
+            pillar.id !== 'values' && open === pillar.id ? (
+              <S.Opened key={pillar.id} role="region" aria-label={t(pillar.labelKey)}>
+                <S.Box>
+                  {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
+                    <S.BoxText key={text}>{text}</S.BoxText>
+                  ))}
+                </S.Box>
+                {closeButton}
+              </S.Opened>
+            ) : (
+              word(pillar.id, pillar.labelKey)
+            )
+          )
         )}
-      </S.Panel>
+      </S.Pillars>
     </S.Section>
   )
 }

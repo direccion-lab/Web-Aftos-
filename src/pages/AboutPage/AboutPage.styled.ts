@@ -91,24 +91,26 @@ export const CardText = styled.p`
   }
 `
 
-export const Tabs = styled.div`
+// Fila MISIÓN · VALORES · VISIÓN: al pulsar, la palabra se cambia por su banner
+export const Pillars = styled.div`
   width: 100%;
   max-width: 1160px;
+  min-height: 140px;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 56px;
-  padding: 0 24px;
+  align-items: center;
+  gap: 24px;
+  margin-top: 48px;
 
   ${media.md} {
-    justify-content: center;
-    gap: 8px;
-    margin-top: 36px;
-    padding: 0;
+    flex-wrap: wrap;
+    gap: 16px 8px;
+    min-height: 0;
+    margin-top: 32px;
   }
 `
 
-export const Tab = styled.button<{ $active: boolean }>`
+export const Word = styled.button<{ $accent: boolean }>`
+  flex: 1 1 0;
   padding: 6px 4px;
   background: none;
   border: none;
@@ -117,11 +119,12 @@ export const Tab = styled.button<{ $active: boolean }>`
   font-size: clamp(1.25rem, 3.4vw, 3.1rem);
   font-weight: 800;
   text-transform: uppercase;
-  color: ${({ theme, $active }) => ($active ? theme.colors.accent : theme.colors.textPrimary)};
+  color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
   transition: color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
+    transform: translateY(-2px);
   }
 
   &:focus-visible {
@@ -129,75 +132,82 @@ export const Tab = styled.button<{ $active: boolean }>`
     outline-offset: 4px;
     border-radius: 8px;
   }
+`
+
+export const Opened = styled.div<{ $wide?: boolean }>`
+  flex: ${({ $wide }) => ($wide ? '1 1 100%' : '1 1 0')};
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: ${fadeIn} 0.3s ease;
 
   ${media.md} {
-    flex: 1;
-    padding: 6px 2px;
+    flex-basis: 100%;
   }
 `
 
-export const Panel = styled.div`
-  width: 100%;
-  max-width: 1160px;
-  margin-top: 28px;
-  padding: 0 24px;
-  text-align: center;
-  animation: ${fadeIn} 0.35s ease;
+export const CloseButton = styled.button`
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -6px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
 
-  ${media.md} {
-    padding: 0 4px;
+  &:hover {
+    color: ${({ theme }) => theme.colors.accent};
+    transform: rotate(90deg);
   }
-`
 
-export const PanelTitle = styled.h3`
-  margin: 0 0 16px;
-  font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: clamp(1.3rem, 2vw, 1.8rem);
-  font-weight: 400;
-  color: ${({ theme }) => theme.colors.accent};
-`
-
-export const PanelText = styled.p`
-  max-width: 880px;
-  margin: 0 auto;
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
-  line-height: 1.6;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 8px;
+  }
 `
 
 export const ValuesGrid = styled.div`
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  text-align: left;
+  gap: clamp(16px, 4vw, 56px);
 
   ${media.lg} {
     grid-template-columns: 1fr;
-    max-width: 640px;
-    margin: 0 auto;
   }
 `
 
-export const ValueCard = styled.div`
-  padding: 24px 26px 26px;
+export const Box = styled.div<{ $centered?: boolean }>`
+  flex: 1;
+  padding: 26px clamp(18px, 2.2vw, 30px);
   background: ${({ theme }) => theme.colors.primary};
   border: 3px solid ${({ theme }) => theme.colors.accent};
   border-radius: 26px;
+  text-align: ${({ $centered }) => ($centered ? 'center' : 'left')};
 `
 
-export const ValueTitle = styled.h4`
+export const BoxTitle = styled.h3`
   margin: 0 0 10px;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 400;
+  text-transform: uppercase;
   color: ${({ theme }) => theme.colors.accent};
 `
 
-export const ValueText = styled.p`
+export const BoxText = styled.p`
   margin: 0;
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 1.02rem;
-  line-height: 1.55;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: ${({ theme }) => theme.colors.textPrimary};
+
+  & + & {
+    margin-top: 1em;
+  }
 `

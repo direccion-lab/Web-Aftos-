@@ -43,22 +43,20 @@
   },
   "about": {
     "missionEyebrow": "Misión",
-    "missionTitle": "Crear experiencias que inspiren",
-    "missionDesc": "Queremos dar un nuevo punto de vista a los jóvenes y adultos con el que enfocar su vida y su contexto. Y qué mejor forma que mediante un entretenimiento enfocado y con valores. Usar un medio para transmitir nuestras ideas actual y expresivo, para crear una huella emocional profunda. Siguiendo las ideas y valores cristianos podremos ayudar a entender conceptos o situaciones personales a los jóvenes de la mano de la fantasía.",
+    "missionDesc": "Nuestra principal misión es desarrollar videojuegos que, además de entretener, aporten una perspectiva diferente sobre la vida y nuestra sociedad.\n\nUtilizamos el potencial narrativo y expresivo del medio para transmitir ideas, despertar emociones y fomentar la reflexión, tomando como referencia los valores del humanismo cristiano.",
     "visionEyebrow": "Visión",
-    "visionTitle": "Dejar nuestra marca en la industria Indie",
-    "visionDesc": "Los jóvenes creadores merecen una oportunidad de crear y transmitir nuevas ideas, especialmente en esta industria cada vez más masificada. Nuestro objetivo es estabilizarnos como un estudio independiente y que dé oportunidades a nuevos creadores. Un estudio que abre sus puertas a los jóvenes y a sus ideas, siempre siguiendo el camino cristiano, pero abiertos a cualquier persona y lo que pueda aportar a los demás.",
+    "visionDesc": "Aspiramos a poder consolidarnos como un estudio reconocido por su creatividad, personalidad y con compromiso para aportar nuevas formas de entender el entretenimiento, ser un espacio de oportunidades para jóvenes creadores donde puedan desarrollar su talento, compartir ideas y contribuir a una industria diversa, enriquecedora y de mente abierta.",
     "valuesEyebrow": "Valores",
-    "valuesTitle": "Lo que nos define",
-    "value1Title": "Estudio Joven",
-    "value1Desc": "Creemos en los nuevos creativos y las nuevas ideas, somos proactivos y serios con nuestro objetivo de llevar una corriente de aire fresco al entretenimiento actual.",
-    "value2Title": "El camino de Jesús",
-    "value2Desc": "Nuestro objetivo es llevar a los jóvenes las ideas de perdón, amor y caridad encarnadas en Jesucristo. Somos honestos en cuanto a nuestro objetivo evangelizador, pero no buscamos crear propaganda; queremos contar historias que ayuden a entender la vida y lo que nos sucede desde las enseñanzas del cristianismo.",
-    "value3Title": "Apertura y Respeto",
-    "value3Desc": "Queremos plantear ideas desde un prisma diferente y actual. Tratamos con temas profundos y (posiblemente) algo polémicos, pero siempre desde un posicionamiento de respeto y tratando de evitar la confrontación. Tanto nuestro equipo como nuestro objetivo creativo es diverso y abierto y trabajamos activamente en desarrollar un producto con un lenguaje universal y que todo el mundo pueda disfrutar.",
+    "value1Title": "Inspiración cristiana",
+    "value1Desc": "Nuestra identidad encuentra sus raíces en el humanismo cristiano. Los principios de amor, perdón, caridad y dignidad humana inspiran nuestra filosofía y nuestra manera de entender la creación.",
+    "value2Title": "Apertura y compromiso",
+    "value2Desc": "Creemos en la diversidad de pensamiento, el respeto y el diálogo como pilares de un entorno creativo. Buscamos desarrollar propuestas honestas y con personalidad propia, capaces de transmitir ideas y generar reflexión.",
+    "value3Title": "Juventud y creatividad",
+    "value3Desc": "Apostamos por el talento de las nuevas generaciones, la experimentación y las ideas innovadoras. Creemos que las nuevas perspectivas y la libertad creativa son fundamentales para enriquecer la industria y abrir nuevas posibilidades.",
     "aboutTitle": "Sobre nosotros",
     "aboutP1": "Aftos Studio es un estudio formado por jóvenes creativos que exploran el potencial de los videojuegos como medio de expresión y transmisión de ideas. Apostamos por la creatividad, la colaboración y el talento emergente, creando experiencias que van más allá del entretenimiento.",
-    "aboutP2": "Inspirados por los principios del humanismo cristiano, creemos en el poder de las historias para transmitir valores, explorar la condición humana y generar reflexión."
+    "aboutP2": "Inspirados por los principios del humanismo cristiano, creemos en el poder de las historias para transmitir valores, explorar la condición humana y generar reflexión.",
+    "close": "Cerrar"
   },
   "sponsors": {
     "pageTitle": "Sponsors"
@@ -178,7 +176,8 @@
     "title": "Esta galleta necesita tu aprobación.",
     "text": "¿Nos dejas contar cuántas personas pasan por aquí?",
     "accept": "Ñam, acepto",
-    "reject": "No, gracias"
+    "reject": "No, gracias",
+    "more": "Más información"
   },
   "footer": {
     "linkCookies": "Cookies",
@@ -193,6 +192,19 @@
     "noticeBody": "Este texto es provisional. Aquí irá el aviso legal de Aftos Studio: quién es el titular de la web, sus datos de contacto y las condiciones de uso del sitio.\n\nPara cualquier consulta, escríbenos a info@aftosstudio.com.",
     "privacyTitle": "Política de privacidad",
     "privacyBody": "Este texto es provisional. Aquí irá la política de privacidad de Aftos Studio: qué datos recogemos (por ejemplo, los que nos envías con el formulario de contacto), para qué los usamos, cuánto tiempo los guardamos y cómo puedes ejercer tus derechos.\n\nPara cualquier consulta, escríbenos a info@aftosstudio.com.",
-    "back": "Volver al inicio"
+    "back": "Volver al inicio",
+    "cookiesTitle": "Política de cookies",
+    "cookiesBody": "Una cookie es un pequeño archivo que una web guarda en tu navegador para recordar algo de tu visita. Otras técnicas parecidas, como el almacenamiento local del navegador, siguen las mismas reglas, así que aquí las tratamos igual.\n\nAhora mismo esta web no usa cookies de análisis ni de publicidad. Lo único que guardamos es tu respuesta al aviso de la galleta, para no preguntarte en cada visita.\n\nSi más adelante añadimos un contador de visitas, solo se activará si pulsas «Ñam, acepto». Puedes cambiar de opinión cuando quieras con el botón de esta página.\n\nTambién puedes borrar las cookies y los datos guardados desde los ajustes de tu navegador. Si lo haces, la web volverá a mostrarte el aviso.",
+    "cookiesTableTitle": "Qué guardamos en tu navegador",
+    "cookiesColName": "Nombre",
+    "cookiesColPurpose": "Para qué sirve",
+    "cookiesColDuration": "Duración",
+    "cookiesConsentPurpose": "Recordar si aceptas o rechazas el contador de visitas",
+    "cookiesConsentDuration": "1 año",
+    "cookiesStatusLabel": "Tu elección actual:",
+    "cookiesStatusAccepted": "has aceptado el contador de visitas.",
+    "cookiesStatusRejected": "has rechazado el contador de visitas.",
+    "cookiesStatusNone": "todavía no has elegido.",
+    "cookiesChange": "Cambiar mi elección"
   }
 }
