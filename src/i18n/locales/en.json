@@ -1,16 +1,10 @@
 {
-  "language": {
-    "es": "ES",
-    "en": "EN",
-    "spanish": "Spanish",
-    "english": "English"
-  },
   "nav": {
     "home": "Home",
     "games": "Games",
     "about": "About",
     "contact": "Contact",
-    "donate": "Donate"
+    "menu": "Menu"
   },
   "home": {
     "slide1Title": "Afesis, the Four Steps",
@@ -20,23 +14,10 @@
     "slide4Title": "Aftos Studio",
     "slide4Desc": "We are an independent studio creating experiences that inspire. Meet our team and vision."
   },
-  "donationBanner": {
-    "eyebrow": "New",
-    "title": "Donations are now open!",
-    "description": "Your support allows us to keep creating indie games. Every contribution, no matter how small, makes a difference.",
-    "cta": "Support project"
-  },
   "games": {
-    "pageTitle": "Featured Games",
-    "filterAll": "All",
-    "filterSteam": "Steam",
-    "filterMobile": "Mobile",
-    "statusComingSoon": "Coming Soon",
-    "statusNew": "New",
-    "statusAvailable": "Available",
-    "empty": "No games available for this platform.",
     "game1Title": "Afesis: The Four Steps",
-    "game1Genre": "Visual Novel / Suspense"
+    "inProgress": "Game in progress...",
+    "discover": "Discover it"
   },
   "gameModal": {
     "descriptionTitle": "Game Description",
@@ -61,9 +42,6 @@
     "download_btn": "Download"
   },
   "about": {
-    "eyebrow": "About Us",
-    "title": "We Are Aftos Studio",
-    "subtitle": "An independent game studio born from the passion of creating experiences that leave a mark.",
     "missionEyebrow": "Mission",
     "missionTitle": "Creating experiences that inspire",
     "missionDesc": "We want to give young people and adults a new perspective with which to focus their lives and their context. And what better way than through focused entertainment with values. Using a current and expressive medium to transmit our ideas, to create a deep emotional footprint. Following Christian ideas and values, we can help young people understand personal concepts or situations through the hand of fantasy.",
@@ -77,23 +55,15 @@
     "value2Title": "The Path of Jesus",
     "value2Desc": "Our goal is to bring young people the ideas of forgiveness, love and charity embodied in Jesus Christ. We are honest about our evangelizing objective, but we don't seek to create propaganda; we want to tell stories that help understand life and what happens to us from the teachings of Christianity.",
     "value3Title": "Openness and Respect",
-    "value3Desc": "We want to propose ideas from a different and current perspective. We deal with deep and (possibly) somewhat controversial topics, but always from a position of respect and trying to avoid confrontation. Both our team and our creative objective are diverse and open, and we actively work on developing a product with a universal language that everyone can enjoy."
+    "value3Desc": "We want to propose ideas from a different and current perspective. We deal with deep and (possibly) somewhat controversial topics, but always from a position of respect and trying to avoid confrontation. Both our team and our creative objective are diverse and open, and we actively work on developing a product with a universal language that everyone can enjoy.",
+    "aboutTitle": "About us",
+    "aboutP1": "Aftos Studio is a studio of young creatives who explore the potential of video games as a way to express and share ideas. We believe in creativity, collaboration and emerging talent, creating experiences that go beyond entertainment.",
+    "aboutP2": "Inspired by the principles of Christian humanism, we believe in the power of stories to convey values, explore the human condition and spark reflection."
   },
   "sponsors": {
-    "eyebrow": "Partners",
-    "pageTitle": "Our Sponsors",
-    "subtitle": "Organizations that believe in our vision and help us keep creating unique experiences in the indie gaming world.",
-    "gridTitle": "All Sponsors",
-    "ctaEyebrow": "Collaborate",
-    "ctaTitle": "Want to become a sponsor?",
-    "ctaDescription": "Join the organizations supporting indie game development. Get in touch and discover how to collaborate with us.",
-    "ctaButton": "Contact Us"
+    "pageTitle": "Sponsors"
   },
   "team": {
-    "eyebrow": "The Team",
-    "pageTitle": "Meet the Team",
-    "subtitle": "The people behind Aftos Studio. A passionate team dedicated to creating memorable gaming experiences.",
-    "carouselEyebrow": "Members",
     "carouselTitle": "Our Team",
     "member1Name": "Javier Pardo de Santayana del Río",
     "member1Role": "Project Director",
@@ -109,7 +79,9 @@
     "member6Bio": "\"Master in the arts of infomancy.\"",
     "member8Name": "Fernando de la Sota",
     "member8Role": "Human Resources",
-    "member8Bio": "\"I don't just hire you... I also approve your vacations\""
+    "member8Bio": "\"I don't just hire you... I also approve your vacations\"",
+    "prev": "Previous",
+    "next": "Next"
   },
   "donations": {
     "eyebrow": "Support Us",
@@ -173,9 +145,7 @@
     "taxRecurringCompany": "Recurring deductible donation"
   },
   "contact": {
-    "eyebrow": "Get in Touch",
     "title": "Contact Us",
-    "subtitle": "Have a question, proposal, or just want to say hi? Fill out the form and we'll get back to you as soon as possible.",
     "labelName": "Name",
     "labelEmail": "Email",
     "labelSubject": "Subject",
@@ -189,10 +159,15 @@
     "subjectSupport": "Technical Support",
     "subjectPress": "Press / Media",
     "subjectOther": "Other",
-    "submit": "Send Message",
+    "submit": "Send",
     "sending": "Sending...",
     "success": "Message sent successfully! We'll get back to you soon.",
-    "error": "Something went wrong. Please try again or contact us directly by email."
+    "error": "Something went wrong. Please try again or contact us directly by email.",
+    "intro1": "Do you have an idea or a proposal, or do you simply want to get to know us? We love connecting with people who are passionate about video games.",
+    "intro2": "If you'd like to work with us, have a question or would like to be part of our next project, we'll be happy to hear from you.",
+    "invite": "Get in touch with us. We can't wait to meet you!",
+    "emailLabel": "Email",
+    "follow": "Follow us to discover our projects, news and upcoming releases."
   },
   "notFound": {
     "title": "Page not found",
@@ -206,14 +181,18 @@
     "reject": "No, thanks"
   },
   "footer": {
-    "description": "Independent video game development studio. We create experiences that inspire and connect players worldwide.",
-    "colNavigation": "Navigation",
-    "colCommunity": "Community",
-    "colContact": "Contact",
-    "linkTeam": "Team",
-    "linkSponsors": "Sponsors",
-    "linkCookies": "Cookie settings",
+    "linkCookies": "Cookies",
     "copyright": "\u00a9 2026 Aftos Studio. All rights reserved.",
-    "madeWith": "Made with"
+    "quote": "“Making what we love our path.”",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy",
+    "backToTop": "Back to top"
+  },
+  "legal": {
+    "noticeTitle": "Legal notice",
+    "noticeBody": "This text is a placeholder. Aftos Studio's legal notice will go here: who owns this website, their contact details and the site's terms of use.\n\nIf you have any questions, write to us at info@aftosstudio.com.",
+    "privacyTitle": "Privacy policy",
+    "privacyBody": "This text is a placeholder. Aftos Studio's privacy policy will go here: what data we collect (for example, what you send us through the contact form), what we use it for, how long we keep it and how you can exercise your rights.\n\nIf you have any questions, write to us at info@aftosstudio.com.",
+    "back": "Back to home"
   }
 }

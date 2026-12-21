@@ -1,5 +1,4 @@
-import { darkTheme, lightTheme } from '@theme/theme'
-import { useState } from 'react'
+import { darkTheme } from '@theme/theme'
 import { Outlet } from 'react-router-dom'
 import { ThemeProvider } from 'styled-components'
 import { CookieBanner } from '@/components/CookieBanner/CookieBanner'
@@ -8,15 +7,10 @@ import { Navbar } from '@/components/Navbar/Navbar'
 import * as S from './PublicLayout.styled'
 
 export const PublicLayout = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-
   return (
-    <ThemeProvider theme={theme === 'dark' ? darkTheme : lightTheme}>
+    <ThemeProvider theme={darkTheme}>
       <S.SectionBackground>
-        <Navbar
-          theme={theme}
-          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-        />
+        <Navbar />
         <Outlet />
         <Footer />
         <CookieBanner />

@@ -2,6 +2,8 @@ import emailjs from '@emailjs/browser'
 import { CheckCircle, Send, XCircle } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { PillTitle } from '@/components/SectionTitle/SectionTitle'
+import { SocialIcon, STUDIO_EMAIL, STUDIO_SOCIALS } from '@/components/SocialIcons/SocialIcons'
 import { EMAILJS_CONFIG } from '@/constants/EmailJS.constants'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './ContactPage.styled'
@@ -58,18 +60,34 @@ export const ContactPage = () => {
   }
 
   return (
-    <S.PageWrapper>
-      <S.HeroArea>
-        <S.HeroDecoration />
-        <S.Eyebrow>
-          <S.EyebrowDot />
-          {t(TRANSLATION.CONTACT.EYEBROW)}
-        </S.Eyebrow>
-        <S.Title>{t(TRANSLATION.CONTACT.TITLE)}</S.Title>
-        <S.Subtitle>{t(TRANSLATION.CONTACT.SUBTITLE)}</S.Subtitle>
-      </S.HeroArea>
+    <S.Section>
+      <PillTitle>{t(TRANSLATION.CONTACT.TITLE)}</PillTitle>
 
-      <S.FormSection>
+      <S.Grid>
+        <S.InfoCard>
+          <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_1)}</S.InfoText>
+          <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_2)}</S.InfoText>
+          <S.InfoHighlight>{t(TRANSLATION.CONTACT.INVITE)}</S.InfoHighlight>
+          <S.InfoText>
+            {t(TRANSLATION.CONTACT.EMAIL_LABEL)}:{' '}
+            <S.EmailLink href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</S.EmailLink>
+          </S.InfoText>
+          <S.Socials>
+            {STUDIO_SOCIALS.map((social) => (
+              <S.SocialLink
+                key={social.network}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+              >
+                <SocialIcon network={social.network} size={44} />
+              </S.SocialLink>
+            ))}
+          </S.Socials>
+          <S.InfoText>{t(TRANSLATION.CONTACT.FOLLOW)}</S.InfoText>
+        </S.InfoCard>
+
         <S.FormCard ref={formRef} onSubmit={handleSubmit}>
           <S.FormRow>
             <S.FieldGroup>
@@ -153,11 +171,11 @@ export const ContactPage = () => {
           )}
 
           <S.SubmitButton type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? <S.Spinner /> : <Send size={16} />}
+            {status === 'sending' ? <S.Spinner /> : <Send size={20} />}
             {status === 'sending' ? t(TRANSLATION.CONTACT.SENDING) : t(TRANSLATION.CONTACT.SUBMIT)}
           </S.SubmitButton>
         </S.FormCard>
-      </S.FormSection>
-    </S.PageWrapper>
+      </S.Grid>
+    </S.Section>
   )
 }

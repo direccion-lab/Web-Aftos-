@@ -3,8 +3,8 @@ import styled, { keyframes } from 'styled-components'
 
 // Colores de marca fijos: el aviso se ve igual en tema claro y oscuro
 const YELLOW = '#FFD758'
-const NAVY = '#151A2E'
-const NAVY_HOVER = '#232A4A'
+const NAVY = '#1D3253'
+const NAVY_HOVER = '#26405C'
 
 const popIn = keyframes`
   from { opacity: 0; transform: translateY(24px) scale(0.96); }

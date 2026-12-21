@@ -1,6 +1,8 @@
-import { ChevronLeft, ChevronRight, Github, Linkedin, Twitter } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Github } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { SocialIcon } from '@/components/SocialIcons/SocialIcons'
+import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './TeamCarousel.styled'
 
 export interface TeamMemberSocial {
@@ -20,151 +22,105 @@ export interface TeamMember {
 
 interface TeamCarouselProps {
   members: TeamMember[]
-  titleKey: string
-  eyebrowKey: string
 }
 
-const SOCIAL_ICONS = {
-  github: Github,
-  linkedin: Linkedin,
-  twitter: Twitter,
+const SOCIALS = {
+  twitter: { label: 'X', icon: <SocialIcon network="x" size={26} /> },
+  linkedin: { label: 'LinkedIn', icon: <SocialIcon network="linkedin" size={26} /> },
+  github: { label: 'GitHub', icon: <Github size={26} /> },
 }
 
-const CARD_WIDTH = 280
-const CARD_GAP = 20
-const CARD_WIDTH_TABLET = 240
-const CARD_GAP_TABLET = 16
-const CARD_WIDTH_MOBILE = 200
-const CARD_GAP_MOBILE = 12
-
-export const TeamCarousel = ({ members, titleKey, eyebrowKey }: TeamCarouselProps) => {
+export const TeamCarousel = ({ members }: TeamCarouselProps) => {
   const { t } = useTranslation()
-  const [visibleCards, setVisibleCards] = useState(4)
-  const trackRef = useRef<HTMLDivElement>(null)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const [canPrev, setCanPrev] = useState(false)
+  const [canNext, setCanNext] = useState(false)
 
-  const getCardDimensions = useCallback(() => {
-    const w = typeof window !== 'undefined' ? window.innerWidth : 1200
-    if (w <= 480) return { cardW: CARD_WIDTH_MOBILE, gap: CARD_GAP_MOBILE }
-    if (w <= 768) return { cardW: CARD_WIDTH_TABLET, gap: CARD_GAP_TABLET }
-    return { cardW: CARD_WIDTH, gap: CARD_GAP }
+  // Las flechas solo aparecen si hay más tarjetas de las que caben
+  const updateArrows = useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    setCanPrev(el.scrollLeft > 4)
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
   }, [])
 
-  const updateVisibleCards = useCallback(() => {
-    if (!trackRef.current?.parentElement) return
-    const containerWidth = trackRef.current.parentElement.offsetWidth
-    const { cardW, gap } = getCardDimensions()
-    const count = Math.floor((containerWidth + gap) / (cardW + gap))
-    setVisibleCards(Math.max(1, count))
-  }, [getCardDimensions])
-
   useEffect(() => {
-    updateVisibleCards()
-    window.addEventListener('resize', updateVisibleCards)
-    return () => window.removeEventListener('resize', updateVisibleCards)
-  }, [updateVisibleCards])
+    updateArrows()
+    const el = scrollerRef.current
+    el?.addEventListener('scroll', updateArrows, { passive: true })
+    window.addEventListener('resize', updateArrows)
+    return () => {
+      el?.removeEventListener('scroll', updateArrows)
+      window.removeEventListener('resize', updateArrows)
+    }
+  }, [updateArrows])
 
-  const [currentPage, setCurrentPage] = useState(0)
-
-  const totalPages = Math.ceil(members.length / visibleCards)
-  const canPrev = currentPage > 0
-  const canNext = currentPage < totalPages - 1
-
-  const goToPage = useCallback(
-    (page: number) => {
-      setCurrentPage(Math.max(0, Math.min(page, totalPages - 1)))
-    },
-    [totalPages]
-  )
-
-  const prev = useCallback(() => {
-    if (canPrev) setCurrentPage((p) => p - 1)
-  }, [canPrev])
-
-  const next = useCallback(() => {
-    if (canNext) setCurrentPage((p) => p + 1)
-  }, [canNext])
-
-  const offset = useMemo(() => {
-    const { cardW, gap } = getCardDimensions()
-    const index = currentPage * visibleCards
-    const maxIndex = Math.max(0, members.length - visibleCards)
-    return -(Math.min(index, maxIndex) * (cardW + gap))
-  }, [currentPage, visibleCards, members.length, getCardDimensions])
+  const scrollByCards = (direction: 1 | -1) => {
+    const el = scrollerRef.current
+    if (!el) return
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: 'smooth' })
+  }
 
   return (
-    <S.CarouselSection>
-      <S.CarouselHeader>
-        <S.HeaderLeft>
-          <S.Eyebrow>
-            <S.EyebrowDot />
-            {t(eyebrowKey)}
-          </S.Eyebrow>
-          <S.Title>{t(titleKey)}</S.Title>
-        </S.HeaderLeft>
+    <S.Wrapper>
+      {canPrev && (
+        <S.Arrow
+          type="button"
+          $side="left"
+          aria-label={t(TRANSLATION.TEAM.PREV)}
+          onClick={() => scrollByCards(-1)}
+        >
+          <ChevronLeft size={44} strokeWidth={2.5} />
+        </S.Arrow>
+      )}
 
-        <S.NavButtons>
-          <S.NavButton $disabled={!canPrev} onClick={prev} aria-label="Previous members">
-            <ChevronLeft size={18} />
-          </S.NavButton>
-          <S.NavButton $disabled={!canNext} onClick={next} aria-label="Next members">
-            <ChevronRight size={18} />
-          </S.NavButton>
-        </S.NavButtons>
-      </S.CarouselHeader>
-
-      <S.TrackWrapper>
-        <S.Track ref={trackRef} $offset={offset}>
+      <S.Scroller ref={scrollerRef}>
+        <S.Track>
           {members.map((member) => (
             <S.Card key={member.id}>
-              <S.AvatarWrapper>
+              <S.Photo>
                 {member.image ? (
-                  <S.AvatarImage src={member.image} alt={t(member.nameKey)} />
+                  <img src={member.image} alt={t(member.nameKey)} loading="lazy" />
                 ) : (
-                  <S.AvatarInitials>{member.initials}</S.AvatarInitials>
+                  <S.Initials>{member.initials}</S.Initials>
                 )}
-                <S.RoleBadge>{t(member.roleKey)}</S.RoleBadge>
-              </S.AvatarWrapper>
-
-              <S.CardInfo>
-                <S.MemberName>{t(member.nameKey)}</S.MemberName>
-                <S.MemberRole>{t(member.roleKey)}</S.MemberRole>
-                <S.MemberBio>{t(member.bioKey)}</S.MemberBio>
-              </S.CardInfo>
-
-              {member.socials.length > 0 && (
-                <S.SocialLinks>
-                  {member.socials.map((social) => {
-                    const Icon = SOCIAL_ICONS[social.type]
-                    return (
+              </S.Photo>
+              <S.Role>{t(member.roleKey)}</S.Role>
+              <S.Body>
+                <S.Name>{t(member.nameKey)}</S.Name>
+                <S.Line />
+                <S.Quote>{t(member.bioKey)}</S.Quote>
+                {member.socials.length > 0 && (
+                  <S.Socials>
+                    {member.socials.map((social) => (
                       <S.SocialLink
                         key={social.type}
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${t(member.nameKey)}: ${SOCIALS[social.type].label}`}
                       >
-                        <Icon size={14} />
+                        {SOCIALS[social.type].icon}
                       </S.SocialLink>
-                    )
-                  })}
-                </S.SocialLinks>
-              )}
+                    ))}
+                  </S.Socials>
+                )}
+              </S.Body>
             </S.Card>
           ))}
         </S.Track>
-      </S.TrackWrapper>
+      </S.Scroller>
 
-      {totalPages > 1 && (
-        <S.Indicators>
-          {Array.from({ length: totalPages }, (_, i) => (
-            <S.Indicator
-              key={`page-${i}-of-${totalPages}`}
-              $active={i === currentPage}
-              onClick={() => goToPage(i)}
-              aria-label={`Go to page ${i + 1}`}
-            />
-          ))}
-        </S.Indicators>
+      {canNext && (
+        <S.Arrow
+          type="button"
+          $side="right"
+          aria-label={t(TRANSLATION.TEAM.NEXT)}
+          onClick={() => scrollByCards(1)}
+        >
+          <ChevronRight size={44} strokeWidth={2.5} />
+        </S.Arrow>
       )}
-    </S.CarouselSection>
+    </S.Wrapper>
   )
 }

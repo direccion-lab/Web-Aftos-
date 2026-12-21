@@ -45,18 +45,18 @@ export const SlideImage = styled.div<{ $src: string; $active: boolean }>`
     inset: 0;
     background: linear-gradient(
       to right,
-      rgba(21, 26, 46, 0.88) 0%,
-      rgba(21, 26, 46, 0.55) 40%,
-      rgba(21, 26, 46, 0.15) 65%,
+      rgba(29, 50, 83, 0.88) 0%,
+      rgba(29, 50, 83, 0.55) 40%,
+      rgba(29, 50, 83, 0.15) 65%,
       transparent 100%
     );
 
     @media (max-width: 768px) {
       background: linear-gradient(
         to top,
-        rgba(21, 26, 46, 0.95) 0%,
-        rgba(21, 26, 46, 0.6) 50%,
-        rgba(21, 26, 46, 0.3) 100%
+        rgba(29, 50, 83, 0.95) 0%,
+        rgba(29, 50, 83, 0.6) 50%,
+        rgba(29, 50, 83, 0.3) 100%
       );
     }
   }
@@ -78,18 +78,18 @@ export const SlideVideoOverlay = styled.div`
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(21, 26, 46, 0.88) 0%,
-    rgba(21, 26, 46, 0.55) 40%,
-    rgba(21, 26, 46, 0.15) 65%,
+    rgba(29, 50, 83, 0.88) 0%,
+    rgba(29, 50, 83, 0.55) 40%,
+    rgba(29, 50, 83, 0.15) 65%,
     transparent 100%
   );
 
   @media (max-width: 768px) {
     background: linear-gradient(
       to top,
-      rgba(21, 26, 46, 0.95) 0%,
-      rgba(21, 26, 46, 0.6) 50%,
-      rgba(21, 26, 46, 0.3) 100%
+      rgba(29, 50, 83, 0.95) 0%,
+      rgba(29, 50, 83, 0.6) 50%,
+      rgba(29, 50, 83, 0.3) 100%
     );
   }
 `
@@ -188,7 +188,7 @@ export const ActionLink = styled.a`
   padding: 12px 24px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(21, 26, 46, 0.5);
+  background: rgba(29, 50, 83, 0.5);
   backdrop-filter: blur(12px);
   color: #fff;
   font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
@@ -207,7 +207,7 @@ export const ActionLink = styled.a`
   }
 
   &:hover {
-    background: rgba(21, 26, 46, 0.7);
+    background: rgba(29, 50, 83, 0.7);
     border-color: ${({ theme }) => theme.colors.accent}66;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
       0 0 20px ${({ theme }) => theme.colors.accentMuted};

@@ -2,7 +2,6 @@ import DiscordBg from '@assets/Discordx2.png'
 import trailer2 from '@assets/video-2.mp4'
 import { HeroCarousel, type HeroSlide } from '@features/index'
 import trailerVideo from '@/assets/trailer.mp4'
-import { DonationBanner } from '@/components/DonationBanner/DonationBanner'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { SECTION_IDS } from '@/router/Routes.type'
 import { AboutPage } from '../AboutPage/AboutPage'
@@ -68,26 +67,22 @@ export const HomePage = () => {
 
   return (
     <S.PageWrapper>
-      <div>
-        <HeroCarousel slides={slides} autoAdvanceMs={20000} />
-      </div>
-      <div>
-        <DonationBanner />
-      </div>
-      <section id={SECTION_IDS.GAMES}>
-        <GamePage />
-      </section>
+      <HeroCarousel slides={slides} autoAdvanceMs={20000} />
+      <S.HeroLine />
       <section id={SECTION_IDS.ABOUT}>
         <AboutPage />
-      </section>
-      <section id={SECTION_IDS.SPONSORS}>
-        <SponsorPage />
       </section>
       <section id={SECTION_IDS.TEAM}>
         <TeamPage />
       </section>
+      <section id={SECTION_IDS.GAMES}>
+        <GamePage />
+      </section>
       <section id={SECTION_IDS.CONTACT}>
         <ContactPage />
+      </section>
+      <section id={SECTION_IDS.SPONSORS}>
+        <SponsorPage />
       </section>
     </S.PageWrapper>
   )

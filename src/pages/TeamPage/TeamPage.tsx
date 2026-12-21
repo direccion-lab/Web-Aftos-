@@ -1,10 +1,11 @@
 import { TeamCarousel, type TeamMember } from '@features/index'
+import { useTranslation } from 'react-i18next'
 import artLeadImg from '@/assets/art_lead.png'
 import digitalArtistImg from '@/assets/digital_artist.png'
 import directorImg from '@/assets/director.png'
 import programmerImg from '@/assets/programmer.png'
 import rrhhImg from '@/assets/rrhh.png'
-import { HeroSection } from '@/components/HeroSection/HeroSection'
+import { PillTitle } from '@/components/SectionTitle/SectionTitle'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './TeamPage.styled'
 
@@ -57,20 +58,12 @@ const TEAM_MEMBERS: TeamMember[] = [
 ]
 
 export const TeamPage = () => {
+  const { t } = useTranslation()
+
   return (
-    <S.PageWrapper>
-      <HeroSection
-        eyebrowKey={TRANSLATION.TEAM.EYEBROW}
-        titleKey={TRANSLATION.TEAM.PAGE_TITLE}
-        subtitleKey={TRANSLATION.TEAM.SUBTITLE}
-      />
-      <S.CarouselContainer>
-        <TeamCarousel
-          members={TEAM_MEMBERS}
-          eyebrowKey={TRANSLATION.TEAM.CAROUSEL_EYEBROW}
-          titleKey={TRANSLATION.TEAM.CAROUSEL_TITLE}
-        />
-      </S.CarouselContainer>
-    </S.PageWrapper>
+    <S.Section>
+      <PillTitle>{t(TRANSLATION.TEAM.CAROUSEL_TITLE)}</PillTitle>
+      <TeamCarousel members={TEAM_MEMBERS} />
+    </S.Section>
   )
 }

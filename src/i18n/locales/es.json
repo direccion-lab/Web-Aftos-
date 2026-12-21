@@ -1,16 +1,10 @@
 {
-  "language": {
-    "es": "ES",
-    "en": "EN",
-    "spanish": "Español",
-    "english": "Inglés"
-  },
   "nav": {
     "home": "Inicio",
     "games": "Juegos",
     "about": "Nosotros",
     "contact": "Contacto",
-    "donate": "Donaciones"
+    "menu": "Menú"
   },
   "home": {
     "slide1Title": "Afesis, los Cuatro Peldaños",
@@ -20,23 +14,10 @@
     "slide4Title": "Aftos Studio",
     "slide4Desc": "Somos un estudio independiente creando experiencias que inspiran. Conoce nuestro equipo y visión."
   },
-  "donationBanner": {
-    "eyebrow": "Nuevo",
-    "title": "¡Ya tenemos abiertas las donaciones!",
-    "description": "Tu apoyo nos permite seguir creando juegos independientes. Cada contribución, por pequeña que sea, marca la diferencia.",
-    "cta": "Apoyar proyecto"
-  },
   "games": {
-    "pageTitle": "Juegos Destacados",
-    "filterAll": "Todos",
-    "filterSteam": "Steam",
-    "filterMobile": "Móvil",
-    "statusComingSoon": "Próximamente",
-    "statusNew": "Nuevo",
-    "statusAvailable": "Disponible",
-    "empty": "No hay juegos disponibles para esta plataforma.",
     "game1Title": "Afesis: Los Cuatro Peldaños",
-    "game1Genre": "Visual Novel / Suspense"
+    "inProgress": "Juego en proceso...",
+    "discover": "Descúbrelo"
   },
   "gameModal": {
     "descriptionTitle": "Descripción del Juego",
@@ -61,9 +42,6 @@
     "download_btn": "Descargar"
   },
   "about": {
-    "eyebrow": "Nosotros",
-    "title": "Somos Aftos Studio",
-    "subtitle": "Un estudio independiente de videojuegos nacido de la pasión por crear experiencias que dejan huella.",
     "missionEyebrow": "Misión",
     "missionTitle": "Crear experiencias que inspiren",
     "missionDesc": "Queremos dar un nuevo punto de vista a los jóvenes y adultos con el que enfocar su vida y su contexto. Y qué mejor forma que mediante un entretenimiento enfocado y con valores. Usar un medio para transmitir nuestras ideas actual y expresivo, para crear una huella emocional profunda. Siguiendo las ideas y valores cristianos podremos ayudar a entender conceptos o situaciones personales a los jóvenes de la mano de la fantasía.",
@@ -77,23 +55,15 @@
     "value2Title": "El camino de Jesús",
     "value2Desc": "Nuestro objetivo es llevar a los jóvenes las ideas de perdón, amor y caridad encarnadas en Jesucristo. Somos honestos en cuanto a nuestro objetivo evangelizador, pero no buscamos crear propaganda; queremos contar historias que ayuden a entender la vida y lo que nos sucede desde las enseñanzas del cristianismo.",
     "value3Title": "Apertura y Respeto",
-    "value3Desc": "Queremos plantear ideas desde un prisma diferente y actual. Tratamos con temas profundos y (posiblemente) algo polémicos, pero siempre desde un posicionamiento de respeto y tratando de evitar la confrontación. Tanto nuestro equipo como nuestro objetivo creativo es diverso y abierto y trabajamos activamente en desarrollar un producto con un lenguaje universal y que todo el mundo pueda disfrutar."
+    "value3Desc": "Queremos plantear ideas desde un prisma diferente y actual. Tratamos con temas profundos y (posiblemente) algo polémicos, pero siempre desde un posicionamiento de respeto y tratando de evitar la confrontación. Tanto nuestro equipo como nuestro objetivo creativo es diverso y abierto y trabajamos activamente en desarrollar un producto con un lenguaje universal y que todo el mundo pueda disfrutar.",
+    "aboutTitle": "Sobre nosotros",
+    "aboutP1": "Aftos Studio es un estudio formado por jóvenes creativos que exploran el potencial de los videojuegos como medio de expresión y transmisión de ideas. Apostamos por la creatividad, la colaboración y el talento emergente, creando experiencias que van más allá del entretenimiento.",
+    "aboutP2": "Inspirados por los principios del humanismo cristiano, creemos en el poder de las historias para transmitir valores, explorar la condición humana y generar reflexión."
   },
   "sponsors": {
-    "eyebrow": "Partners",
-    "pageTitle": "Nuestros Sponsors",
-    "subtitle": "Organizaciones que creen en nuestra visión y nos ayudan a seguir creando experiencias únicas en el mundo del gaming independiente.",
-    "gridTitle": "Todos los Sponsors",
-    "ctaEyebrow": "Colabora",
-    "ctaTitle": "¿Quieres ser sponsor?",
-    "ctaDescription": "Únete a las organizaciones que apoyan el desarrollo de videojuegos independientes. Contacta con nosotros y descubre cómo colaborar.",
-    "ctaButton": "Contáctanos"
+    "pageTitle": "Sponsors"
   },
   "team": {
-    "eyebrow": "El Equipo",
-    "pageTitle": "Conoce al Equipo",
-    "subtitle": "Las personas detrás de Aftos Studio. Un equipo apasionado por crear experiencias de juego memorables.",
-    "carouselEyebrow": "Miembros",
     "carouselTitle": "Nuestro Equipo",
     "member1Name": "Javier Pardo de Santayana del Río",
     "member1Role": "Director del Proyecto",
@@ -109,7 +79,9 @@
     "member6Bio": "\"Maestro en las artes de la infomancia.\"",
     "member8Name": "Fernando de la Sota",
     "member8Role": "Recursos Humanos",
-    "member8Bio": "\"No solo te contrato... También te apruebo las vacaciones\""
+    "member8Bio": "\"No solo te contrato... También te apruebo las vacaciones\"",
+    "prev": "Ver anteriores",
+    "next": "Ver siguientes"
   },
   "donations": {
     "eyebrow": "Apóyanos",
@@ -173,11 +145,9 @@
     "taxRecurringCompany": "Donación desgravable recurrente"
   },
   "contact": {
-    "eyebrow": "Contacto",
     "title": "Contáctanos",
-    "subtitle": "¿Tienes alguna pregunta, propuesta o simplemente quieres saludarnos? Rellena el formulario y te responderemos lo antes posible.",
     "labelName": "Nombre",
-    "labelEmail": "Email",
+    "labelEmail": "Correo",
     "labelSubject": "Asunto",
     "labelMessage": "Mensaje",
     "placeholderName": "Tu nombre",
@@ -189,10 +159,15 @@
     "subjectSupport": "Soporte Técnico",
     "subjectPress": "Prensa / Medios",
     "subjectOther": "Otro",
-    "submit": "Enviar Mensaje",
+    "submit": "Enviar",
     "sending": "Enviando...",
     "success": "¡Mensaje enviado correctamente! Te responderemos lo antes posible.",
-    "error": "Algo salió mal. Inténtalo de nuevo o contáctanos directamente por email."
+    "error": "Algo salió mal. Inténtalo de nuevo o contáctanos directamente por email.",
+    "intro1": "¿Tienes una idea, una propuesta o simplemente quieres conocernos? Nos encanta conectar con personas apasionadas por los videojuegos.",
+    "intro2": "Si quieres colaborar con nosotros, tienes alguna consulta o te gustaría formar parte de nuestro próximo proyecto, estaremos encantados de escucharte.",
+    "invite": "Ponte en contacto con nosotros. ¡Estamos deseando conocerte!",
+    "emailLabel": "Email",
+    "follow": "Síguenos para descubrir nuestros proyectos, novedades y próximos lanzamientos."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -206,14 +181,18 @@
     "reject": "No, gracias"
   },
   "footer": {
-    "description": "Estudio independiente de desarrollo de videojuegos. Creamos experiencias que inspiran y conectan a jugadores de todo el mundo.",
-    "colNavigation": "Navegación",
-    "colCommunity": "Comunidad",
-    "colContact": "Contacto",
-    "linkTeam": "Equipo",
-    "linkSponsors": "Sponsors",
-    "linkCookies": "Configurar cookies",
+    "linkCookies": "Cookies",
     "copyright": "© 2026 Aftos Studio. Todos los derechos reservados.",
-    "madeWith": "Hecho con"
+    "quote": "“Haciendo de lo que nos apasiona, nuestro camino.”",
+    "legalNotice": "Aviso legal",
+    "privacy": "Privacidad",
+    "backToTop": "Volver arriba"
+  },
+  "legal": {
+    "noticeTitle": "Aviso legal",
+    "noticeBody": "Este texto es provisional. Aquí irá el aviso legal de Aftos Studio: quién es el titular de la web, sus datos de contacto y las condiciones de uso del sitio.\n\nPara cualquier consulta, escríbenos a info@aftosstudio.com.",
+    "privacyTitle": "Política de privacidad",
+    "privacyBody": "Este texto es provisional. Aquí irá la política de privacidad de Aftos Studio: qué datos recogemos (por ejemplo, los que nos envías con el formulario de contacto), para qué los usamos, cuánto tiempo los guardamos y cómo puedes ejercer tus derechos.\n\nPara cualquier consulta, escríbenos a info@aftosstudio.com.",
+    "back": "Volver al inicio"
   }
 }

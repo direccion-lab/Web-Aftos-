@@ -1,6 +1,6 @@
 import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { PublicLayout } from '@/layout/PublicLayout/PublicLayout'
-import { DonationPage, HomePage, NotFoundPage } from '@/pages'
+import { DonationPage, HomePage, LegalPage, NotFoundPage } from '@/pages'
 import { ROUTES } from './Routes.type'
 
 const routes: RouteObject[] = [
@@ -18,6 +18,14 @@ const routes: RouteObject[] = [
       {
         path: ROUTES.DONATIONS,
         element: <DonationPage />,
+      },
+      {
+        path: ROUTES.LEGAL_NOTICE,
+        element: <LegalPage kind="notice" />,
+      },
+      {
+        path: ROUTES.PRIVACY,
+        element: <LegalPage kind="privacy" />,
       },
     ],
   },

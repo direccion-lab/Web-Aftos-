@@ -1,8 +1,6 @@
 const BASE_KEY_NAMES = {
-  LANGUAGE: 'language',
   NAV: 'nav',
   HOME: 'home',
-  DONATION_BANNER: 'donationBanner',
   GAMES: 'games',
   SPONSORS: 'sponsors',
   ABOUT: 'about',
@@ -13,6 +11,7 @@ const BASE_KEY_NAMES = {
   COOKIES: 'cookies',
   FOOTER: 'footer',
   GAME_MODAL: 'gameModal',
+  LEGAL: 'legal',
 } as const
 
 type BaseKeyName = keyof typeof BASE_KEY_NAMES
@@ -32,18 +31,12 @@ function generateTranslationKeys<K extends string>(
 }
 
 export const TRANSLATION = {
-  LANGUAGE: generateTranslationKeys(BASE_KEYS.LANGUAGE, {
-    ES: 'es',
-    EN: 'en',
-    SPANISH: 'spanish',
-    ENGLISH: 'english',
-  }),
   NAV: generateTranslationKeys(BASE_KEYS.NAV, {
     HOME: 'home',
     GAMES: 'games',
     ABOUT: 'about',
     CONTACT: 'contact',
-    DONATE: 'donate',
+    MENU: 'menu',
   }),
   HOME: generateTranslationKeys(BASE_KEYS.HOME, {
     SLIDE_1_TITLE: 'slide1Title',
@@ -53,23 +46,10 @@ export const TRANSLATION = {
     SLIDE_4_TITLE: 'slide4Title',
     SLIDE_4_DESC: 'slide4Desc',
   }),
-  DONATION_BANNER: generateTranslationKeys(BASE_KEYS.DONATION_BANNER, {
-    EYEBROW: 'eyebrow',
-    TITLE: 'title',
-    DESCRIPTION: 'description',
-    CTA: 'cta',
-  }),
   GAMES: generateTranslationKeys(BASE_KEYS.GAMES, {
-    PAGE_TITLE: 'pageTitle',
-    FILTER_ALL: 'filterAll',
-    FILTER_STEAM: 'filterSteam',
-    FILTER_MOBILE: 'filterMobile',
-    STATUS_COMING_SOON: 'statusComingSoon',
-    STATUS_NEW: 'statusNew',
-    STATUS_AVAILABLE: 'statusAvailable',
-    EMPTY: 'empty',
     GAME_1_TITLE: 'game1Title',
-    GAME_1_GENRE: 'game1Genre',
+    IN_PROGRESS: 'inProgress',
+    DISCOVER: 'discover',
   }),
   GAME_MODAL: generateTranslationKeys(BASE_KEYS.GAME_MODAL, {
     DESCRIPTION_TITLE: 'descriptionTitle',
@@ -94,19 +74,9 @@ export const TRANSLATION = {
     DOWNLOAD_BUTTON: 'download_btn',
   }),
   SPONSORS: generateTranslationKeys(BASE_KEYS.SPONSORS, {
-    EYEBROW: 'eyebrow',
     PAGE_TITLE: 'pageTitle',
-    SUBTITLE: 'subtitle',
-    GRID_TITLE: 'gridTitle',
-    CTA_EYEBROW: 'ctaEyebrow',
-    CTA_TITLE: 'ctaTitle',
-    CTA_DESCRIPTION: 'ctaDescription',
-    CTA_BUTTON: 'ctaButton',
   }),
   ABOUT: generateTranslationKeys(BASE_KEYS.ABOUT, {
-    EYEBROW: 'eyebrow',
-    TITLE: 'title',
-    SUBTITLE: 'subtitle',
     MISSION_EYEBROW: 'missionEyebrow',
     MISSION_TITLE: 'missionTitle',
     MISSION_DESC: 'missionDesc',
@@ -121,12 +91,11 @@ export const TRANSLATION = {
     VALUE_2_DESC: 'value2Desc',
     VALUE_3_TITLE: 'value3Title',
     VALUE_3_DESC: 'value3Desc',
+    ABOUT_TITLE: 'aboutTitle',
+    ABOUT_P1: 'aboutP1',
+    ABOUT_P2: 'aboutP2',
   }),
   TEAM: generateTranslationKeys(BASE_KEYS.TEAM, {
-    EYEBROW: 'eyebrow',
-    PAGE_TITLE: 'pageTitle',
-    SUBTITLE: 'subtitle',
-    CAROUSEL_EYEBROW: 'carouselEyebrow',
     CAROUSEL_TITLE: 'carouselTitle',
     MEMBER_1_NAME: 'member1Name',
     MEMBER_1_ROLE: 'member1Role',
@@ -143,6 +112,8 @@ export const TRANSLATION = {
     MEMBER_8_NAME: 'member8Name',
     MEMBER_8_ROLE: 'member8Role',
     MEMBER_8_BIO: 'member8Bio',
+    PREV: 'prev',
+    NEXT: 'next',
   }),
   DONATIONS: generateTranslationKeys(BASE_KEYS.DONATIONS, {
     EYEBROW: 'eyebrow',
@@ -206,9 +177,7 @@ export const TRANSLATION = {
     TAX_RECURRING_COMPANY: 'taxRecurringCompany',
   }),
   CONTACT: generateTranslationKeys(BASE_KEYS.CONTACT, {
-    EYEBROW: 'eyebrow',
     TITLE: 'title',
-    SUBTITLE: 'subtitle',
     LABEL_NAME: 'labelName',
     LABEL_EMAIL: 'labelEmail',
     LABEL_SUBJECT: 'labelSubject',
@@ -226,6 +195,11 @@ export const TRANSLATION = {
     SENDING: 'sending',
     SUCCESS: 'success',
     ERROR: 'error',
+    INTRO_1: 'intro1',
+    INTRO_2: 'intro2',
+    INVITE: 'invite',
+    EMAIL_LABEL: 'emailLabel',
+    FOLLOW: 'follow',
   }),
   NOT_FOUND: generateTranslationKeys(BASE_KEYS.NOT_FOUND, {
     TITLE: 'title',
@@ -239,14 +213,18 @@ export const TRANSLATION = {
     REJECT: 'reject',
   }),
   FOOTER: generateTranslationKeys(BASE_KEYS.FOOTER, {
-    DESCRIPTION: 'description',
-    COL_NAVIGATION: 'colNavigation',
-    COL_COMMUNITY: 'colCommunity',
-    COL_CONTACT: 'colContact',
-    LINK_TEAM: 'linkTeam',
-    LINK_SPONSORS: 'linkSponsors',
     LINK_COOKIES: 'linkCookies',
     COPYRIGHT: 'copyright',
-    MADE_WITH: 'madeWith',
+    QUOTE: 'quote',
+    LEGAL_NOTICE: 'legalNotice',
+    PRIVACY: 'privacy',
+    BACK_TO_TOP: 'backToTop',
+  }),
+  LEGAL: generateTranslationKeys(BASE_KEYS.LEGAL, {
+    NOTICE_TITLE: 'noticeTitle',
+    NOTICE_BODY: 'noticeBody',
+    PRIVACY_TITLE: 'privacyTitle',
+    PRIVACY_BODY: 'privacyBody',
+    BACK: 'back',
   }),
 }

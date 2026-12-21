@@ -1,184 +1,125 @@
-import { fadeIn, fadeInUp, pulse, shimmerLine } from '@theme/animations'
+import { fadeInUp } from '@theme/animations'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
-export const PageWrapper = styled.div`
+export const Section = styled.div`
   width: 100%;
-  background: ${({ theme }) => theme.colors.primary};
   display: flex;
   flex-direction: column;
   align-items: center;
-`
-
-export const HeroArea = styled.section`
-  position: relative;
-  width: 100%;
-  padding: 80px 24px 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-
-  ${media.minMd} {
-    padding: 100px 40px 80px;
-  }
-`
-
-export const HeroDecoration = styled.div`
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    ${({ theme }) => theme.colors.accentMuted} 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  opacity: 0.3;
+  gap: 56px;
+  padding: 56px 24px 72px;
 
   ${media.md} {
-    width: 400px;
-    height: 400px;
+    gap: 32px;
+    padding: 40px 16px 56px;
   }
 `
 
-export const Eyebrow = styled.span`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accent};
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 1;
-  animation: ${fadeInUp} 0.5s ease backwards;
-  animation-delay: 0.1s;
-`
-
-export const EyebrowDot = styled.span`
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.accent};
-  animation: ${pulse} 2s ease-in-out infinite;
-  box-shadow: 0 0 8px ${({ theme }) => theme.colors.accentMuted};
-`
-
-export const Title = styled.h2`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 16px 0 12px;
-  position: relative;
-  z-index: 1;
-  animation: ${fadeInUp} 0.5s ease backwards;
-  animation-delay: 0.2s;
-`
-
-export const Subtitle = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.92rem, 1.8vw, 1.05rem);
-  font-weight: 400;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  line-height: 1.7;
-  max-width: 560px;
-  margin: 0;
-  position: relative;
-  z-index: 1;
-  animation: ${fadeInUp} 0.5s ease backwards;
-  animation-delay: 0.3s;
-`
-
-/* ---- Form Section ---- */
-
-export const FormSection = styled.section`
+export const Grid = styled.div`
   width: 100%;
-  max-width: 720px;
-  padding: 0 24px 80px;
-  animation: ${fadeIn} 0.6s ease backwards;
-  animation-delay: 0.4s;
+  max-width: 1410px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 8vw, 128px);
+  align-items: stretch;
 
-  ${media.minMd} {
-    padding: 0 40px 100px;
+  ${media.lg} {
+    grid-template-columns: 1fr;
+    max-width: 680px;
   }
 `
+
+/* ---- Tarjeta azul con el texto de contacto ---- */
+
+export const InfoCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 44px clamp(24px, 4.5vw, 68px);
+  background: ${({ theme }) => theme.colors.primary};
+  border: 4px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 36px;
+  box-shadow: 0 0 24px rgba(251, 216, 86, 0.4);
+
+  ${media.md} {
+    padding: 28px 22px;
+    border-radius: 26px;
+  }
+`
+
+export const InfoText = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  line-height: 1.35;
+  color: ${({ theme }) => theme.colors.textPrimary};
+`
+
+export const InfoHighlight = styled(InfoText)`
+  font-family: ${({ theme }) => theme.fonts.hand};
+  color: ${({ theme }) => theme.colors.accent};
+`
+
+export const EmailLink = styled.a`
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.accent};
+    text-decoration: underline;
+  }
+`
+
+export const Socials = styled.div`
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  padding: 8px 0;
+`
+
+export const SocialLink = styled.a`
+  display: inline-flex;
+  color: ${({ theme }) => theme.colors.accent};
+  transition: transform 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.accentHover};
+    transform: translateY(-3px);
+  }
+
+  ${media.md} {
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+  }
+`
+
+/* ---- Formulario en la tarjeta amarilla ---- */
 
 export const FormCard = styled.form`
-  position: relative;
-  background: linear-gradient(
-    135deg,
-    ${({ theme }) => theme.colors.surface} 0%,
-    ${({ theme }) => theme.colors.primary} 100%
-  );
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 20px;
-  padding: 48px 40px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  overflow: hidden;
-  box-shadow: 0 4px 40px ${({ theme }) => theme.colors.borderLight},
-    inset 0 1px 0 ${({ theme }) => theme.colors.borderLight};
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      ${({ theme }) => theme.colors.accent} 30%,
-      ${({ theme }) => theme.colors.accentSoft} 70%,
-      transparent 100%
-    );
-    opacity: 0.6;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      ${({ theme }) => theme.colors.accentMuted},
-      transparent
-    );
-    animation: ${shimmerLine} 8s ease-in-out infinite;
-    pointer-events: none;
-  }
+  gap: 14px;
+  padding: 34px clamp(20px, 2.4vw, 34px) 22px;
+  background: ${({ theme }) => theme.colors.accent};
+  border-radius: 36px;
 
   ${media.md} {
-    padding: 36px 24px;
-    gap: 20px;
+    padding: 26px 20px 22px;
+    border-radius: 26px;
   }
 `
 
 export const FormRow = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 16px;
 
   ${media.sm} {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 `
 
@@ -189,183 +130,159 @@ export const FieldGroup = styled.div`
 `
 
 export const Label = styled.label`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.78rem;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.primary};
+`
+
+const fieldStyles = `
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.4;
+  outline: none;
+  transition: box-shadow 0.2s ease;
 `
 
 export const Input = styled.input`
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.divider};
+  ${fieldStyles}
+  font-family: ${({ theme }) => theme.fonts.heading};
+  background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.textPrimary};
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  outline: none;
-  transition: all 0.3s ease;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.accent}66;
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accentMuted};
-  }
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.textMuted};
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(29, 50, 83, 0.35);
+  }
+
+  &:disabled {
+    opacity: 0.7;
   }
 `
 
 export const Select = styled.select`
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.divider};
+  ${fieldStyles}
+  font-family: ${({ theme }) => theme.fonts.heading};
+  background: ${({ theme }) => theme.colors.primary}
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBD856' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
   color: ${({ theme }) => theme.colors.textPrimary};
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A94B2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 16px;
   padding-right: 40px;
+  cursor: pointer;
 
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.accent}66;
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accentMuted};
+  &:invalid {
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+
+  option {
+    background: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.textPrimary};
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(29, 50, 83, 0.35);
   }
 `
 
 export const Textarea = styled.textarea`
-  width: 100%;
-  min-height: 140px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.divider};
-  color: ${({ theme }) => theme.colors.textPrimary};
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  outline: none;
+  ${fieldStyles}
+  min-height: 130px;
   resize: vertical;
-  transition: all 0.3s ease;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.accent}66;
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accentMuted};
-  }
+  font-family: ${({ theme }) => theme.fonts.heading};
+  background: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.textMuted};
   }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(29, 50, 83, 0.35);
+  }
 `
 
 export const SubmitButton = styled.button`
-  align-self: flex-start;
-  display: flex;
+  align-self: center;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 36px;
-  border-radius: 12px;
+  margin-top: 4px;
+  padding: 7px 18px;
+  background: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.accent};
   border: none;
-  background: linear-gradient(
-    135deg,
-    ${({ theme }) => theme.colors.accent} 0%,
-    ${({ theme }) => theme.colors.accentSoft} 100%
-  );
-  color: ${({ theme }) => theme.colors.primary};
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.88rem;
+  border-radius: 20px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px ${({ theme }) => theme.colors.accentMuted};
-  position: relative;
-  z-index: 1;
+  transition: transform 0.2s ease, background 0.2s ease;
 
-  &:hover {
+  &:hover:not(:disabled) {
+    background: ${({ theme }) => theme.colors.surface};
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px ${({ theme }) => theme.colors.accentMuted};
   }
 
-  &:active {
-    transform: translateY(0) scale(0.98);
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 3px;
   }
 
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.7;
     cursor: not-allowed;
-    transform: none;
-  }
-
-  ${media.sm} {
-    align-self: stretch;
-    justify-content: center;
   }
 `
 
-/* ---- Feedback Toast ---- */
+/* ---- Aviso de envío ---- */
 
 export const FeedbackToast = styled.div<{ $type: 'success' | 'error' }>`
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 12px 16px;
   border-radius: 12px;
-  background: ${({ $type, theme }) =>
-    $type === 'success' ? `${theme.colors.success}15` : `${theme.colors.error}15`};
-  border: 1px solid ${({ $type, theme }) =>
-    $type === 'success' ? `${theme.colors.success}33` : `${theme.colors.error}33`};
+  background: ${({ theme }) => theme.colors.primary};
+  border: 2px solid
+    ${({ $type, theme }) => ($type === 'success' ? theme.colors.success : theme.colors.error)};
   animation: ${fadeInUp} 0.4s ease;
-  position: relative;
-  z-index: 1;
 `
 
 export const FeedbackIcon = styled.span<{ $type: 'success' | 'error' }>`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: ${({ $type, theme }) =>
-    $type === 'success' ? `${theme.colors.success}20` : `${theme.colors.error}20`};
-  color: ${({ $type, theme }) => ($type === 'success' ? theme.colors.success : theme.colors.error)};
   flex-shrink: 0;
+  color: ${({ $type, theme }) => ($type === 'success' ? theme.colors.success : theme.colors.error)};
 `
 
 export const FeedbackText = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  line-height: 1.5;
   margin: 0;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: 1rem;
+  line-height: 1.4;
+  color: ${({ theme }) => theme.colors.textPrimary};
 `
 
 export const Spinner = styled.span`
   display: inline-block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 
   @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
   }
 `

@@ -1,168 +1,144 @@
-import ISOTIPO from '@assets/isotipo.png'
-import { useState } from 'react'
+import LOGO from '@assets/logo-light.png'
+import { Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { ROUTES, SECTION_IDS } from '@/router/Routes.type'
 import * as S from './Navbar.styled'
 
-type NavItem =
-  | { type: 'section'; labelKey: string; sectionId: string }
-  | { type: 'route'; labelKey: string; path: string }
+const NAV_ITEMS = [
+  { labelKey: TRANSLATION.NAV.ABOUT, sectionId: SECTION_IDS.ABOUT },
+  { labelKey: TRANSLATION.NAV.GAMES, sectionId: SECTION_IDS.GAMES },
+  { labelKey: TRANSLATION.NAV.CONTACT, sectionId: SECTION_IDS.CONTACT },
+]
 
-const NAV_ITEMS: NavItem[] = [
-  { type: 'section', labelKey: TRANSLATION.NAV.GAMES, sectionId: SECTION_IDS.GAMES },
-  { type: 'section', labelKey: TRANSLATION.NAV.ABOUT, sectionId: SECTION_IDS.ABOUT },
-  { type: 'section', labelKey: TRANSLATION.NAV.CONTACT, sectionId: SECTION_IDS.CONTACT },
+// Cada idioma se muestra con su propio nombre
+const LANGUAGES = [
+  { code: 'es', label: 'Español' },
+  { code: 'en', label: 'English' },
+  { code: 'ru', label: 'Русский' },
 ]
 
 const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId)
-  if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-interface NavbarProps {
-  theme: 'dark' | 'light'
-  onToggleTheme: () => void
-}
-
-export const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
+export const Navbar = () => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { t, i18n } = useTranslation()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
+  const langRef = useRef<HTMLDivElement>(null)
 
-  const isDark = theme === 'dark'
-  const currentLang = i18n.language
   const isHome = pathname === '/' || pathname === ROUTES.HOME
+  const current = LANGUAGES.find((l) => i18n.language?.startsWith(l.code)) ?? LANGUAGES[0]
 
-  const toggleLang = () => {
-    const cycle: Record<string, string> = { es: 'en', en: 'ru', ru: 'es' }
-    i18n.changeLanguage(cycle[currentLang] ?? 'es')
-  }
+  useEffect(() => {
+    if (!langOpen) return
+    const onPointer = (event: MouseEvent) => {
+      if (!langRef.current?.contains(event.target as Node)) setLangOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setLangOpen(false)
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [langOpen])
 
-  const handleNavClick = (item: NavItem) => {
-    if (item.type === 'section') {
-      if (isHome) scrollToSection(item.sectionId)
-      else {
-        navigate(ROUTES.HOME)
-        setTimeout(() => scrollToSection(item.sectionId), 100)
-      }
-    } else {
-      navigate(item.path)
+  const goToSection = (sectionId: string) => {
+    setMenuOpen(false)
+    if (isHome) scrollToSection(sectionId)
+    else {
+      navigate(ROUTES.HOME)
+      setTimeout(() => scrollToSection(sectionId), 100)
     }
   }
 
-  const getKey = (item: NavItem) => (item.type === 'section' ? item.sectionId : item.path)
-  const isActive = (item: NavItem) => item.type === 'route' && pathname === item.path
+  const goHome = () => {
+    setMenuOpen(false)
+    if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' })
+    else navigate(ROUTES.HOME)
+  }
+
+  const chooseLanguage = (code: string) => {
+    i18n.changeLanguage(code)
+    setLangOpen(false)
+    setMenuOpen(false)
+  }
 
   return (
-    <section style={{ position: 'absolute' }}>
-      <S.NavWrapper>
-        <S.Nav>
-          <S.GlowLine />
+    <S.NavWrapper>
+      <S.Nav aria-label={t(TRANSLATION.NAV.HOME)}>
+        <S.LogoButton type="button" onClick={goHome}>
+          <img src={LOGO} alt="Aftos Studio" width={100} height={40} />
+        </S.LogoButton>
 
-          <S.NavInner>
-            <S.Logo onClick={() => navigate(ROUTES.HOME)}>
-              <div>
-                <img src={ISOTIPO} alt="" width={35} height={35} />
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <S.LogoMain>AFTOS</S.LogoMain>
-                <S.LogoSub>STUDIO</S.LogoSub>
-              </div>
-            </S.Logo>
-
-            <S.NavLinks>
-              {NAV_ITEMS.map((item) => (
-                <S.NavLinkWrapper key={getKey(item)}>
-                  <S.NavLink $active={isActive(item)} onClick={() => handleNavClick(item)}>
-                    <S.LinkText>{t(item.labelKey)}</S.LinkText>
-                    <S.HoverGlow />
-                    {isActive(item) && <S.ActiveBar />}
-                  </S.NavLink>
-                </S.NavLinkWrapper>
-              ))}
-            </S.NavLinks>
-
-            <S.RightSection>
-              <S.LangButton onClick={toggleLang}>
-                <S.LangFlag>
-                  {currentLang === 'es' ? '🇪🇸' : currentLang === 'en' ? '🇬🇧' : '🇷🇺'}
-                </S.LangFlag>
-                <S.LangCode>{currentLang.toUpperCase()}</S.LangCode>
-              </S.LangButton>
-
-              <S.ThemeToggle onClick={onToggleTheme}>
-                <S.ToggleTrack>
-                  <S.ToggleThumb $isDark={isDark}>{isDark ? '🌙' : '☀️'}</S.ToggleThumb>
-                </S.ToggleTrack>
-              </S.ThemeToggle>
-
-              <S.DonateButton onClick={() => navigate(ROUTES.DONATIONS)}>
-                <S.DonateIcon>♥</S.DonateIcon>
-                {t(TRANSLATION.NAV.DONATE)}
-              </S.DonateButton>
-            </S.RightSection>
-
-            <S.MobileRight>
-              <S.ThemeToggleMini onClick={onToggleTheme}>{isDark ? '🌙' : '☀️'}</S.ThemeToggleMini>
-              <S.Hamburger onClick={() => setMobileOpen(!mobileOpen)} $open={mobileOpen}>
-                <span />
-                <span />
-                <span />
-              </S.Hamburger>
-            </S.MobileRight>
-          </S.NavInner>
-
-          <S.MobileMenu $open={mobileOpen}>
-            {NAV_ITEMS.map((item) => (
-              <S.MobileLink
-                key={getKey(item)}
-                $active={isActive(item)}
-                onClick={() => {
-                  handleNavClick(item)
-                  setMobileOpen(false)
-                }}
-              >
-                {t(item.labelKey)}
-              </S.MobileLink>
-            ))}
-
-            <S.MobileLangRow>
-              <S.MobileLangButton
-                $active={currentLang === 'es'}
-                onClick={() => i18n.changeLanguage('es')}
-              >
-                🇪🇸 ES
-              </S.MobileLangButton>
-              <S.MobileLangButton
-                $active={currentLang === 'en'}
-                onClick={() => i18n.changeLanguage('en')}
-              >
-                🇬🇧 EN
-              </S.MobileLangButton>
-              <S.MobileLangButton
-                $active={currentLang === 'ru'}
-                onClick={() => i18n.changeLanguage('ru')}
-              >
-                🇷🇺 RU
-              </S.MobileLangButton>
-            </S.MobileLangRow>
-
-            <S.MobileDonate
-              onClick={() => {
-                navigate(ROUTES.DONATIONS)
-                setMobileOpen(false)
-              }}
+        <S.Links>
+          {NAV_ITEMS.map((item) => (
+            <S.NavLink
+              key={item.sectionId}
+              type="button"
+              onClick={() => goToSection(item.sectionId)}
             >
-              <S.DonateIcon>♥</S.DonateIcon>
-              {t(TRANSLATION.NAV.DONATE)}
-            </S.MobileDonate>
-          </S.MobileMenu>
-        </S.Nav>
-      </S.NavWrapper>
-      <S.NavSpacer />
-    </section>
+              {t(item.labelKey)}
+            </S.NavLink>
+          ))}
+        </S.Links>
+
+        <S.Right>
+          <S.LangWrapper ref={langRef}>
+            <S.LangButton
+              type="button"
+              aria-expanded={langOpen}
+              onClick={() => setLangOpen((open) => !open)}
+            >
+              {current.label}
+            </S.LangButton>
+            {langOpen && (
+              <S.LangMenu>
+                {LANGUAGES.map((lang) => (
+                  <S.LangOption
+                    key={lang.code}
+                    type="button"
+                    lang={lang.code}
+                    aria-pressed={lang.code === current.code}
+                    onClick={() => chooseLanguage(lang.code)}
+                  >
+                    {lang.label}
+                  </S.LangOption>
+                ))}
+              </S.LangMenu>
+            )}
+          </S.LangWrapper>
+
+          <S.MenuButton
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label={t(TRANSLATION.NAV.MENU)}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </S.MenuButton>
+        </S.Right>
+      </S.Nav>
+
+      {menuOpen && (
+        <S.MobileMenu>
+          {NAV_ITEMS.map((item) => (
+            <S.MobileLink
+              key={item.sectionId}
+              type="button"
+              onClick={() => goToSection(item.sectionId)}
+            >
+              {t(item.labelKey)}
+            </S.MobileLink>
+          ))}
+        </S.MobileMenu>
+      )}
+    </S.NavWrapper>
   )
 }

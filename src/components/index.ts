@@ -1,6 +1,5 @@
 export { CookieBanner } from './CookieBanner/CookieBanner'
-export { CTABanner } from './CTABanner/CTABanner'
-export { DonationBanner } from './DonationBanner/DonationBanner'
 export { Footer } from './Footer/Footer'
-export { HeroSection } from './HeroSection/HeroSection'
 export { Navbar } from './Navbar/Navbar'
+export { HandTitle, PillTitle } from './SectionTitle/SectionTitle'
+export { SocialIcon, STUDIO_EMAIL, STUDIO_SOCIALS } from './SocialIcons/SocialIcons'

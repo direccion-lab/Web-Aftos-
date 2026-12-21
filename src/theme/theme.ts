@@ -1,21 +1,22 @@
+// Colores y tipografías de la web (plantilla "WEB PC")
 export const darkTheme = {
   colors: {
-    primary: '#151A2E',
-    secondary: '#546180',
-    tertiary: '#C0D5EB',
+    primary: '#1D3253',
+    secondary: '#5C7499',
+    tertiary: '#C8D8F0',
     background: '#F7F6F2',
-    accent: '#FFD758',
+    accent: '#FBD856',
 
-    surface: '#1C2240',
-    surfaceHover: '#232A4A',
-    overlay: 'rgba(21, 26, 46, 0.7)',
+    surface: '#26405C',
+    surfaceHover: '#2E4A6B',
+    overlay: 'rgba(29, 50, 83, 0.85)',
 
     textPrimary: '#fff',
-    textSecondary: '#C0D5ED',
-    textMuted: '#C0D5ED',
+    textSecondary: '#D3DFF0',
+    textMuted: '#A9BBD6',
 
-    accentHover: '#FFE17A',
-    accentMuted: 'rgba(255, 215, 88, 0.15)',
+    accentHover: '#FFE27E',
+    accentMuted: 'rgba(251, 216, 86, 0.15)',
     accentSoft: '#E6B800',
 
     info: '#5B9EF5',
@@ -23,39 +24,14 @@ export const darkTheme = {
     warning: '#FFAB4A',
     error: '#F87171',
 
-    border: 'rgba(84, 97, 128, 0.25)',
-    borderLight: 'rgba(84, 97, 128, 0.12)',
-    divider: 'rgba(192, 213, 235, 0.08)',
+    border: 'rgba(200, 216, 240, 0.25)',
+    borderLight: 'rgba(200, 216, 240, 0.12)',
+    divider: 'rgba(200, 216, 240, 0.08)',
+    grid: 'rgba(251, 216, 86, 0.1)',
   },
-}
-
-export const lightTheme = {
-  colors: {
-    primary: '#D5E1F2',
-    secondary: '#E0EAF5',
-    tertiary: '#B8CFEA',
-    background: '#EBF1F8',
-    accent: '#B8860B',
-
-    surface: '#FFFFFF',
-    surfaceHover: '#EDF3FA',
-    overlay: 'rgba(213, 225, 242, 0.85)',
-
-    textPrimary: '#1A1F35',
-    textSecondary: '#3D4663',
-    textMuted: '#6B7794',
-
-    accentHover: '#D4A017',
-    accentMuted: 'rgba(184, 134, 11, 0.12)',
-    accentSoft: '#9A7209',
-
-    info: '#2E6CC4',
-    success: '#258A5A',
-    warning: '#C47A0A',
-    error: '#C73B3B',
-
-    border: 'rgba(26, 31, 53, 0.18)',
-    borderLight: 'rgba(26, 31, 53, 0.10)',
-    divider: 'rgba(26, 31, 53, 0.07)',
+  fonts: {
+    heading: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    hand: "'Delius', 'Comic Neue', cursive",
+    body: "'Source Sans 3', 'Myriad Pro', 'Segoe UI', sans-serif",
   },
 }

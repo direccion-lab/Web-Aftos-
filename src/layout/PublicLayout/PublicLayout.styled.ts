@@ -1,23 +1,20 @@
 import styled from 'styled-components'
 
-export const SectionBackground = styled.section`
+// Fondo azul con la cuadrícula amarilla de la plantilla
+export const SectionBackground = styled.div`
+  position: relative;
   width: 100%;
-  min-height: 100vh; 
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; 
-  background-repeat: no-repeat;
-  background-color: #0b0d17; 
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(11, 13, 23, 0.4) 100%);
-    pointer-events: none;
-}
+  background-color: ${({ theme }) => theme.colors.primary};
+  background-image:
+    linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
+    linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px);
+  background-size: 128px 128px;
+  background-position: -2px -2px;
+
+  @media (max-width: 768px) {
+    background-size: 72px 72px;
+  }
 `

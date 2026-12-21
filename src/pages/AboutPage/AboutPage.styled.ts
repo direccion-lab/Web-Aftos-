@@ -1,158 +1,203 @@
-import BANNER from '@assets/Banner_team.png'
-import { fadeInUp, pulse } from '@theme/animations'
-import { BREAKPOINTS, media } from '@theme/breakpoints'
+import { fadeIn } from '@theme/animations'
+import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
-export const PageWrapper = styled.main`
+export const Section = styled.div`
   width: 100%;
-  min-height: 100vh;
-  background: ${({ theme }) => theme.colors.primary};
   display: flex;
   flex-direction: column;
-  padding-bottom: 80px;
-
-  ${media.minMd} {
-    gap: 80px;
-    padding-bottom: 100px;
-  }
-`
-
-export const ContentSection = styled.section`
-  width: 100%;
-  max-width: ${BREAKPOINTS.xl}px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  animation: ${fadeInUp} 0.6s ease backwards;
-  animation-delay: 0.2s;
-
-  ${media.minMd} {
-    padding: 0 40px;
-    gap: 64px;
-  }
-`
-
-export const Block = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-`
-
-export const BlockEyebrow = styled.span`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accent};
-  display: flex;
   align-items: center;
-  gap: 8px;
+  padding: 56px 16px 24px;
+
+  ${media.md} {
+    padding: 40px 12px 16px;
+  }
 `
 
-export const BlockEyebrowDot = styled.span`
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+// Foto del equipo a todo lo ancho con la tarjeta amarilla encima
+export const Banner = styled.div`
+  position: relative;
+  width: 100%;
+  max-width: 1880px;
+  min-height: clamp(380px, 33vw, 640px);
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 20%;
+  border-radius: 40px;
+  overflow: hidden;
+
+  ${media.lg} {
+    padding-right: 6%;
+  }
+
+  ${media.md} {
+    min-height: 0;
+    flex-direction: column;
+    padding-right: 0;
+    border-radius: 28px;
+  }
+`
+
+export const Photo = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.85) brightness(0.92);
+
+  ${media.md} {
+    position: static;
+    height: 220px;
+  }
+`
+
+export const Card = styled.div`
+  position: relative;
+  align-self: flex-start;
+  width: min(520px, 100%);
+  padding: 36px 44px 44px;
   background: ${({ theme }) => theme.colors.accent};
-  animation: ${pulse} 2s ease-in-out infinite;
-  box-shadow: 0 0 8px ${({ theme }) => theme.colors.accentMuted};
+  border-radius: 0 0 40px 40px;
+  color: ${({ theme }) => theme.colors.primary};
+
+  ${media.md} {
+    width: 100%;
+    padding: 28px 24px 32px;
+    border-radius: 0;
+  }
 `
 
-export const BlockTitle = styled.h3`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  letter-spacing: 2px;
+export const CardTitle = styled.h2`
+  margin: 0 0 22px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
   text-transform: uppercase;
-  margin: 0;
+  text-align: center;
 `
 
-export const BlockDescription = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-  text-align: justify;
+export const CardText = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
   font-weight: 400;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  line-height: 1.7;
-  margin: 0;
+  line-height: 1.45;
+
+  & + & {
+    margin-top: 1.1em;
+  }
 `
 
-export const Divider = styled.div`
-  width: 60px;
-  height: 2px;
+export const Tabs = styled.div`
+  width: 100%;
+  max-width: 1160px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding: 0 24px;
+
+  ${media.md} {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 36px;
+    padding: 0;
+  }
+`
+
+export const Tab = styled.button<{ $active: boolean }>`
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.25rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: ${({ theme, $active }) => ($active ? theme.colors.accent : theme.colors.textPrimary)};
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.accent};
+  }
+
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.accent};
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+
+  ${media.md} {
+    flex: 1;
+    padding: 6px 2px;
+  }
+`
+
+export const Panel = styled.div`
+  width: 100%;
+  max-width: 1160px;
+  margin-top: 28px;
+  padding: 0 24px;
+  text-align: center;
+  animation: ${fadeIn} 0.35s ease;
+
+  ${media.md} {
+    padding: 0 4px;
+  }
+`
+
+export const PanelTitle = styled.h3`
+  margin: 0 0 16px;
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 400;
+  color: ${({ theme }) => theme.colors.accent};
+`
+
+export const PanelText = styled.p`
+  max-width: 880px;
   margin: 0 auto;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    ${({ theme }) => theme.colors.accent},
-    transparent
-  );
-  opacity: 0.5;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
+  line-height: 1.6;
+  color: ${({ theme }) => theme.colors.textSecondary};
 `
 
 export const ValuesGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
 
-  ${media.md} {
+  ${media.lg} {
     grid-template-columns: 1fr;
-    gap: 16px;
+    max-width: 640px;
+    margin: 0 auto;
   }
 `
 
 export const ValueCard = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  border-radius: 16px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.borderLight};
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &:hover {
-    transform: translateY(-4px);
-    border-color: ${({ theme }) => theme.colors.accent}44;
-    box-shadow: 0 12px 40px ${({ theme }) => theme.colors.borderLight},
-      0 0 30px ${({ theme }) => theme.colors.accentMuted};
-  }
-
-  ${media.xs} {
-    padding: 20px;
-    border-radius: 12px;
-  }
+  padding: 24px 26px 26px;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 3px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 26px;
 `
 
 export const ValueTitle = styled.h4`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  margin: 0;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-`
-
-export const ValueDescription = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.88rem;
+  margin: 0 0 10px;
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: 1.3rem;
   font-weight: 400;
-  color: ${({ theme }) => theme.colors.textMuted};
-  line-height: 1.6;
-  margin: 0;
+  color: ${({ theme }) => theme.colors.accent};
 `
 
-export const Image = styled.div`
-    background-image: url(${BANNER});
-    border-radius: 16px;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    width: 100%;
-    height: 400px;
+export const ValueText = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: ${({ theme }) => theme.colors.textSecondary};
 `
