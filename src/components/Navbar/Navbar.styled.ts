@@ -15,23 +15,27 @@ export const NavWrapper = styled.header`
   }
 `
 
+// Columnas laterales iguales: los enlaces quedan en el centro exacto de la barra
+// aunque el logo y el botón de idioma no midan lo mismo
 export const Nav = styled.nav`
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   height: 62px;
-  padding: 0 20px 0 26px;
+  padding: 0 22px;
   background: ${({ theme }) => theme.colors.primary};
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 
   ${media.md} {
+    grid-template-columns: auto 1fr;
     height: 56px;
     padding: 0 10px 0 16px;
   }
 `
 
 export const LogoButton = styled.button`
+  justify-self: start;
   display: flex;
   align-items: center;
   padding: 0;
