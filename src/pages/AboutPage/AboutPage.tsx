@@ -161,13 +161,14 @@ export const AboutPage = () => {
         </S.Card>
       </S.Banner>
 
-      <S.Pillars ref={pillarsRef} onKeyDown={onKeyDown} data-grid-center>
+      <S.Pillars ref={pillarsRef} onKeyDown={onKeyDown} data-grid-block>
         {LAYERS.map((item) => {
           const active = layer === item
           return (
             <S.Layer
               key={item}
               $active={active}
+              $closed={item === 'none'}
               $wideOnly={item === 'both'}
               data-active={active}
               aria-hidden={!active}

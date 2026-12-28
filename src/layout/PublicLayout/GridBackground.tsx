@@ -3,8 +3,10 @@ import { useLocation } from 'react-router-dom'
 import * as S from './PublicLayout.styled'
 
 // Fondo de toda la web: cuadrícula y textura. Si la página tiene un bloque con
-// data-grid-center, la cuadrícula se desplaza en vertical para que el centro de
-// ese bloque caiga en mitad de una fila de cuadros.
+// data-grid-block, la cuadrícula se desplaza en vertical para que ese bloque
+// empiece en una línea, y su alto se ajusta a cuadros enteros para que acabe en
+// otra. --row-shift baja medio cuadro lo que deba quedar en mitad de una fila
+// cuando el número de filas es par.
 export const GridBackground = () => {
   const ref = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState(0)
@@ -14,7 +16,7 @@ export const GridBackground = () => {
   useLayoutEffect(() => {
     const layer = ref.current
     if (!layer) return
-    const target = document.querySelector<HTMLElement>('[data-grid-center]')
+    const target = document.querySelector<HTMLElement>('[data-grid-block]')
 
     const align = () => {
       const pattern = layer.firstElementChild
@@ -24,9 +26,12 @@ export const GridBackground = () => {
       }
       const cell = Number.parseFloat(getComputedStyle(pattern).backgroundSize)
       if (!cell) return
-      const box = target.getBoundingClientRect()
-      const center = box.top + box.height / 2 - layer.getBoundingClientRect().top
-      setOffset(Math.round(((center + cell / 2) % cell) * 10) / 10)
+      target.style.minHeight = ''
+      const rows = Math.ceil(target.offsetHeight / cell - 0.02)
+      target.style.minHeight = `${rows * cell}px`
+      target.style.setProperty('--row-shift', rows % 2 ? '0px' : `${cell / 2}px`)
+      const top = target.getBoundingClientRect().top - layer.getBoundingClientRect().top
+      setOffset(Math.round((top % cell) * 10) / 10)
     }
 
     align()

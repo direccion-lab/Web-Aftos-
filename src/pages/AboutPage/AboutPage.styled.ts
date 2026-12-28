@@ -103,22 +103,28 @@ export const CardText = styled.p`
 // Fila MISIÓN · VALORES · VISIÓN: al pulsar, la palabra se cambia por su banner.
 // Se mide en cuadros del fondo (--cell): deja dos a cada lado y reparte los once
 // del centro en tres huecos iguales, los mismos para las palabras y los banners.
+// En vertical van tres cuadros justos desde la foto hasta el título del equipo
+// (GridBackground), con los banners en el centro.
 export const Pillars = styled.div`
   --cell: calc(100cqw / 15);
   --gap: calc(var(--cell) * 0.655);
   width: calc(var(--cell) * 11);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin: calc(var(--cell) * 0.3) auto 0;
+  align-content: center;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 18px 0;
 
   ${media.md} {
     width: calc(100% - 24px);
-    margin-top: 28px;
+    padding: 24px 0;
   }
 `
 
-export const Layer = styled.div<{ $active: boolean; $wideOnly: boolean }>`
+export const Layer = styled.div<{ $active: boolean; $closed: boolean; $wideOnly: boolean }>`
   grid-area: 1 / 1;
+  transform: ${({ $closed }) => ($closed ? 'translateY(var(--row-shift, 0px))' : 'none')};
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
