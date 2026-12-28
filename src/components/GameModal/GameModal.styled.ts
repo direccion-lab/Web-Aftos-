@@ -1,5 +1,5 @@
 import HERO_BG from '@assets/game-modal-bg.webp'
-import TEXTURE from '@assets/texture-bg.svg'
+import TEXTURE from '@assets/texture-bg.webp'
 import { fadeInUp } from '@theme/animations'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
@@ -212,7 +212,7 @@ export const Content = styled.div`
     linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     url("${TEXTURE}");
-  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 900px 900px;
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1800px 967px;
   background-position: 0 -1px, -1px 0, 0 0;
 
   ${media.md} {

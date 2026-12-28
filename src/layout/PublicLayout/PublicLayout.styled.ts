@@ -1,9 +1,9 @@
-import TEXTURE from '@assets/texture-bg.svg'
+import TEXTURE from '@assets/texture-bg.webp'
 import styled from 'styled-components'
 
 // Fondo azul con textura y la cuadrícula amarilla de la plantilla.
-// La textura (texture-bg.svg) es ruido generado: nítida en cualquier pantalla y
-// se repite sin cortes.
+// La textura (texture-bg.webp) son las manchas de la plantilla, con transparencia
+// y los bordes fundidos para que no se note dónde se repite.
 export const SectionBackground = styled.div`
   position: relative;
   width: 100%;
@@ -18,7 +18,7 @@ export const SectionBackground = styled.div`
   background-size:
     128px 128px,
     128px 128px,
-    900px 900px;
+    1800px 967px;
   background-position:
     -2px -2px,
     -2px -2px,
@@ -28,6 +28,6 @@ export const SectionBackground = styled.div`
     background-size:
       72px 72px,
       72px 72px,
-      900px 900px;
+      1800px 967px;
   }
 `

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import artLeadImg from '@/assets/art_lead.png'
 import digitalArtistImg from '@/assets/digital_artist.png'
 import directorImg from '@/assets/director.png'
+import graphicDesignerImg from '@/assets/graphic_designer.webp'
 import programmerImg from '@/assets/programmer.png'
 import rrhhImg from '@/assets/rrhh.png'
 import { PillTitle } from '@/components/SectionTitle/SectionTitle'
@@ -56,12 +57,12 @@ const TEAM_MEMBERS: TeamMember[] = [
     socials: [],
   },
   {
-    // Sin foto todavía: mientras tanto se ven sus iniciales
     id: 'natalia',
     nameKey: TRANSLATION.TEAM.MEMBER_9_NAME,
     roleKey: TRANSLATION.TEAM.MEMBER_9_ROLE,
     bioKey: TRANSLATION.TEAM.MEMBER_9_BIO,
     initials: 'NG',
+    image: graphicDesignerImg,
     socials: [],
   },
 ]
