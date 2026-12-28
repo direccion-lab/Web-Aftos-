@@ -6,8 +6,18 @@ export const Section = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding-top: 40px;
+  container-type: inline-size;
+`
+
+// Ocupa una fila de la cuadrícula, así la franja empieza justo en la línea de abajo
+export const Heading = styled.div`
+  display: grid;
+  place-items: center;
+  height: calc(100cqw / 15);
+
+  ${media.md} {
+    height: calc(100cqw / 6);
+  }
 `
 
 // Franja azul con líneas amarillas arriba y abajo
@@ -37,7 +47,7 @@ export const SponsorLink = styled.a`
   transition: opacity 0.2s ease, transform 0.2s ease;
 
   img {
-    width: min(340px, 78vw);
+    width: min(240px, 60vw);
     height: auto;
   }
 

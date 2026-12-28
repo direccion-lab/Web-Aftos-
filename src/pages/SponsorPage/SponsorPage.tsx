@@ -19,7 +19,9 @@ export const SponsorPage = () => {
 
   return (
     <S.Section>
-      <HandTitle>{t(TRANSLATION.SPONSORS.PAGE_TITLE)}</HandTitle>
+      <S.Heading data-grid-start>
+        <HandTitle>{t(TRANSLATION.SPONSORS.PAGE_TITLE)}</HandTitle>
+      </S.Heading>
       <S.Band>
         {SPONSORS.map((sponsor) => (
           <S.SponsorLink

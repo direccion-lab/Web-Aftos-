@@ -8,11 +8,11 @@ export const Section = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 56px;
-  padding: 56px 24px 72px;
+  padding: 56px 24px 24px;
 
   ${media.md} {
     gap: 32px;
-    padding: 40px 16px 56px;
+    padding: 40px 16px 24px;
   }
 `
 
