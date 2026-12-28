@@ -7,17 +7,30 @@ export const Section = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 56px;
-  padding: 56px 24px 24px;
+  container-type: inline-size;
+  padding-bottom: 24px;
+`
+
+// El título queda centrado en una fila de la cuadrícula y las tarjetas empiezan
+// en la línea de abajo, o medio cuadro después si la fila es demasiado baja
+export const Heading = styled.div`
+  --cell: calc(100cqw / 15);
+  display: grid;
+  place-items: center;
+  height: var(--cell);
+
+  @media (max-width: 1600px) {
+    padding-bottom: calc(var(--cell) / 2);
+    box-sizing: content-box;
+  }
 
   ${media.md} {
-    gap: 32px;
-    padding: 40px 16px 24px;
+    --cell: calc(100cqw / 6);
   }
 `
 
 export const Grid = styled.div`
-  width: 100%;
+  width: calc(100% - 48px);
   max-width: 1410px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -27,6 +40,10 @@ export const Grid = styled.div`
   ${media.lg} {
     grid-template-columns: 1fr;
     max-width: 680px;
+  }
+
+  ${media.md} {
+    width: calc(100% - 32px);
   }
 `
 

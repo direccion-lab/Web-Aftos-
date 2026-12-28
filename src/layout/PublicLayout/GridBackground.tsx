@@ -7,7 +7,8 @@ import * as S from './PublicLayout.styled'
 // empiece en una línea, y su alto se ajusta a cuadros enteros para que acabe en
 // otra. --row-shift baja medio cuadro lo que deba quedar en mitad de una fila
 // cuando el número de filas es par.
-// Los bloques con data-grid-start bajan lo justo para empezar en la línea siguiente.
+// Los bloques con data-grid-start bajan lo justo para empezar en la línea siguiente
+// (o suben, si la anterior está a menos de un 15 % de cuadro).
 export const GridBackground = () => {
   const ref = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState(0)
@@ -39,7 +40,7 @@ export const GridBackground = () => {
       for (const block of document.querySelectorAll<HTMLElement>('[data-grid-start]')) {
         block.style.marginTop = ''
         const row = (topOf(block) - start) / cell
-        block.style.marginTop = `${(Math.ceil(row - 0.02) - row) * cell}px`
+        block.style.marginTop = `${(Math.ceil(row - 0.15) - row) * cell}px`
       }
     }
 

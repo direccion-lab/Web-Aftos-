@@ -61,7 +61,9 @@ export const ContactPage = () => {
 
   return (
     <S.Section>
-      <PillTitle>{t(TRANSLATION.CONTACT.TITLE)}</PillTitle>
+      <S.Heading data-grid-start>
+        <PillTitle>{t(TRANSLATION.CONTACT.TITLE)}</PillTitle>
+      </S.Heading>
 
       <S.Grid>
         <S.InfoCard>
