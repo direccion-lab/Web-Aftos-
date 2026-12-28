@@ -15,7 +15,7 @@ export const Section = styled.div`
 export const Intro = styled.div`
   --cell: calc(100cqw / 15);
   width: calc(var(--cell) * 11);
-  min-height: calc(var(--cell) * 5);
+  min-height: calc(var(--cell) * 4);
   margin-top: calc(var(--cell) * 0.75);
   display: grid;
   grid-template-columns: calc(var(--cell) * 4.7) calc(var(--cell) * 5.75);
@@ -36,59 +36,56 @@ export const Intro = styled.div`
   }
 `
 
-// El título ocupa la segunda fila de cuadros y el texto empieza debajo de la línea.
+// El título ocupa la primera fila de cuadros y el texto empieza debajo de la línea.
 // Con la separación de arriba, las líneas del fondo caen entre renglones.
 export const IntroCopy = styled.div`
   align-self: start;
-  padding-top: var(--cell);
-
-  ${media.xxl} {
-    padding-top: 0;
-  }
 `
 
 export const IntroTitle = styled.h2`
   display: flex;
   align-items: flex-end;
   height: var(--cell);
-  margin: 0 0 calc(var(--cell) * 0.2);
+  margin: 0 0 calc(var(--cell) * 0.12);
   padding-bottom: calc(var(--cell) * 0.16);
+
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.8rem, 2.4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.accent};
 
   ${media.lg} {
     height: auto;
     margin-bottom: 18px;
     padding: 0;
   }
-
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1.6rem, 2vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accent};
 `
 
 export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1rem, 0.89vw, 1.45rem);
+  font-size: clamp(1rem, 1vw, 1.6rem);
   font-weight: 400;
   line-height: 1.5;
   color: ${({ theme }) => theme.colors.textPrimary};
 
   & + & {
-    margin-top: 1em;
+    margin-top: 0.65em;
   }
 `
 
 // Las medidas de las fotos son relativas a este bloque (cqw): el conjunto se
 // encoge entero sin descolocarse
 export const Photos = styled.div`
-  width: 100%;
+  justify-self: end;
+  width: 78%;
   container-type: inline-size;
 
   ${media.lg} {
-    max-width: 560px;
+    justify-self: center;
+    max-width: 440px;
   }
 `
 
@@ -185,23 +182,42 @@ export const Word = styled.button<{ $accent: boolean }>`
   font-weight: 800;
   text-transform: uppercase;
   color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
-  transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.25s ease;
+  position: relative;
+  transition: color 0.2s ease;
 
-  /* Luz amarilla, como la portada del juego */
+  /* Marco con luz amarilla, como la portada del juego: la luz sale del borde
+     y las letras quedan limpias */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--cell) * -0.12) 10%;
+    border: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 26px;
+    box-shadow: 0 0 40px rgba(251, 216, 86, 0.6);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+  }
+
   &:hover,
   &:focus-visible {
     color: ${({ theme }) => theme.colors.accent};
-    text-shadow: 0 0 14px rgba(251, 216, 86, 0.55), 0 0 36px rgba(251, 216, 86, 0.5);
   }
 
-  &:hover {
-    transform: translateY(-2px);
-  }
-
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.colors.accent};
-    outline-offset: 4px;
-    border-radius: 8px;
+  ${media.md} {
+    &::before {
+      inset: -6px 0;
+      border-radius: 16px;
+    }
   }
 `
 
