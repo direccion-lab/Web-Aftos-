@@ -1,7 +1,8 @@
-import { Download, X } from 'lucide-react'
+import { Clock, Download, HeartPulse, Users, Wrench, X } from 'lucide-react'
 import { useCallback, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import gameZip from '@/assets/downloads/Presskit.zip?url'
+import { PillTitle } from '@/components/SectionTitle/SectionTitle'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './GameModal.styled'
 
@@ -11,7 +12,28 @@ interface GameModalProps {
   coverImage?: string
 }
 
-const FEATURE_ICONS = ['⚔️', '🗺️', '🧙', '🏰']
+const FEATURES = [
+  {
+    Icon: Clock,
+    titleKey: TRANSLATION.GAME_MODAL.FEATURE_1_TITLE,
+    descKey: TRANSLATION.GAME_MODAL.FEATURE_1_DESC,
+  },
+  {
+    Icon: HeartPulse,
+    titleKey: TRANSLATION.GAME_MODAL.FEATURE_2_TITLE,
+    descKey: TRANSLATION.GAME_MODAL.FEATURE_2_DESC,
+  },
+  {
+    Icon: Wrench,
+    titleKey: TRANSLATION.GAME_MODAL.FEATURE_3_TITLE,
+    descKey: TRANSLATION.GAME_MODAL.FEATURE_3_DESC,
+  },
+  {
+    Icon: Users,
+    titleKey: TRANSLATION.GAME_MODAL.FEATURE_4_TITLE,
+    descKey: TRANSLATION.GAME_MODAL.FEATURE_4_DESC,
+  },
+]
 
 export const GameModal = ({ isOpen, onClose, coverImage }: GameModalProps) => {
   const { t } = useTranslation()
@@ -49,89 +71,57 @@ export const GameModal = ({ isOpen, onClose, coverImage }: GameModalProps) => {
 
   return (
     <S.Overlay $visible={isOpen} onClick={handleOverlayClick}>
-      <S.Modal $visible={isOpen}>
-        <S.CloseButton onClick={onClose} aria-label={t(TRANSLATION.GAME_MODAL.CLOSE)}>
-          <X size={16} />
+      <S.Modal $visible={isOpen} role="dialog" aria-modal="true" aria-label={title}>
+        <S.CloseButton type="button" onClick={onClose} aria-label={t(TRANSLATION.GAME_MODAL.CLOSE)}>
+          <X size={24} strokeWidth={2.6} />
         </S.CloseButton>
 
-        <S.ModalHeader $coverImage={coverImage}>
-          <S.HeaderRunes>
-            <span>᛫</span>
-            <span>⚔</span>
-            <span>᛫</span>
-            <span>🜲</span>
-            <span>᛫</span>
-          </S.HeaderRunes>
-        </S.ModalHeader>
+        <S.Scroll>
+          {coverImage && <S.Cover src={coverImage} alt="" />}
 
-        <S.Content>
-          <S.ModalTitle data-text={title}>{title}</S.ModalTitle>
+          <S.Content>
+            <PillTitle>{title}</PillTitle>
 
-          <S.Section>
-            <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_TITLE)}</S.SectionTitle>
-            <S.HighlightText>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_SHORT)}</S.HighlightText>
-            <S.Text>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_FULL)}</S.Text>
-          </S.Section>
+            <S.Section>
+              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_TITLE)}</S.SectionTitle>
+              <S.HighlightText>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_SHORT)}</S.HighlightText>
+              <S.Text>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_FULL)}</S.Text>
+            </S.Section>
 
-          <S.Divider>
-            <S.DividerDot />
-          </S.Divider>
+            <S.Section>
+              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.STORY_TITLE)}</S.SectionTitle>
+              <S.Text>{t(TRANSLATION.GAME_MODAL.STORY_DESC)}</S.Text>
+            </S.Section>
 
-          <S.Section>
-            <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.STORY_TITLE)}</S.SectionTitle>
-            <S.Text>{t(TRANSLATION.GAME_MODAL.STORY_DESC)}</S.Text>
-          </S.Section>
+            <S.Section>
+              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.FEATURES_TITLE)}</S.SectionTitle>
+              <S.FeatureGrid>
+                {FEATURES.map(({ Icon, titleKey, descKey }) => (
+                  <S.FeatureCard key={titleKey}>
+                    <Icon size={32} strokeWidth={1.8} aria-hidden="true" />
+                    <S.FeatureTitle>{t(titleKey)}</S.FeatureTitle>
+                    <S.FeatureDesc>{t(descKey)}</S.FeatureDesc>
+                  </S.FeatureCard>
+                ))}
+              </S.FeatureGrid>
+            </S.Section>
 
-          <S.Divider>
-            <S.DividerDot />
-          </S.Divider>
-
-          <S.Section>
-            <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.FEATURES_TITLE)}</S.SectionTitle>
-            <S.FeatureGrid>
-              <S.FeatureCard>
-                <S.FeatureIcon>{FEATURE_ICONS[0]}</S.FeatureIcon>
-                <S.FeatureTitle>{t(TRANSLATION.GAME_MODAL.FEATURE_1_TITLE)}</S.FeatureTitle>
-                <S.FeatureDesc>{t(TRANSLATION.GAME_MODAL.FEATURE_1_DESC)}</S.FeatureDesc>
-              </S.FeatureCard>
-              <S.FeatureCard>
-                <S.FeatureIcon>{FEATURE_ICONS[1]}</S.FeatureIcon>
-                <S.FeatureTitle>{t(TRANSLATION.GAME_MODAL.FEATURE_2_TITLE)}</S.FeatureTitle>
-                <S.FeatureDesc>{t(TRANSLATION.GAME_MODAL.FEATURE_2_DESC)}</S.FeatureDesc>
-              </S.FeatureCard>
-              <S.FeatureCard>
-                <S.FeatureIcon>{FEATURE_ICONS[2]}</S.FeatureIcon>
-                <S.FeatureTitle>{t(TRANSLATION.GAME_MODAL.FEATURE_3_TITLE)}</S.FeatureTitle>
-                <S.FeatureDesc>{t(TRANSLATION.GAME_MODAL.FEATURE_3_DESC)}</S.FeatureDesc>
-              </S.FeatureCard>
-              <S.FeatureCard>
-                <S.FeatureIcon>{FEATURE_ICONS[3]}</S.FeatureIcon>
-                <S.FeatureTitle>{t(TRANSLATION.GAME_MODAL.FEATURE_4_TITLE)}</S.FeatureTitle>
-                <S.FeatureDesc>{t(TRANSLATION.GAME_MODAL.FEATURE_4_DESC)}</S.FeatureDesc>
-              </S.FeatureCard>
-            </S.FeatureGrid>
-          </S.Section>
-
-          <S.Divider>
-            <S.DividerDot />
-          </S.Divider>
-
-          <S.InfoRow>
-            <S.InfoBadge>
-              <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.LANGUAGES_TITLE)}</S.InfoLabel>
-              <S.InfoValue>{t(TRANSLATION.GAME_MODAL.LANGUAGES_LIST)}</S.InfoValue>
-            </S.InfoBadge>
-            <S.InfoBadge>
-              <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.PLATFORMS_TITLE)}</S.InfoLabel>
-              <S.InfoValue>{t(TRANSLATION.GAME_MODAL.PLATFORMS_DESC)}</S.InfoValue>
-            </S.InfoBadge>
-          </S.InfoRow>
-
-          <S.DownloadButton onClick={handleDownload}>
-            <Download size={22} />
-            <span>{t(TRANSLATION.GAME_MODAL.DOWNLOAD_BUTTON)}</span>
-          </S.DownloadButton>
-        </S.Content>
+            <S.InfoCard>
+              <S.InfoItem>
+                <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.LANGUAGES_TITLE)}</S.InfoLabel>
+                <S.InfoValue>{t(TRANSLATION.GAME_MODAL.LANGUAGES_LIST)}</S.InfoValue>
+              </S.InfoItem>
+              <S.InfoItem>
+                <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.PLATFORMS_TITLE)}</S.InfoLabel>
+                <S.InfoValue>{t(TRANSLATION.GAME_MODAL.PLATFORMS_DESC)}</S.InfoValue>
+              </S.InfoItem>
+              <S.DownloadButton type="button" onClick={handleDownload}>
+                <Download size={20} />
+                {t(TRANSLATION.GAME_MODAL.DOWNLOAD_BUTTON)}
+              </S.DownloadButton>
+            </S.InfoCard>
+          </S.Content>
+        </S.Scroll>
       </S.Modal>
     </S.Overlay>
   )

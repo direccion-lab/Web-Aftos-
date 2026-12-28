@@ -1,5 +1,22 @@
 import styled, { css } from 'styled-components'
 
+// Velo azul entre el vídeo y el texto. El tráiler tiene planos casi blancos,
+// así que detrás del texto tiene que ser casi opaco. Las medidas siguen la
+// posición del texto (su margen + 500px), no el ancho de la pantalla.
+const heroShadeDesktop = `
+  rgba(29, 50, 83, 0.96) 0%,
+  rgba(29, 50, 83, 0.94) calc(max(8%, 100px) + 500px),
+  rgba(29, 50, 83, 0.55) calc(max(8%, 100px) + 640px),
+  rgba(29, 50, 83, 0.1) calc(max(8%, 100px) + 860px),
+  transparent 100%
+`
+const heroShadeMobile = `
+  rgba(29, 50, 83, 0.97) 0%,
+  rgba(29, 50, 83, 0.92) 62%,
+  rgba(29, 50, 83, 0.25) 88%,
+  rgba(29, 50, 83, 0.15) 100%
+`
+
 export const CarouselWrapper = styled.section`
   position: relative;
   width: 100%;
@@ -45,18 +62,13 @@ export const SlideImage = styled.div<{ $src: string; $active: boolean }>`
     inset: 0;
     background: linear-gradient(
       to right,
-      rgba(29, 50, 83, 0.88) 0%,
-      rgba(29, 50, 83, 0.55) 40%,
-      rgba(29, 50, 83, 0.15) 65%,
-      transparent 100%
+      ${heroShadeDesktop}
     );
 
     @media (max-width: 768px) {
       background: linear-gradient(
         to top,
-        rgba(29, 50, 83, 0.95) 0%,
-        rgba(29, 50, 83, 0.6) 50%,
-        rgba(29, 50, 83, 0.3) 100%
+        ${heroShadeMobile}
       );
     }
   }
@@ -78,18 +90,13 @@ export const SlideVideoOverlay = styled.div`
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(29, 50, 83, 0.88) 0%,
-    rgba(29, 50, 83, 0.55) 40%,
-    rgba(29, 50, 83, 0.15) 65%,
-    transparent 100%
+    ${heroShadeDesktop}
   );
 
   @media (max-width: 768px) {
     background: linear-gradient(
       to top,
-      rgba(29, 50, 83, 0.95) 0%,
-      rgba(29, 50, 83, 0.6) 50%,
-      rgba(29, 50, 83, 0.3) 100%
+      ${heroShadeMobile}
     );
   }
 `
@@ -116,13 +123,12 @@ export const SlideContent = styled.div<{ $active: boolean }>`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 8%;
-  max-width: 700px;
+  /* deja sitio a la flecha en pantallas medianas */
+  padding-left: max(8%, 100px);
 
   @media (max-width: 768px) {
     justify-content: flex-end;
     padding: 0 24px 100px;
-    max-width: 100%;
   }
 `
 
@@ -142,11 +148,12 @@ export const GameLogo = styled.img<{ $active: boolean }>`
 `
 
 export const SlideTitle = styled.h2<{ $active: boolean }>`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
+  font-weight: 800;
   color: #fff;
   line-height: 1.1;
+  max-width: 500px;
   margin: 0 0 16px;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
   opacity: ${({ $active }) => ($active ? 1 : 0)};
@@ -155,15 +162,14 @@ export const SlideTitle = styled.h2<{ $active: boolean }>`
 `
 
 export const SlideDescription = styled.p<{ $active: boolean }>`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 400;
-  color: ${({ theme }) => theme.colors.tertiary};
-  opacity: 0.85;
-  line-height: 1.6;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  line-height: 1.5;
   margin: 0;
   max-width: 480px;
-  opacity: ${({ $active }) => ($active ? 0.85 : 0)};
+  opacity: ${({ $active }) => ($active ? 1 : 0)};
   transform: ${({ $active }) => ($active ? 'translateY(0)' : 'translateY(20px)')};
   transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
 `
@@ -191,7 +197,7 @@ export const ActionLink = styled.a`
   background: rgba(29, 50, 83, 0.5);
   backdrop-filter: blur(12px);
   color: #fff;
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -267,7 +273,7 @@ export const ArrowButton = styled.button<{ $side: 'left' | 'right' }>`
     ${({ $side }) => ($side === 'left' ? 'left: 28px;' : 'right: 28px;')}
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 768px) {
     display: none;
   }
 `
