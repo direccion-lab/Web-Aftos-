@@ -139,6 +139,14 @@ export const Word = styled.button<{ $accent: boolean }>`
   color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
   transition: color 0.2s ease, transform 0.2s ease;
 
+  ${media.lg} {
+    font-size: 2.3vw;
+  }
+
+  ${media.md} {
+    font-size: 1.25rem;
+  }
+
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
     transform: translateY(-2px);
@@ -160,15 +168,18 @@ export const Opened = styled.div<{ $side?: Side }>`
   min-width: 0;
   grid-column: ${({ $side }) => ($side ? 'auto' : '1 / -1')};
 
-  /* En ventanas estrechas el texto necesita algo más de ancho, hacia el centro */
-  ${media.lg} {
-    ${({ $side }) =>
-      $side &&
-      css`
-        width: calc(var(--cell) * 3.7);
-        justify-self: ${$side === 'left' ? 'start' : 'end'};
-      `}
-  }
+  /* Tres cuadros justos, de línea a línea; cuatro en ventanas estrechas para
+     que quepa el texto */
+  ${({ $side }) =>
+    $side &&
+    css`
+      width: calc(var(--cell) * 3);
+      justify-self: ${$side === 'left' ? 'start' : 'end'};
+
+      ${media.lg} {
+        width: calc(var(--cell) * 4);
+      }
+    `}
 
   ${media.md} {
     flex: 1 1 100%;
@@ -193,6 +204,12 @@ export const CloseButton = styled.button`
   svg {
     width: 100%;
     height: 100%;
+  }
+
+  ${media.lg} {
+    left: calc(100% + var(--cell) * 0.05);
+    width: calc(var(--cell) * 0.4);
+    height: calc(var(--cell) * 0.4);
   }
 
   ${media.md} {
@@ -309,7 +326,7 @@ export const BoxTitle = styled.h3`
 export const BoxText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(0.94rem, 0.92vw, 1.35rem);
+  font-size: clamp(0.86rem, 0.3rem + 0.67vw, 1.35rem);
   line-height: 1.4;
   color: ${({ theme }) => theme.colors.textPrimary};
 
