@@ -139,14 +139,6 @@ export const Word = styled.button<{ $accent: boolean }>`
   color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
   transition: color 0.2s ease, transform 0.2s ease;
 
-  ${media.lg} {
-    font-size: 2.3vw;
-  }
-
-  ${media.md} {
-    font-size: 1.25rem;
-  }
-
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
     transform: translateY(-2px);
@@ -162,24 +154,12 @@ export const Word = styled.button<{ $accent: boolean }>`
 type Side = 'left' | 'right'
 
 // $side es el borde que se queda fijo: Misión crece hacia la derecha y Visión
-// hacia la izquierda. Sin $side, el banner ocupa los tres huecos (Valores).
+// hacia la izquierda, con el mismo ancho que el primer y el tercer banner de
+// Valores. Sin $side, el banner ocupa los tres huecos (Valores).
 export const Opened = styled.div<{ $side?: Side }>`
   position: relative;
   min-width: 0;
   grid-column: ${({ $side }) => ($side ? 'auto' : '1 / -1')};
-
-  /* Tres cuadros justos, de línea a línea; cuatro en ventanas estrechas para
-     que quepa el texto */
-  ${({ $side }) =>
-    $side &&
-    css`
-      width: calc(var(--cell) * 3);
-      justify-self: ${$side === 'left' ? 'start' : 'end'};
-
-      ${media.lg} {
-        width: calc(var(--cell) * 4);
-      }
-    `}
 
   ${media.md} {
     flex: 1 1 100%;
@@ -204,12 +184,6 @@ export const CloseButton = styled.button`
   svg {
     width: 100%;
     height: 100%;
-  }
-
-  ${media.lg} {
-    left: calc(100% + var(--cell) * 0.05);
-    width: calc(var(--cell) * 0.4);
-    height: calc(var(--cell) * 0.4);
   }
 
   ${media.md} {
