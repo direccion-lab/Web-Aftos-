@@ -28,7 +28,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
   const { t } = useTranslation()
   const [current, setCurrent] = useState(0)
   const [direction, setDirection] = useState<'left' | 'right'>('right')
-  const [progressActive, setProgressActive] = useState(true)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const total = slides.length
@@ -38,10 +37,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       if (index === current) return
       setDirection(dir ?? (index > current ? 'right' : 'left'))
       setCurrent(index)
-      setProgressActive(false)
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => setProgressActive(true))
-      })
     },
     [current]
   )
@@ -61,10 +56,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [autoAdvanceMs, next])
-
-  useEffect(() => {
-    setProgressActive(true)
-  }, [])
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -147,8 +138,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
           />
         ))}
       </S.Indicators>
-
-      {autoAdvanceMs > 0 && <S.ProgressBar $active={progressActive} $duration={autoAdvanceMs} />}
     </S.CarouselWrapper>
   )
 }

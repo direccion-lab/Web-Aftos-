@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 // Velo azul entre el vídeo y el texto. El tráiler tiene planos casi blancos,
 // así que detrás del texto tiene que ser casi opaco. Las medidas siguen la
@@ -308,27 +308,4 @@ export const Indicator = styled.button<{ $active: boolean }>`
     background: ${({ $active, theme }) =>
       $active ? theme.colors.accent : 'rgba(192, 213, 235, 0.45)'};
   }
-`
-
-export const ProgressBar = styled.div<{ $active: boolean; $duration: number }>`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  z-index: 6;
-  background: linear-gradient(
-    90deg,
-    ${({ theme }) => theme.colors.accent},
-    ${({ theme }) => theme.colors.accentSoft}
-  );
-  ${({ $active, $duration }) =>
-    $active
-      ? css`
-          width: 100%;
-          transition: width ${$duration}ms linear;
-        `
-      : css`
-          width: 0%;
-          transition: none;
-        `}
 `
