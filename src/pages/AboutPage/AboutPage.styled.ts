@@ -111,7 +111,6 @@ export const Layer = styled.div<{ $active: boolean; $wideOnly: boolean }>`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--gap);
-  align-items: center;
   visibility: ${({ $active }) => ($active ? 'visible' : 'hidden')};
   opacity: ${({ $active }) => ($active ? 1 : 0)};
   transition:
@@ -122,12 +121,14 @@ export const Layer = styled.div<{ $active: boolean; $wideOnly: boolean }>`
     display: ${({ $wideOnly }) => ($wideOnly ? 'none' : 'flex')};
     flex-wrap: wrap;
     align-content: center;
+    align-items: center;
     gap: 16px 8px;
   }
 `
 
 export const Word = styled.button<{ $accent: boolean }>`
   flex: 1 1 0;
+  align-self: center;
   padding: 6px 4px;
   background: none;
   border: none;
@@ -212,12 +213,14 @@ export const CloseButton = styled.button`
 export const ValuesGrid = styled.div`
   flex: 1;
   min-width: 0;
+  height: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
 
   /* En el móvil, las tres tarjetas se deslizan en horizontal */
   ${media.md} {
+    height: auto;
     display: flex;
     gap: 12px;
     overflow-x: auto;
@@ -247,12 +250,19 @@ const appear = keyframes`
   from { opacity: 0; }
 `
 
+// Todos los banners miden lo mismo: 3,23 × 2,1 cuadros, como en la plantilla. Si
+// un texto necesita más alto, crecen todos a la vez.
 // El marco va en ::before para que se estire sin deformar ni recolocar el texto
 export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
   position: relative;
   isolation: isolate;
   flex: 1;
-  padding: clamp(18px, 1.5vw, 34px) clamp(16px, 1.6vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: calc(var(--cell) * 2.1);
+  padding: clamp(16px, 1.1vw, 30px) clamp(16px, 1.5vw, 40px);
   text-align: ${({ $centered }) => ($centered ? 'center' : 'left')};
 
   &::before {
@@ -283,7 +293,18 @@ export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
     padding: 18px 14px;
   }
 
+  /* En Valores, los tres títulos quedan a la misma altura */
+  ${({ $centered }) =>
+    $centered &&
+    css`
+      justify-content: flex-start;
+      padding-top: calc(var(--cell) * 0.42);
+    `}
+
   ${media.md} {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
     padding: 20px 18px;
   }
 `
@@ -300,8 +321,9 @@ export const BoxTitle = styled.h3`
 export const BoxText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(0.86rem, 0.3rem + 0.67vw, 1.35rem);
-  line-height: 1.4;
+  font-size: clamp(0.85rem, 0.885vw, 1.6rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.lg} {
@@ -310,6 +332,8 @@ export const BoxText = styled.p`
 
   ${media.md} {
     font-size: 0.94rem;
+    line-height: 1.4;
+    letter-spacing: 0;
   }
 
   & + & {
