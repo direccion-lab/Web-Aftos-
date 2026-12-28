@@ -11,15 +11,15 @@ export const Section = styled.div`
   padding-bottom: 24px;
 `
 
-// El título queda centrado en una fila de la cuadrícula y las tarjetas empiezan
-// en la línea de abajo, o medio cuadro después si la fila es demasiado baja
+// El título cuelga de una línea de la cuadrícula y las tarjetas empiezan
+// en la de abajo, o medio cuadro después si la fila es demasiado baja
 export const Heading = styled.div`
   --cell: calc(100cqw / 15);
   display: grid;
-  place-items: center;
+  place-items: start center;
   height: var(--cell);
 
-  @media (max-width: 1600px) {
+  ${media.xxl} {
     padding-bottom: calc(var(--cell) / 2);
     box-sizing: content-box;
   }
