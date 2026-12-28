@@ -351,11 +351,6 @@ export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
     background: ${({ theme }) => theme.colors.primary};
     border: 3px solid ${({ theme }) => theme.colors.accent};
     border-radius: 26px;
-    transition: box-shadow 0.25s ease;
-  }
-
-  &:hover::before {
-    box-shadow: 0 0 40px rgba(251, 216, 86, 0.6);
   }
 
   ${({ $growFrom }) =>

@@ -64,7 +64,6 @@ export const InfoCard = styled.div`
   background: ${({ theme }) => theme.colors.primary};
   border: 4px solid ${({ theme }) => theme.colors.accent};
   border-radius: 36px;
-  box-shadow: 0 0 24px rgba(251, 216, 86, 0.4);
 
   ${media.md} {
     padding: 28px 22px;
@@ -80,7 +79,8 @@ export const InfoText = styled.p`
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
-export const InfoHighlight = styled.span`
+export const InfoHighlight = styled(InfoText)`
+  font-size: calc(clamp(1rem, 0.95vw, 1.6rem) + 2pt);
   font-family: ${({ theme }) => theme.fonts.hand};
   color: ${({ theme }) => theme.colors.accent};
 `
