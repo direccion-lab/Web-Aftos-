@@ -68,9 +68,9 @@ export const BottomRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 18px;
 
-  ${media.lg} {
+  ${media.xl} {
     flex-wrap: wrap;
     justify-content: center;
     gap: 28px 36px;
@@ -78,12 +78,13 @@ export const BottomRow = styled.div`
 `
 
 export const Divider = styled.span`
+  flex-shrink: 0;
   width: 3px;
   height: 56px;
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 2px;
 
-  ${media.lg} {
+  ${media.xl} {
     display: none;
   }
 `
@@ -104,7 +105,7 @@ export const LogoButton = styled.button`
 export const Socials = styled.div`
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 `
 
 export const SocialLink = styled.a`
