@@ -32,7 +32,7 @@ export const Scroller = styled.div`
 // Ancho justo: si caben todas, quedan centradas; si no, se desliza
 export const Track = styled.div`
   display: flex;
-  gap: 30px;
+  gap: clamp(16px, 1.25vw, 24px);
   width: max-content;
   margin: 0 auto;
 
@@ -41,8 +41,10 @@ export const Track = styled.div`
   }
 `
 
+// Las seis tarjetas caben a la vez desde 1440px de ancho
 export const Card = styled.article`
-  width: 232px;
+  flex-shrink: 0;
+  width: clamp(200px, calc((100vw - 240px) / 6), 232px);
   display: flex;
   flex-direction: column;
   background: ${({ theme }) => theme.colors.primary};
@@ -80,11 +82,11 @@ export const Initials = styled.span`
 
 export const Role = styled.p`
   margin: 0;
-  padding: 7px 10px;
+  padding: 7px 6px;
   background: ${({ theme }) => theme.colors.accent};
   color: ${({ theme }) => theme.colors.primary};
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;

@@ -17,6 +17,7 @@ export const Section = styled.div`
   }
 `
 
+// Se alinea arriba para que la torre y la luna no se corten en pantallas anchas.
 // Fondo con el pueblo de Afesis en azul, a sangre (de borde a borde)
 // que se va haciendo transparente abajo para fundirse con el fondo de la web
 export const Panel = styled.div`
@@ -34,8 +35,8 @@ export const Panel = styled.div`
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url(${GAME_BG}) center bottom / cover no-repeat;
-    mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+    background: url(${GAME_BG}) center top / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 4%, #000 45%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
   }
 
   ${media.md} {

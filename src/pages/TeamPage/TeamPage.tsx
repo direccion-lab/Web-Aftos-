@@ -55,6 +55,15 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: rrhhImg,
     socials: [],
   },
+  {
+    // Sin foto todavía: mientras tanto se ven sus iniciales
+    id: 'natalia',
+    nameKey: TRANSLATION.TEAM.MEMBER_9_NAME,
+    roleKey: TRANSLATION.TEAM.MEMBER_9_ROLE,
+    bioKey: TRANSLATION.TEAM.MEMBER_9_BIO,
+    initials: 'NG',
+    socials: [],
+  },
 ]
 
 export const TeamPage = () => {
