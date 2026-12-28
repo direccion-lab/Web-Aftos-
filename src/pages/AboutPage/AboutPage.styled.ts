@@ -12,11 +12,12 @@ export const Section = styled.div`
 
 // Texto a la izquierda y fotos a la derecha, con dos cuadros libres a cada lado.
 // En tablet y móvil, las fotos pasan debajo del texto.
+// Un cuadro libre por arriba, cuatro de contenido y otro libre antes de los pilares
 export const Intro = styled.div`
   --cell: calc(100cqw / 15);
   width: calc(var(--cell) * 11);
-  min-height: calc(var(--cell) * 3);
-  margin-top: calc(var(--cell) * 0.75);
+  min-height: calc(var(--cell) * 4);
+  margin-top: var(--cell);
   display: grid;
   grid-template-columns: calc(var(--cell) * 4.7) calc(var(--cell) * 5.75);
   justify-content: space-between;
@@ -37,7 +38,7 @@ export const Intro = styled.div`
 `
 
 // El título ocupa la primera fila de cuadros y el texto empieza debajo de la línea.
-// Con la separación de arriba, las líneas del fondo caen entre renglones.
+// Cada renglón mide un cuarto de cuadro: las líneas del fondo caen siempre entre renglones.
 export const IntroCopy = styled.div`
   align-self: start;
 `
@@ -46,7 +47,7 @@ export const IntroTitle = styled.h2`
   display: flex;
   align-items: flex-end;
   height: var(--cell);
-  margin: 0 0 calc(var(--cell) * 0.12);
+  margin: 0;
   padding-bottom: calc(var(--cell) * 0.16);
 
   font-family: ${({ theme }) => theme.fonts.heading};
@@ -68,29 +69,34 @@ export const IntroText = styled.p`
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1rem, 1vw, 1.6rem);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: max(1.5em, calc(var(--cell) * 0.25));
   color: ${({ theme }) => theme.colors.textPrimary};
 
   & + & {
-    margin-top: 0.65em;
+    margin-top: calc(var(--cell) * 0.25);
+
+    ${media.lg} {
+      margin-top: 1em;
+    }
   }
 `
 
 // Las medidas de las fotos son relativas a este bloque (cqw): el conjunto se
 // encoge entero sin descolocarse
 export const Photos = styled.div`
-  align-self: end;
-  width: 100%;
+  justify-self: end;
+  width: 78%;
   container-type: inline-size;
 
   ${media.lg} {
-    max-width: 620px;
+    justify-self: center;
+    max-width: 440px;
   }
 `
 
 export const PhotoStack = styled.div`
   position: relative;
-  height: 48cqw;
+  height: 87cqw;
 `
 
 // Foto pegada con cinta amarilla
@@ -98,9 +104,9 @@ export const Snapshot = styled.div<{ $left: number; $top: number; $tilt: number 
   position: absolute;
   left: ${({ $left }) => $left}cqw;
   top: ${({ $top }) => $top}cqw;
-  width: 35.8cqw;
-  height: 34.7cqw;
-  padding: 1.5cqw;
+  width: 46cqw;
+  height: 44.6cqw;
+  padding: 1.9cqw;
   background: #fff;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
   transform: rotate(${({ $tilt }) => $tilt}deg);
@@ -108,17 +114,17 @@ export const Snapshot = styled.div<{ $left: number; $top: number; $tilt: number 
   img {
     display: block;
     width: 100%;
-    height: 28.8cqw;
+    height: 37cqw;
     object-fit: cover;
   }
 
   &::after {
     content: '';
     position: absolute;
-    top: -1.7cqw;
+    top: -2.2cqw;
     left: 50%;
-    width: 11.7cqw;
-    height: 3.4cqw;
+    width: 15cqw;
+    height: 4.4cqw;
     background: ${({ theme }) => theme.colors.accent};
     opacity: 0.88;
     transform: translateX(-50%) rotate(-3deg);
