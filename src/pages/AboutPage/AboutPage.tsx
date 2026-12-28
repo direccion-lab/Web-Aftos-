@@ -162,11 +162,11 @@ export const AboutPage = () => {
   return (
     <S.Section>
       <S.Intro>
-        <div>
+        <S.IntroCopy>
           <S.IntroTitle>{t(TRANSLATION.ABOUT.ABOUT_TITLE)}</S.IntroTitle>
           <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P1)}</S.IntroText>
           <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P2)}</S.IntroText>
-        </div>
+        </S.IntroCopy>
         <S.Photos>
           <S.PhotoStack>
             {SNAPSHOTS.map((snapshot) => (

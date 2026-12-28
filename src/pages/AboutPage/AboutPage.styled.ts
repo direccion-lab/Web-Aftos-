@@ -36,10 +36,32 @@ export const Intro = styled.div`
   }
 `
 
+// El título ocupa la segunda fila de cuadros y el texto empieza debajo de la línea.
+// Con la separación de arriba, las líneas del fondo caen entre renglones.
+export const IntroCopy = styled.div`
+  align-self: start;
+  padding-top: var(--cell);
+
+  ${media.xxl} {
+    padding-top: 0;
+  }
+`
+
 export const IntroTitle = styled.h2`
-  margin: 0 0 22px;
+  display: flex;
+  align-items: flex-end;
+  height: var(--cell);
+  margin: 0 0 calc(var(--cell) * 0.2);
+  padding-bottom: calc(var(--cell) * 0.16);
+
+  ${media.lg} {
+    height: auto;
+    margin-bottom: 18px;
+    padding: 0;
+  }
+
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1.8rem, 2.4vw, 3.8rem);
+  font-size: clamp(1.6rem, 2vw, 3.2rem);
   font-weight: 800;
   line-height: 1.1;
   text-transform: uppercase;
@@ -49,7 +71,7 @@ export const IntroTitle = styled.h2`
 export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1rem, 1vw, 1.6rem);
+  font-size: clamp(1rem, 0.89vw, 1.45rem);
   font-weight: 400;
   line-height: 1.5;
   color: ${({ theme }) => theme.colors.textPrimary};
@@ -163,10 +185,16 @@ export const Word = styled.button<{ $accent: boolean }>`
   font-weight: 800;
   text-transform: uppercase;
   color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.25s ease;
+
+  /* Luz amarilla, como la portada del juego */
+  &:hover,
+  &:focus-visible {
+    color: ${({ theme }) => theme.colors.accent};
+    text-shadow: 0 0 14px rgba(251, 216, 86, 0.55), 0 0 36px rgba(251, 216, 86, 0.5);
+  }
 
   &:hover {
-    color: ${({ theme }) => theme.colors.accent};
     transform: translateY(-2px);
   }
 
@@ -298,6 +326,11 @@ export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
     background: ${({ theme }) => theme.colors.primary};
     border: 3px solid ${({ theme }) => theme.colors.accent};
     border-radius: 26px;
+    transition: box-shadow 0.25s ease;
+  }
+
+  &:hover::before {
+    box-shadow: 0 0 40px rgba(251, 216, 86, 0.6);
   }
 
   ${({ $growFrom }) =>
