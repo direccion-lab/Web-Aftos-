@@ -113,8 +113,8 @@
     "success": "Message sent successfully! We'll get back to you soon.",
     "error": "Something went wrong. Please try again or contact us directly by email.",
     "intro1": "Do you have an idea or a proposal, or do you simply want to get to know us? We love connecting with people who are passionate about video games.",
-    "intro2": "If you'd like to work with us, have a question or would like to be part of our next project, we'll be happy to hear from you.",
-    "invite": "Get in touch with us. We can't wait to meet you!",
+    "intro2": "If you'd like to work with us, have a question or would like to be part of our next project,",
+    "invite": "we can't wait to meet you!",
     "emailLabel": "Email",
     "follow": "Follow us to discover our projects, news and upcoming releases."
   },

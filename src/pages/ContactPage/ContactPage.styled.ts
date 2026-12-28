@@ -80,7 +80,7 @@ export const InfoText = styled.p`
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
-export const InfoHighlight = styled(InfoText)`
+export const InfoHighlight = styled.span`
   font-family: ${({ theme }) => theme.fonts.hand};
   color: ${({ theme }) => theme.colors.accent};
 `

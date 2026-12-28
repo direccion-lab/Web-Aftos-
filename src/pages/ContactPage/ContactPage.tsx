@@ -68,8 +68,11 @@ export const ContactPage = () => {
       <S.Grid>
         <S.InfoCard>
           <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_1)}</S.InfoText>
-          <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_2)}</S.InfoText>
-          <S.InfoHighlight>{t(TRANSLATION.CONTACT.INVITE)}</S.InfoHighlight>
+          {/* Una sola frase: el final va en amarillo */}
+          <S.InfoText>
+            {t(TRANSLATION.CONTACT.INTRO_2)}{' '}
+            <S.InfoHighlight>{t(TRANSLATION.CONTACT.INVITE)}</S.InfoHighlight>
+          </S.InfoText>
           <S.InfoText>
             {t(TRANSLATION.CONTACT.EMAIL_LABEL)}:{' '}
             <S.EmailLink href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</S.EmailLink>
