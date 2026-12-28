@@ -27,7 +27,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     bioKey: TRANSLATION.TEAM.MEMBER_3_BIO,
     initials: 'JG',
     image: artLeadImg,
-    socials: [{ type: 'twitter', url: 'https://twitter.com/julgarod' }],
+    socials: [],
   },
   {
     id: 'daniel',

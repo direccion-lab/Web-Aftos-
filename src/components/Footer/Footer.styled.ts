@@ -82,7 +82,7 @@ export const BottomRow = styled.div`
 export const Divider = styled.span`
   flex-shrink: 0;
   width: 3px;
-  height: clamp(48px, 3.2vw, 84px);
+  height: clamp(32px, 2.1vw, 56px);
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 2px;
 
@@ -98,7 +98,7 @@ export const LogoButton = styled.button`
   cursor: pointer;
 
   img {
-    height: clamp(54px, 3.8vw, 98px);
+    height: clamp(46px, 2.9vw, 76px);
     width: auto;
     display: block;
   }
