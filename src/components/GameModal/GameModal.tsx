@@ -10,10 +10,11 @@ import {
   Wrench,
   X,
 } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './GameModal.styled'
+import { useGridSnap } from './useGridSnap'
 
 interface GameModalProps {
   isOpen: boolean
@@ -47,7 +48,9 @@ const FEATURE_COLUMNS: Feature[][] = [
 ]
 
 export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const scrollRef = useRef<HTMLDivElement>(null)
+  useGridSnap(scrollRef, i18n.language)
 
   useEffect(() => {
     if (!isOpen) return
@@ -73,7 +76,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
           <X size={40} strokeWidth={3.6} />
         </S.CloseButton>
 
-        <S.Scroll>
+        <S.Scroll ref={scrollRef}>
           <S.Hero>
             <S.GameLogo src={GAME_LOGO} alt="" />
             <S.HeroRow>
@@ -91,8 +94,8 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
 
           <S.Content>
             <S.Section>
-              <S.SectionTitle>{t(T.STORY_TITLE)}</S.SectionTitle>
-              <S.StoryCard>
+              <S.SectionTitle data-cell>{t(T.STORY_TITLE)}</S.SectionTitle>
+              <S.StoryCard data-snap="0">
                 {t(T.STORY_DESC)
                   .split('\n\n')
                   .map((text) => (
@@ -108,7 +111,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
                 {FEATURE_COLUMNS.map((features) => (
                   <S.FeatureColumn key={features[0].titleKey}>
                     {features.map(({ Icon, titleKey, descKey }) => (
-                      <S.FeatureCard key={titleKey}>
+                      <S.FeatureCard key={titleKey} data-snap="0.5">
                         <S.FeatureTitle>
                           <Icon size={30} strokeWidth={2} aria-hidden="true" />
                           {t(titleKey)}

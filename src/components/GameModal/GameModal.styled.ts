@@ -43,7 +43,10 @@ export const Modal = styled.div<{ $visible: boolean }>`
   }
 `
 
+// La cuadrícula tiene 13 cuadros de ancho en ordenador y 8 en móvil. Los textos,
+// las tarjetas y las separaciones se miden en cuadros (--cell) para que encajen.
 export const Scroll = styled.div`
+  container-type: inline-size;
   width: 100%;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -202,17 +205,20 @@ export const Tag = styled.li`
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 80px;
-  padding: 28px clamp(16px, 7.5vw, 86px) 80px;
+  --cell: calc(100cqw / 13);
+  gap: var(--cell);
+  padding: 0 var(--cell) 80px;
   background-image:
     linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     url("${TEXTURE}");
-  background-size: 86px 86px, 86px 86px, 900px 900px;
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 900px 900px;
+  background-position: 0 -1px, -1px 0, 0 0;
 
   ${media.md} {
-    gap: 52px;
-    padding: 20px 16px 44px;
+    --cell: calc(100cqw / 8);
+    padding: 0 calc(var(--cell) / 2) 44px;
+    background-position: 0 -1px, calc(var(--cell) / 2 - 1px) 0, 0 0;
   }
 `
 
@@ -220,10 +226,13 @@ export const Section = styled.section`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
 `
 
+// Ocupa un cuadro de alto: lo que va debajo empieza en la línea siguiente
 export const SectionTitle = styled.h3`
+  display: flex;
+  align-items: center;
+  height: var(--cell);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1.6rem, 3vw, 2.25rem);
@@ -237,14 +246,15 @@ export const SectionTitle = styled.h3`
 export const StoryCard = styled.div`
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1.5em;
   width: 100%;
-  max-width: 864px;
-  padding: 40px clamp(20px, 4vw, 44px);
+  padding: 36px clamp(20px, 5vw, 76px);
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 48px;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1.02rem, 1.6vw, 1.3rem);
+  font-weight: 500;
   line-height: 1.3;
   text-align: center;
   color: ${({ theme }) => theme.colors.primary};
@@ -267,37 +277,34 @@ export const StoryCard = styled.div`
 
 export const FeatureColumns = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px clamp(24px, 7vw, 80px);
+  grid-template-columns: repeat(2, calc(var(--cell) * 5));
+  gap: var(--cell);
   width: 100%;
 
   ${media.md} {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: calc(var(--cell) / 2);
   }
 `
 
 export const FeatureColumn = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 36px;
-
-  ${media.md} {
-    gap: 18px;
-  }
+  gap: calc(var(--cell) / 2);
 `
 
 export const FeatureCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 28px 42px 32px;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px 40px;
   background: ${({ theme }) => theme.colors.primary};
   border: 3px solid ${({ theme }) => theme.colors.accent};
   border-radius: 30px;
 
   ${media.lg} {
-    padding: 24px;
+    padding: 20px 24px;
   }
 
   ${media.md} {
@@ -335,7 +342,7 @@ export const InfoRow = styled.dl`
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   gap: 24px 32px;
-  margin: -32px 0 0;
+  margin: calc(var(--cell) / -2) 0 0;
 
   ${media.md} {
     grid-template-columns: 1fr;

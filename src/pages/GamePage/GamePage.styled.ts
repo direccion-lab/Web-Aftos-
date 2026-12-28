@@ -18,18 +18,32 @@ export const Section = styled.div`
 `
 
 // Fondo con el pueblo de Afesis en azul, a sangre (de borde a borde)
+// que se va haciendo transparente abajo para fundirse con el fondo de la web
 export const Panel = styled.div`
+  position: relative;
+  isolation: isolate;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(36px, 5vw, 84px);
   padding: clamp(48px, 7vw, 130px) 20px clamp(90px, 9vw, 150px);
-  background: url(${GAME_BG}) center bottom / cover no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(${GAME_BG}) center bottom / cover no-repeat;
+    mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+  }
 
   ${media.md} {
     padding: 40px 12px 64px;
-    background-size: auto 100%;
+
+    &::before {
+      background-size: auto 100%;
+    }
   }
 `
 
