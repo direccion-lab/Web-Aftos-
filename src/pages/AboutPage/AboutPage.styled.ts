@@ -75,14 +75,8 @@ export const PhotoStack = styled.div`
   height: 87cqw;
 `
 
-// Foto pegada con cinta amarilla. $focus elige qué zona de la foto se ve.
-export const Snapshot = styled.div<{
-  $left: number
-  $top: number
-  $tilt: number
-  $focus: string
-  $src: string
-}>`
+// Foto pegada con cinta amarilla
+export const Snapshot = styled.div<{ $left: number; $top: number; $tilt: number }>`
   position: absolute;
   left: ${({ $left }) => $left}cqw;
   top: ${({ $top }) => $top}cqw;
@@ -93,11 +87,11 @@ export const Snapshot = styled.div<{
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
   transform: rotate(${({ $tilt }) => $tilt}deg);
 
-  &::before {
-    content: '';
+  img {
     display: block;
+    width: 100%;
     height: 37cqw;
-    background: url("${({ $src }) => $src}") ${({ $focus }) => $focus} 40% / auto 116%;
+    object-fit: cover;
   }
 
   &::after {

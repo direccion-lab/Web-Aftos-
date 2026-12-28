@@ -1,4 +1,6 @@
-import BANNER from '@assets/Banner_team.png'
+import DRAWING from '@assets/about-dibujo.webp'
+import TEAM from '@assets/about-equipo.webp'
+import STAND from '@assets/about-stand.webp'
 import { BREAKPOINTS } from '@theme/breakpoints'
 import { X } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
@@ -32,12 +34,11 @@ const paragraphs = (text: string) =>
     .map((part) => part.trim())
     .filter(Boolean)
 
-// Tres recortes de la misma foto. Para cambiar la foto, basta con sustituir BANNER;
-// si es otra distinta, ajusta focus (qué parte se ve, de izquierda a derecha).
+// Fotos pegadas junto al texto. La última queda por encima de las otras dos.
 const SNAPSHOTS = [
-  { focus: '16%', left: 0, top: 1.9, tilt: -5 },
-  { focus: '97%', left: 53.4, top: 6, tilt: 4 },
-  { focus: '62%', left: 27.8, top: 41, tilt: -1.5 },
+  { src: TEAM, left: 0, top: 1.9, tilt: -5 },
+  { src: DRAWING, left: 53.4, top: 6, tilt: 4 },
+  { src: STAND, left: 27.8, top: 41, tilt: -1.5 },
 ]
 
 type Layer = PillarId | 'none' | 'both'
@@ -170,13 +171,13 @@ export const AboutPage = () => {
           <S.PhotoStack>
             {SNAPSHOTS.map((snapshot) => (
               <S.Snapshot
-                key={snapshot.focus}
-                $src={BANNER}
+                key={snapshot.src}
                 $left={snapshot.left}
                 $top={snapshot.top}
                 $tilt={snapshot.tilt}
-                $focus={snapshot.focus}
-              />
+              >
+                <img src={snapshot.src} alt="" />
+              </S.Snapshot>
             ))}
           </S.PhotoStack>
         </S.Photos>
