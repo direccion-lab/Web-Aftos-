@@ -39,6 +39,7 @@ export const Intro = styled.div`
 
 // El título ocupa la primera fila de cuadros y el texto empieza debajo de la línea.
 // Cada renglón mide un cuarto de cuadro: las líneas del fondo caen siempre entre renglones.
+// El bloque queda centrado con el de las fotos.
 export const IntroCopy = styled.div`
   align-self: start;
 `
@@ -47,8 +48,8 @@ export const IntroTitle = styled.h2`
   display: flex;
   align-items: flex-end;
   height: var(--cell);
-  margin: 0;
-  padding-bottom: calc(var(--cell) * 0.16);
+  margin: 0 0 calc(var(--cell) * 0.25);
+  padding-bottom: calc(var(--cell) * 0.12);
 
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1.8rem, 2.4vw, 3.8rem);
@@ -85,7 +86,7 @@ export const IntroText = styled.p`
 // encoge entero sin descolocarse
 export const Photos = styled.div`
   justify-self: end;
-  width: 78%;
+  width: 80%;
   container-type: inline-size;
 
   ${media.lg} {
