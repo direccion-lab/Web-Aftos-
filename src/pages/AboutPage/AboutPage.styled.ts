@@ -87,10 +87,13 @@ export const IntroText = styled.p`
 export const Photos = styled.div`
   justify-self: end;
   width: 80%;
+  /* Las esquinas de las fotos giradas no pasan de los dos cuadros de margen */
+  margin-right: calc(var(--cell) * 0.07);
   container-type: inline-size;
 
   ${media.lg} {
     justify-self: center;
+    margin-right: 0;
     max-width: 440px;
   }
 `
