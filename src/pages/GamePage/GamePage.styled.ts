@@ -58,7 +58,6 @@ export const CoverButton = styled.button`
   border-radius: 36px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 0 26px rgba(251, 216, 86, 0.45);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {

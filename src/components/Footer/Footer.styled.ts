@@ -19,14 +19,14 @@ export const FooterWrapper = styled.footer`
 export const Inner = styled.div`
   max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 24px 72px;
+  padding: 28px 24px 30px;
   display: flex;
   flex-direction: column;
-  gap: clamp(56px, 8vw, 110px);
+  gap: 36px;
 
   ${media.md} {
-    padding: 36px 20px 48px;
-    gap: 40px;
+    padding: 28px 20px 32px;
+    gap: 28px;
   }
 `
 
