@@ -72,7 +72,9 @@ export const TeamPage = () => {
 
   return (
     <S.Section>
-      <PillTitle>{t(TRANSLATION.TEAM.CAROUSEL_TITLE)}</PillTitle>
+      <S.Heading>
+        <PillTitle>{t(TRANSLATION.TEAM.CAROUSEL_TITLE)}</PillTitle>
+      </S.Heading>
       <TeamCarousel members={TEAM_MEMBERS} />
     </S.Section>
   )

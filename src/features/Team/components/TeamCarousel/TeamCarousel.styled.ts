@@ -1,15 +1,26 @@
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
+// Once cuadros del fondo: deja dos libres a cada lado. --cards es el número de
+// tarjetas que se ven a la vez; el resto se desliza.
 export const Wrapper = styled.div`
+  --cards: 6;
+  --gap: clamp(14px, 1.15vw, 32px);
   position: relative;
-  width: 100%;
-  max-width: 1640px;
+  width: calc(100cqw / 15 * 11);
   margin: 0 auto;
-  padding: 0 56px;
+
+  ${media.xxl} {
+    --cards: 4;
+  }
+
+  ${media.lg} {
+    --cards: 3;
+  }
 
   ${media.md} {
-    padding: 0;
+    --gap: 16px;
+    width: 100%;
   }
 `
 
@@ -17,7 +28,7 @@ export const Scroller = styled.div`
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 8px 4px 12px;
+  padding: 8px 0 12px;
 
   &::-webkit-scrollbar {
     display: none;
@@ -29,22 +40,19 @@ export const Scroller = styled.div`
   }
 `
 
-// Ancho justo: si caben todas, quedan centradas; si no, se desliza
 export const Track = styled.div`
   display: flex;
-  gap: clamp(16px, 1.25vw, 24px);
-  width: max-content;
-  margin: 0 auto;
+  gap: var(--gap);
 
   ${media.md} {
-    gap: 16px;
+    width: max-content;
+    margin: 0 auto;
   }
 `
 
-// Las seis tarjetas caben a la vez desde 1440px de ancho
 export const Card = styled.article`
   flex-shrink: 0;
-  width: clamp(200px, calc((100vw - 240px) / 6), 232px);
+  width: calc((100% - var(--gap) * (var(--cards) - 1)) / var(--cards));
   display: flex;
   flex-direction: column;
   background: ${({ theme }) => theme.colors.primary};
@@ -59,10 +67,14 @@ export const Card = styled.article`
 `
 
 export const Photo = styled.div`
-  height: 218px;
+  position: relative;
+  flex: none;
+  aspect-ratio: 1.03;
   background: ${({ theme }) => theme.colors.surface};
 
   img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: block;
@@ -82,11 +94,11 @@ export const Initials = styled.span`
 
 export const Role = styled.p`
   margin: 0;
-  padding: 7px 6px;
+  padding: 7px 4px;
   background: ${({ theme }) => theme.colors.accent};
   color: ${({ theme }) => theme.colors.primary};
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 0.8rem;
+  font-size: clamp(0.68rem, 0.66vw, 1.05rem);
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;
@@ -103,7 +115,7 @@ export const Body = styled.div`
 export const Name = styled.h3`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 0.95vw, 1.5rem);
   font-weight: 400;
   line-height: 1.2;
   color: ${({ theme }) => theme.colors.textPrimary};
@@ -121,7 +133,7 @@ export const Line = styled.span`
 export const Quote = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1rem;
+  font-size: clamp(0.92rem, 0.82vw, 1.3rem);
   line-height: 1.25;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
@@ -148,7 +160,7 @@ export const SocialLink = styled.a`
 export const Arrow = styled.button<{ $side: 'left' | 'right' }>`
   position: absolute;
   top: 50%;
-  ${({ $side }) => ($side === 'left' ? 'left: 0;' : 'right: 0;')}
+  ${({ $side }) => ($side === 'left' ? 'right: calc(100% + 8px);' : 'left: calc(100% + 8px);')}
   z-index: 2;
   transform: translateY(-50%);
   display: grid;
@@ -171,6 +183,6 @@ export const Arrow = styled.button<{ $side: 'left' | 'right' }>`
     height: 56px;
     background: ${({ theme }) => theme.colors.overlay};
     border-radius: 12px;
-    ${({ $side }) => ($side === 'left' ? 'left: 4px;' : 'right: 4px;')}
+    ${({ $side }) => ($side === 'left' ? 'left: 4px; right: auto;' : 'left: auto; right: 4px;')}
   }
 `

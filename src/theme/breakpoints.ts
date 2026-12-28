@@ -4,6 +4,7 @@ export const BREAKPOINTS = {
   md: 768,
   lg: 1024,
   xl: 1200,
+  xxl: 1400,
 } as const
 
 export const media = {
@@ -11,6 +12,7 @@ export const media = {
   sm: `@media (max-width: ${BREAKPOINTS.sm}px)`,
   md: `@media (max-width: ${BREAKPOINTS.md}px)`,
   lg: `@media (max-width: ${BREAKPOINTS.lg}px)`,
+  xxl: `@media (max-width: ${BREAKPOINTS.xxl}px)`,
   minSm: `@media (min-width: ${BREAKPOINTS.sm + 1}px)`,
   minMd: `@media (min-width: ${BREAKPOINTS.md}px)`,
   minLg: `@media (min-width: ${BREAKPOINTS.lg}px)`,
