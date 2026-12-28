@@ -21,10 +21,9 @@ export const Nav = styled.nav`
   align-items: center;
   height: 62px;
   padding: 0 20px 0 26px;
-  background: rgba(38, 64, 92, 0.94);
+  background: ${({ theme }) => theme.colors.primary};
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
 
   ${media.md} {
     height: 56px;
@@ -134,7 +133,7 @@ export const LangMenu = styled.div`
   padding: 6px;
   display: flex;
   flex-direction: column;
-  background: ${({ theme }) => theme.colors.surface};
+  background: ${({ theme }) => theme.colors.primary};
   border: 2px solid ${({ theme }) => theme.colors.accent};
   border-radius: 12px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
@@ -191,7 +190,7 @@ export const MobileMenu = styled.div`
   margin-top: 8px;
   padding: 8px;
   flex-direction: column;
-  background: rgba(38, 64, 92, 0.97);
+  background: ${({ theme }) => theme.colors.primary};
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 
