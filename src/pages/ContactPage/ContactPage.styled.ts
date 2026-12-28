@@ -114,8 +114,8 @@ export const SocialLink = styled.a`
 
   ${media.md} {
     svg {
-      width: 36px;
-      height: 36px;
+      width: 28px;
+      height: 28px;
     }
   }
 `

@@ -83,7 +83,7 @@ export const ContactPage = () => {
                 rel="noopener noreferrer"
                 aria-label={social.label}
               >
-                <SocialIcon network={social.network} size={44} />
+                <SocialIcon network={social.network} size={32} />
               </S.SocialLink>
             ))}
           </S.Socials>

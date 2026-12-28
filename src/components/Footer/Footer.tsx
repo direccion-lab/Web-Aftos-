@@ -41,7 +41,7 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 aria-label={social.label}
               >
-                <SocialIcon network={social.network} size={32} />
+                <SocialIcon network={social.network} size={26} />
               </S.SocialLink>
             ))}
           </S.Socials>

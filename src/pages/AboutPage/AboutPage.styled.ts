@@ -192,6 +192,7 @@ export const Word = styled.button<{ $accent: boolean }>`
   text-transform: uppercase;
   color: ${({ theme, $accent }) => ($accent ? theme.colors.accent : theme.colors.textPrimary)};
   position: relative;
+  isolation: isolate;
   transition: color 0.2s ease;
 
   /* Marco con luz amarilla, como la portada del juego: la luz sale del borde
@@ -200,6 +201,8 @@ export const Word = styled.button<{ $accent: boolean }>`
     content: '';
     position: absolute;
     inset: calc(var(--cell) * -0.12) 10%;
+    z-index: -1;
+    background: ${({ theme }) => theme.colors.primary};
     border: 3px solid ${({ theme }) => theme.colors.accent};
     border-radius: 26px;
     box-shadow: 0 0 40px rgba(251, 216, 86, 0.6);
