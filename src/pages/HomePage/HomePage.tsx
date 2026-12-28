@@ -1,6 +1,7 @@
 import DiscordBg from '@assets/Discordx2.png'
 import trailer2 from '@assets/video-2.mp4'
 import { HeroCarousel, type HeroSlide } from '@features/index'
+import { Outlet } from 'react-router-dom'
 import trailerVideo from '@/assets/trailer.mp4'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import { SECTION_IDS } from '@/router/Routes.type'
@@ -83,6 +84,8 @@ export const HomePage = () => {
       <section id={SECTION_IDS.SPONSORS}>
         <SponsorPage />
       </section>
+      {/* Ventanas legales: tienen dirección propia y se abren sobre la portada */}
+      <Outlet />
     </S.PageWrapper>
   )
 }

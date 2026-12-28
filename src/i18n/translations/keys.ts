@@ -174,7 +174,6 @@ export const TRANSLATION = {
     NOTICE_BODY: 'noticeBody',
     PRIVACY_TITLE: 'privacyTitle',
     PRIVACY_BODY: 'privacyBody',
-    BACK: 'back',
     COOKIES_TITLE: 'cookiesTitle',
     COOKIES_BODY: 'cookiesBody',
     COOKIES_TABLE_TITLE: 'cookiesTableTitle',

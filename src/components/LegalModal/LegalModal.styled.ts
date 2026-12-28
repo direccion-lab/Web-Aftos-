@@ -1,27 +1,30 @@
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
+import { GridTitle } from '@/components/Modal/Modal.styled'
 
-export const Page = styled.main`
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 36px;
-  padding: 150px 24px 80px;
+export const Sheet = styled.article`
+  padding-top: var(--cell);
+`
+
+export const Title = styled(GridTitle).attrs({ as: 'h2' })`
+  justify-content: center;
 
   ${media.md} {
-    padding: 120px 16px 56px;
-    gap: 28px;
+    height: calc(var(--cell) * 2);
+    font-size: clamp(1.1rem, 5.6vw, 1.6rem);
   }
 `
 
 export const Card = styled.div`
-  width: 100%;
-  max-width: 860px;
   padding: 36px clamp(22px, 4vw, 56px);
   background: ${({ theme }) => theme.colors.primary};
-  border: 4px solid ${({ theme }) => theme.colors.accent};
-  border-radius: 32px;
+  border: 3px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 30px;
+
+  ${media.md} {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
 `
 
 export const Paragraph = styled.p`
@@ -29,7 +32,7 @@ export const Paragraph = styled.p`
   font-family: ${({ theme }) => theme.fonts.body};
   font-size: 1.1rem;
   line-height: 1.6;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textPrimary};
   white-space: pre-line;
 
   & + & {
@@ -37,25 +40,9 @@ export const Paragraph = styled.p`
   }
 `
 
-export const BackButton = styled.button`
-  padding: 8px 26px;
-  background: ${({ theme }) => theme.colors.primary};
-  border: 3px solid ${({ theme }) => theme.colors.accent};
-  border-radius: 20px;
-  font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1.2rem;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.surface};
-  }
-`
-
 /* ---- Política de cookies ---- */
 
-export const Subheading = styled.h2`
+export const Subheading = styled.h3`
   margin: 32px 0 14px;
   font-family: ${({ theme }) => theme.fonts.hand};
   font-size: 1.4rem;

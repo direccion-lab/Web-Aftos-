@@ -7,7 +7,7 @@ import {
   openCookieSettings,
 } from '@/components/CookieBanner/cookieConsent'
 import { TRANSLATION } from '@/i18n/translations/keys'
-import * as S from './LegalPage.styled'
+import * as S from './LegalModal.styled'
 
 const STATUS_KEYS: Record<CookieConsent | 'none', string> = {
   accepted: TRANSLATION.LEGAL.COOKIES_STATUS_ACCEPTED,

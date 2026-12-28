@@ -110,7 +110,9 @@ export const LangButton = styled.button`
   min-height: 36px;
   padding: 6px 14px;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 0.95rem;
+  -webkit-text-stroke: 0.7px currentColor; /* Delius solo tiene un grosor */
+  font-size: 1rem;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.primary};
   background: ${({ theme }) => theme.colors.accent};
@@ -150,6 +152,7 @@ export const LangOption = styled.button`
   min-height: 44px;
   padding: 8px 12px;
   font-family: ${({ theme }) => theme.fonts.hand};
+  -webkit-text-stroke: 0.7px currentColor; /* Delius solo tiene un grosor */
   font-size: 1rem;
   text-align: left;
   color: ${({ theme }) => theme.colors.textPrimary};
