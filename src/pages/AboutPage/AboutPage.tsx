@@ -47,11 +47,13 @@ const OPEN_IN: Record<Layer, PillarId[]> = {
   values: ['values'],
 }
 
-const isWide = () => window.matchMedia(`(min-width: ${BREAKPOINTS.lg + 1}px)`).matches
+const isWide = () => window.matchMedia(`(min-width: ${BREAKPOINTS.md + 1}px)`).matches
 
 export const AboutPage = () => {
   const { t } = useTranslation()
   const [layer, setLayer] = useState<Layer>('none')
+  // Solo se estira el banner recién abierto, no el que ya lo estaba
+  const [justOpened, setJustOpened] = useState<PillarId | null>(null)
   const pillarsRef = useRef<HTMLDivElement>(null)
   const focusNext = useRef<string | null>(null)
 
@@ -77,12 +79,14 @@ export const AboutPage = () => {
 
   const show = (id: PillarId) => {
     focusNext.current = `close-${id}`
+    setJustOpened(id)
     const other = layer === 'mission' || layer === 'vision'
     setLayer(other && id !== 'values' && isWide() ? 'both' : id)
   }
 
   const close = (id: PillarId) => {
     focusNext.current = `word-${id}`
+    setJustOpened(null)
     if (layer === 'both') setLayer(id === 'mission' ? 'vision' : 'mission')
     else setLayer('none')
   }
@@ -107,7 +111,7 @@ export const AboutPage = () => {
   const renderLayer = (current: Layer) => {
     if (current === 'values') {
       return (
-        <S.Opened $wide role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
+        <S.Opened role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
           <S.ValuesGrid>
             {VALUES.map((value) => (
               <S.Box key={value.titleKey} $centered>
@@ -120,10 +124,12 @@ export const AboutPage = () => {
         </S.Opened>
       )
     }
-    return PILLARS.map((pillar) =>
-      pillar.id !== 'values' && OPEN_IN[current].includes(pillar.id) ? (
-        <S.Opened key={pillar.id} role="region" aria-label={t(pillar.labelKey)}>
-          <S.Box>
+    return PILLARS.map((pillar) => {
+      const side = pillar.id === 'mission' ? 'left' : 'right'
+      const grows = layer === current && justOpened === pillar.id
+      return pillar.id !== 'values' && OPEN_IN[current].includes(pillar.id) ? (
+        <S.Opened key={pillar.id} $side={side} role="region" aria-label={t(pillar.labelKey)}>
+          <S.Box $growFrom={grows ? side : undefined}>
             {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
               <S.BoxText key={text}>{text}</S.BoxText>
             ))}
@@ -141,7 +147,7 @@ export const AboutPage = () => {
           {t(pillar.labelKey)}
         </S.Word>
       )
-    )
+    })
   }
 
   return (

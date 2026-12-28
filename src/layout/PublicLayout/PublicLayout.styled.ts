@@ -21,8 +21,7 @@ export const GridLayer = styled.div`
   pointer-events: none;
 `
 
-// Cuadrícula de la plantilla: 15 cuadros de ancho en ordenador, 10 en tablet y
-// 6 en móvil. La textura (texture-bg.webp) son las manchas de la plantilla, con
+// Cuadrícula de la plantilla: 15 cuadros de ancho, y 6 en móvil. La textura (texture-bg.webp) son las manchas de la plantilla, con
 // transparencia, y se repite sin que se note la unión.
 export const GridPattern = styled.div`
   --cell: calc(100cqw / 15);
@@ -33,10 +32,6 @@ export const GridPattern = styled.div`
     url("${TEXTURE}");
   background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1920px 1120px;
   background-position-x: 0, -1px, 0;
-
-  ${media.lg} {
-    --cell: calc(100cqw / 10);
-  }
 
   ${media.md} {
     --cell: calc(100cqw / 6);

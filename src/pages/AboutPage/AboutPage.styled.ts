@@ -1,5 +1,5 @@
 import { media } from '@theme/breakpoints'
-import styled from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 
 export const Section = styled.div`
   width: 100%;
@@ -99,13 +99,6 @@ export const Pillars = styled.div`
   grid-template-columns: minmax(0, 1fr);
   margin: calc(var(--cell) * 0.3) auto 0;
 
-  ${media.lg} {
-    --cell: calc(100cqw / 10);
-    --gap: 20px;
-    width: calc(var(--cell) * 8);
-    margin-top: 40px;
-  }
-
   ${media.md} {
     width: calc(100% - 24px);
     margin-top: 28px;
@@ -117,7 +110,7 @@ export const Layer = styled.div<{ $active: boolean; $wideOnly: boolean }>`
   min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
+  column-gap: var(--gap);
   align-items: center;
   visibility: ${({ $active }) => ($active ? 'visible' : 'hidden')};
   opacity: ${({ $active }) => ($active ? 1 : 0)};
@@ -125,7 +118,7 @@ export const Layer = styled.div<{ $active: boolean; $wideOnly: boolean }>`
     opacity 0.25s ease,
     visibility 0s ${({ $active }) => ($active ? '0s' : '0.25s')};
 
-  ${media.lg} {
+  ${media.md} {
     display: ${({ $wideOnly }) => ($wideOnly ? 'none' : 'flex')};
     flex-wrap: wrap;
     align-content: center;
@@ -158,16 +151,28 @@ export const Word = styled.button<{ $accent: boolean }>`
   }
 `
 
-export const Opened = styled.div<{ $wide?: boolean }>`
+type Side = 'left' | 'right'
+
+// $side es el borde que se queda fijo: Misión crece hacia la derecha y Visión
+// hacia la izquierda. Sin $side, el banner ocupa los tres huecos (Valores).
+export const Opened = styled.div<{ $side?: Side }>`
   position: relative;
   min-width: 0;
-  grid-column: ${({ $wide }) => ($wide ? '1 / -1' : 'auto')};
+  grid-column: ${({ $side }) => ($side ? 'auto' : '1 / -1')};
 
+  /* En ventanas estrechas el texto necesita algo más de ancho, hacia el centro */
   ${media.lg} {
-    flex: 1 1 100%;
+    ${({ $side }) =>
+      $side &&
+      css`
+        width: calc(var(--cell) * 3.7);
+        justify-self: ${$side === 'left' ? 'start' : 'end'};
+      `}
   }
 
   ${media.md} {
+    flex: 1 1 100%;
+    width: auto;
     display: flex;
     align-items: flex-start;
     gap: 6px;
@@ -190,14 +195,11 @@ export const CloseButton = styled.button`
     height: 100%;
   }
 
-  ${media.lg} {
-    width: 44px;
-    height: 44px;
-  }
-
   ${media.md} {
     position: static;
     flex: none;
+    width: 44px;
+    height: 44px;
   }
   background: none;
   border: none;
@@ -242,13 +244,57 @@ export const ValuesGrid = styled.div`
   }
 `
 
-export const Box = styled.div<{ $centered?: boolean }>`
+const growRight = keyframes`
+  from { right: calc(100% - 52px); }
+`
+
+const growLeft = keyframes`
+  from { left: calc(100% - 52px); }
+`
+
+const appear = keyframes`
+  from { opacity: 0; }
+`
+
+// El marco va en ::before para que se estire sin deformar ni recolocar el texto
+export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
+  position: relative;
+  isolation: isolate;
   flex: 1;
   padding: clamp(18px, 1.5vw, 34px) clamp(16px, 1.6vw, 40px);
-  background: ${({ theme }) => theme.colors.primary};
-  border: 3px solid ${({ theme }) => theme.colors.accent};
-  border-radius: 26px;
   text-align: ${({ $centered }) => ($centered ? 'center' : 'left')};
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: ${({ theme }) => theme.colors.primary};
+    border: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 26px;
+  }
+
+  ${({ $growFrom }) =>
+    $growFrom &&
+    css`
+      @media (prefers-reduced-motion: no-preference) {
+        &::before {
+          animation: ${$growFrom === 'left' ? growRight : growLeft} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        > * {
+          animation: ${appear} 0.25s ease 0.25s both;
+        }
+      }
+    `}
+
+  ${media.lg} {
+    padding: 18px 14px;
+  }
+
+  ${media.md} {
+    padding: 20px 18px;
+  }
 `
 
 export const BoxTitle = styled.h3`
@@ -266,6 +312,14 @@ export const BoxText = styled.p`
   font-size: clamp(0.94rem, 0.92vw, 1.35rem);
   line-height: 1.4;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.lg} {
+    font-size: 0.82rem;
+  }
+
+  ${media.md} {
+    font-size: 0.94rem;
+  }
 
   & + & {
     margin-top: 1em;
