@@ -2,7 +2,6 @@ const BASE_PATH = '/'
 
 export const ROUTES = {
   HOME: BASE_PATH,
-  DONATIONS: `${BASE_PATH}donations`,
   LEGAL_NOTICE: `${BASE_PATH}aviso-legal`,
   PRIVACY: `${BASE_PATH}privacidad`,
   COOKIES: `${BASE_PATH}cookies`,

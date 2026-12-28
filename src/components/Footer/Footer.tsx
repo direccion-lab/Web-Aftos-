@@ -1,4 +1,4 @@
-import LOGO from '@assets/logo-light.png'
+import LOGO from '@assets/logo-aftos.svg'
 import { ArrowUp, Cookie, Scale, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -27,7 +27,7 @@ export const Footer = () => {
 
         <S.BottomRow>
           <S.LogoButton type="button" onClick={goHome} aria-label="Aftos Studio">
-            <img src={LOGO} alt="" width={160} height={64} />
+            <img src={LOGO} alt="" width={155} height={64} />
           </S.LogoButton>
 
           <S.Divider />

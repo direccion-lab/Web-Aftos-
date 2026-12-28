@@ -37,29 +37,12 @@ export const SponsorLink = styled.a`
   transition: opacity 0.2s ease, transform 0.2s ease;
 
   img {
-    height: 48px;
-    width: auto;
+    width: min(340px, 78vw);
+    height: auto;
   }
 
   &:hover {
     opacity: 1;
     transform: translateY(-2px);
   }
-`
-
-export const Wordmark = styled.span`
-  display: flex;
-  flex-direction: column;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.2rem;
-  line-height: 0.9;
-  letter-spacing: 1px;
-`
-
-export const Kicker = styled.span`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
 `

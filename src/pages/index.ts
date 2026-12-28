@@ -1,6 +1,5 @@
 export { AboutPage } from './AboutPage/AboutPage'
 export { ContactPage } from './ContactPage/ContactPage'
-export { DonationPage } from './DonationPage/DonationPage'
 export { GamePage } from './GamePage/GamePage'
 export { HomePage } from './HomePage/HomePage'
 export { LegalPage } from './LegalPage/LegalPage'

@@ -20,7 +20,7 @@ export const GamePage = () => {
         </S.CoverButton>
       </S.Panel>
 
-      <GameModal isOpen={modalOpen} onClose={() => setModalOpen(false)} coverImage={gameCover} />
+      <GameModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </S.Section>
   )
 }

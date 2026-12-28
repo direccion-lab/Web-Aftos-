@@ -1,125 +1,149 @@
-import { Clock, Download, HeartPulse, Users, Wrench, X } from 'lucide-react'
-import { useCallback, useEffect } from 'react'
+import GAME_LOGO from '@assets/afesis-logo.webp'
+import {
+  Activity,
+  Clock,
+  Heart,
+  type LucideIcon,
+  MapPin,
+  Puzzle,
+  Users,
+  Wrench,
+  X,
+} from 'lucide-react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import gameZip from '@/assets/downloads/Presskit.zip?url'
-import { PillTitle } from '@/components/SectionTitle/SectionTitle'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './GameModal.styled'
 
 interface GameModalProps {
   isOpen: boolean
   onClose: () => void
-  coverImage?: string
 }
 
-const FEATURES = [
-  {
-    Icon: Clock,
-    titleKey: TRANSLATION.GAME_MODAL.FEATURE_1_TITLE,
-    descKey: TRANSLATION.GAME_MODAL.FEATURE_1_DESC,
-  },
-  {
-    Icon: HeartPulse,
-    titleKey: TRANSLATION.GAME_MODAL.FEATURE_2_TITLE,
-    descKey: TRANSLATION.GAME_MODAL.FEATURE_2_DESC,
-  },
-  {
-    Icon: Wrench,
-    titleKey: TRANSLATION.GAME_MODAL.FEATURE_3_TITLE,
-    descKey: TRANSLATION.GAME_MODAL.FEATURE_3_DESC,
-  },
-  {
-    Icon: Users,
-    titleKey: TRANSLATION.GAME_MODAL.FEATURE_4_TITLE,
-    descKey: TRANSLATION.GAME_MODAL.FEATURE_4_DESC,
-  },
+interface Feature {
+  Icon: LucideIcon
+  titleKey: string
+  descKey: string
+}
+
+const STEAM_URL = 'https://store.steampowered.com/app/4352080/Afesis_los_cuatro_peldaos/'
+
+const T = TRANSLATION.GAME_MODAL
+
+const TAGS = [T.TAG_1, T.TAG_2, T.TAG_3]
+
+// Dos columnas independientes: cada tarjeta ocupa lo que necesita su texto
+const FEATURE_COLUMNS: Feature[][] = [
+  [
+    { Icon: Activity, titleKey: T.CARE_TITLE, descKey: T.CARE_DESC },
+    { Icon: Wrench, titleKey: T.WORK_TITLE, descKey: T.WORK_DESC },
+    { Icon: Puzzle, titleKey: T.PUZZLES_TITLE, descKey: T.PUZZLES_DESC },
+  ],
+  [
+    { Icon: MapPin, titleKey: T.EXPLORE_TITLE, descKey: T.EXPLORE_DESC },
+    { Icon: Users, titleKey: T.BONDS_TITLE, descKey: T.BONDS_DESC },
+    { Icon: Clock, titleKey: T.TIME_TITLE, descKey: T.TIME_DESC },
+  ],
 ]
 
-export const GameModal = ({ isOpen, onClose, coverImage }: GameModalProps) => {
+export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
   const { t } = useTranslation()
 
-  const handleDownload = () => {
-    const link = document.createElement('a')
-    link.href = gameZip
-    link.download = 'Presskit.zip'
-    link.click()
-  }
-
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    },
-    [onClose]
-  )
-
   useEffect(() => {
-    if (isOpen) {
-      document.addEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'hidden'
+    if (!isOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
     }
+    document.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = ''
     }
-  }, [isOpen, handleKeyDown])
+  }, [isOpen, onClose])
 
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) onClose()
   }
 
-  const title = t(TRANSLATION.GAMES.GAME_1_TITLE)
-
   return (
     <S.Overlay $visible={isOpen} onClick={handleOverlayClick}>
-      <S.Modal $visible={isOpen} role="dialog" aria-modal="true" aria-label={title}>
-        <S.CloseButton type="button" onClick={onClose} aria-label={t(TRANSLATION.GAME_MODAL.CLOSE)}>
-          <X size={24} strokeWidth={2.6} />
+      <S.Modal $visible={isOpen} role="dialog" aria-modal="true" aria-label={t(T.TITLE)}>
+        <S.CloseButton type="button" onClick={onClose} aria-label={t(T.CLOSE)}>
+          <X size={40} strokeWidth={3.6} />
         </S.CloseButton>
 
         <S.Scroll>
-          {coverImage && <S.Cover src={coverImage} alt="" />}
+          <S.Hero>
+            <S.GameLogo src={GAME_LOGO} alt="" />
+            <S.HeroRow>
+              <S.Intro>
+                <S.Title>{t(T.TITLE)}</S.Title>
+                <S.IntroText>{t(T.INTRO)}</S.IntroText>
+              </S.Intro>
+              <S.Tags>
+                {TAGS.map((tag) => (
+                  <S.Tag key={tag}>{t(tag)}</S.Tag>
+                ))}
+              </S.Tags>
+            </S.HeroRow>
+          </S.Hero>
 
           <S.Content>
-            <PillTitle>{title}</PillTitle>
-
             <S.Section>
-              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_TITLE)}</S.SectionTitle>
-              <S.HighlightText>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_SHORT)}</S.HighlightText>
-              <S.Text>{t(TRANSLATION.GAME_MODAL.DESCRIPTION_FULL)}</S.Text>
+              <S.SectionTitle>{t(T.STORY_TITLE)}</S.SectionTitle>
+              <S.StoryCard>
+                {t(T.STORY_DESC)
+                  .split('\n\n')
+                  .map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                <strong>{t(T.STORY_QUESTION)}</strong>
+              </S.StoryCard>
             </S.Section>
 
             <S.Section>
-              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.STORY_TITLE)}</S.SectionTitle>
-              <S.Text>{t(TRANSLATION.GAME_MODAL.STORY_DESC)}</S.Text>
-            </S.Section>
-
-            <S.Section>
-              <S.SectionTitle>{t(TRANSLATION.GAME_MODAL.FEATURES_TITLE)}</S.SectionTitle>
-              <S.FeatureGrid>
-                {FEATURES.map(({ Icon, titleKey, descKey }) => (
-                  <S.FeatureCard key={titleKey}>
-                    <Icon size={32} strokeWidth={1.8} aria-hidden="true" />
-                    <S.FeatureTitle>{t(titleKey)}</S.FeatureTitle>
-                    <S.FeatureDesc>{t(descKey)}</S.FeatureDesc>
-                  </S.FeatureCard>
+              <S.SectionTitle>{t(T.FEATURES_TITLE)}</S.SectionTitle>
+              <S.FeatureColumns>
+                {FEATURE_COLUMNS.map((features) => (
+                  <S.FeatureColumn key={features[0].titleKey}>
+                    {features.map(({ Icon, titleKey, descKey }) => (
+                      <S.FeatureCard key={titleKey}>
+                        <S.FeatureTitle>
+                          <Icon size={30} strokeWidth={2} aria-hidden="true" />
+                          {t(titleKey)}
+                        </S.FeatureTitle>
+                        <S.FeatureDesc>{t(descKey)}</S.FeatureDesc>
+                      </S.FeatureCard>
+                    ))}
+                  </S.FeatureColumn>
                 ))}
-              </S.FeatureGrid>
+              </S.FeatureColumns>
             </S.Section>
 
-            <S.InfoCard>
+            <S.InfoRow>
               <S.InfoItem>
-                <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.LANGUAGES_TITLE)}</S.InfoLabel>
-                <S.InfoValue>{t(TRANSLATION.GAME_MODAL.LANGUAGES_LIST)}</S.InfoValue>
+                <dt>{t(T.LANGUAGES_TITLE)}</dt>
+                <dd>{t(T.LANGUAGES_LIST)}</dd>
               </S.InfoItem>
               <S.InfoItem>
-                <S.InfoLabel>{t(TRANSLATION.GAME_MODAL.PLATFORMS_TITLE)}</S.InfoLabel>
-                <S.InfoValue>{t(TRANSLATION.GAME_MODAL.PLATFORMS_DESC)}</S.InfoValue>
+                <dt>{t(T.AVAILABILITY_TITLE)}</dt>
+                <dd>{t(T.AVAILABILITY_DESC)}</dd>
               </S.InfoItem>
-              <S.DownloadButton type="button" onClick={handleDownload}>
-                <Download size={20} />
-                {t(TRANSLATION.GAME_MODAL.DOWNLOAD_BUTTON)}
-              </S.DownloadButton>
-            </S.InfoCard>
+              <S.InfoItem>
+                <dt>{t(T.DEVELOPER_TITLE)}</dt>
+                <dd>Aftos Studio</dd>
+              </S.InfoItem>
+            </S.InfoRow>
+
+            <S.Wishlist>
+              <p>{t(T.WISHLIST_PROMPT)}</p>
+              <S.WishlistButton href={STEAM_URL} target="_blank" rel="noopener noreferrer">
+                <Heart size={30} fill="currentColor" aria-hidden="true" />
+                {t(T.WISHLIST_BUTTON)}
+                <Heart size={30} fill="currentColor" aria-hidden="true" />
+              </S.WishlistButton>
+            </S.Wishlist>
           </S.Content>
         </S.Scroll>
       </S.Modal>

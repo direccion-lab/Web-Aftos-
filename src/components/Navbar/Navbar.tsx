@@ -1,4 +1,4 @@
-import LOGO from '@assets/logo-light.png'
+import LOGO from '@assets/logo-aftos.svg'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -75,7 +75,7 @@ export const Navbar = () => {
     <S.NavWrapper>
       <S.Nav aria-label={t(TRANSLATION.NAV.HOME)}>
         <S.LogoButton type="button" onClick={goHome}>
-          <img src={LOGO} alt="Aftos Studio" width={100} height={40} />
+          <img src={LOGO} alt="Aftos Studio" width={97} height={40} />
         </S.LogoButton>
 
         <S.Links>

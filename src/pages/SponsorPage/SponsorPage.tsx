@@ -1,16 +1,15 @@
+import methosLogo from '@assets/logo-methos.svg'
 import { useTranslation } from 'react-i18next'
 import { HandTitle } from '@/components/SectionTitle/SectionTitle'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './SponsorPage.styled'
 
-// Para añadir un sponsor, copia una entrada. Si hay logo, ponlo en `logo`.
+// Para añadir un sponsor, copia una entrada y pon su logo en `logo`.
 const SPONSORS = [
   {
     id: 'fundacion-methos',
     name: 'Fundación Methos',
-    kicker: 'Fundación',
-    wordmark: 'methos',
-    logo: '',
+    logo: methosLogo,
     websiteUrl: 'https://fundacion-methos.es',
   },
 ]
@@ -30,14 +29,7 @@ export const SponsorPage = () => {
             rel="noopener noreferrer"
             aria-label={sponsor.name}
           >
-            {sponsor.logo ? (
-              <img src={sponsor.logo} alt={sponsor.name} />
-            ) : (
-              <S.Wordmark aria-hidden="true">
-                <S.Kicker>{sponsor.kicker}</S.Kicker>
-                {sponsor.wordmark}
-              </S.Wordmark>
-            )}
+            <img src={sponsor.logo} alt="" />
           </S.SponsorLink>
         ))}
       </S.Band>

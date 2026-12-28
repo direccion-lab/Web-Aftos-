@@ -1,3 +1,5 @@
+import HERO_BG from '@assets/game-modal-bg.webp'
+import TEXTURE from '@assets/texture-bg.svg'
 import { fadeInUp } from '@theme/animations'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
@@ -26,18 +28,18 @@ export const Modal = styled.div<{ $visible: boolean }>`
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 940px;
-  max-height: 88vh;
+  max-width: 1120px;
+  max-height: 92vh;
   overflow: hidden;
   background: ${({ theme }) => theme.colors.primary};
-  border: 4px solid ${({ theme }) => theme.colors.accent};
-  border-radius: 36px;
+  border: 3px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 28px;
   box-shadow: 0 0 24px rgba(251, 216, 86, 0.4);
   animation: ${({ $visible }) => ($visible ? fadeInUp : 'none')} 0.4s ease;
 
   ${media.sm} {
     max-height: 92vh;
-    border-radius: 26px;
+    border-radius: 22px;
   }
 `
 
@@ -48,31 +50,19 @@ export const Scroll = styled.div`
   scrollbar-color: ${({ theme }) => theme.colors.accent} transparent;
 `
 
-export const Cover = styled.img`
-  display: block;
-  width: 100%;
-  height: clamp(170px, 38vh, 380px);
-  object-fit: cover;
-  object-position: center 15%;
-  border-bottom: 4px solid ${({ theme }) => theme.colors.accent};
-
-  ${media.md} {
-    height: auto;
-  }
-`
-
 export const CloseButton = styled.button`
   position: absolute;
-  top: 16px;
-  right: 20px;
+  top: 28px;
+  right: 28px;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 68px;
+  height: 56px;
+  padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: 16px;
   background: ${({ theme }) => theme.colors.accent};
   color: ${({ theme }) => theme.colors.primary};
   cursor: pointer;
@@ -80,154 +70,352 @@ export const CloseButton = styled.button`
 
   &:hover {
     background: ${({ theme }) => theme.colors.accentHover};
-    transform: scale(1.08);
+    transform: scale(1.05);
   }
 
-  ${media.sm} {
+  ${media.md} {
     top: 12px;
     right: 12px;
+    width: 48px;
+    height: 44px;
+    border-radius: 12px;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
   }
 `
+
+/* ---- Cabecera: el pueblo se funde con el azul de la ficha ---- */
+
+export const Hero = styled.header`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+  min-height: 660px;
+  padding: 100px clamp(20px, 7.5vw, 86px) 56px;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(29, 50, 83, 0) 30%,
+      rgba(29, 50, 83, 0.72) 62%,
+      rgba(29, 50, 83, 0.94) 88%,
+      ${({ theme }) => theme.colors.primary} 100%
+    ),
+    url(${HERO_BG}) center top / cover no-repeat;
+
+  ${media.md} {
+    gap: 36px;
+    min-height: 0;
+    padding: 76px 20px 32px;
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(29, 50, 83, 0) 80px,
+        rgba(29, 50, 83, 0.9) 280px,
+        ${({ theme }) => theme.colors.primary} 340px
+      ),
+      url(${HERO_BG}) 32% top / auto 340px no-repeat;
+  }
+`
+
+export const GameLogo = styled.img`
+  display: block;
+  width: min(370px, 72%);
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(0, 40, 110, 0.8));
+`
+
+export const HeroRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px 64px;
+  width: 100%;
+
+  ${media.md} {
+    flex-direction: column;
+  }
+`
+
+export const Intro = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 680px;
+`
+
+export const Title = styled.h2`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: ${({ theme }) => theme.colors.accent};
+  -webkit-text-stroke: 0.6px currentColor;
+`
+
+export const IntroText = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.4;
+  color: ${({ theme }) => theme.colors.textPrimary};
+`
+
+export const Tags = styled.ul`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  ${media.md} {
+    flex-flow: row wrap;
+    gap: 10px;
+  }
+`
+
+export const Tag = styled.li`
+  padding: 6px 20px;
+  border: 2px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 20px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.05rem;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  white-space: nowrap;
+
+  ${media.md} {
+    padding: 4px 14px;
+    font-size: 0.95rem;
+  }
+`
+
+/* ---- Cuerpo, con la cuadrícula y la textura de la web ---- */
 
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  padding: 36px clamp(20px, 5vw, 60px) 44px;
+  gap: 80px;
+  padding: 28px clamp(16px, 7.5vw, 86px) 80px;
+  background-image:
+    linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
+    linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
+    url("${TEXTURE}");
+  background-size: 86px 86px, 86px 86px, 900px 900px;
 
-  ${media.sm} {
-    gap: 32px;
-    padding: 28px 20px 32px;
+  ${media.md} {
+    gap: 52px;
+    padding: 20px 16px 44px;
   }
 `
 
 export const Section = styled.section`
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 26px;
 `
 
 export const SectionTitle = styled.h3`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.accent};
 `
 
-export const Text = styled.p`
-  margin: 0;
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: clamp(1.05rem, 1.2vw, 1.15rem);
-  line-height: 1.55;
-  color: ${({ theme }) => theme.colors.textPrimary};
-`
+export const StoryCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  width: 100%;
+  max-width: 864px;
+  padding: 40px clamp(20px, 4vw, 44px);
+  background: ${({ theme }) => theme.colors.accent};
+  border-radius: 48px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.02rem, 1.6vw, 1.3rem);
+  line-height: 1.3;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.primary};
 
-export const HighlightText = styled(Text)`
-  font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-  line-height: 1.45;
-`
+  p {
+    margin: 0;
+  }
 
-export const FeatureGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  strong {
+    font-size: 1.12em;
+    font-weight: 700;
+  }
 
   ${media.md} {
-    grid-template-columns: 1fr;
+    padding: 28px 20px;
+    border-radius: 28px;
+    line-height: 1.45;
   }
 `
 
-export const FeatureCard = styled.div`
+export const FeatureColumns = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px clamp(24px, 7vw, 80px);
+  width: 100%;
+
+  ${media.md} {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+`
+
+export const FeatureColumn = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 24px;
-  background: ${({ theme }) => theme.colors.surface};
-  border-radius: 24px;
+  gap: 36px;
 
-  svg {
-    color: ${({ theme }) => theme.colors.accent};
+  ${media.md} {
+    gap: 18px;
+  }
+`
+
+export const FeatureCard = styled.article`
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 42px 32px;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 3px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 30px;
+
+  ${media.lg} {
+    padding: 24px;
+  }
+
+  ${media.md} {
+    gap: 14px;
+    border-radius: 24px;
   }
 `
 
 export const FeatureTitle = styled.h4`
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
-  font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1.3rem;
-  font-weight: 400;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 700;
   line-height: 1.2;
+  color: ${({ theme }) => theme.colors.accent};
+
+  svg {
+    flex-shrink: 0;
+  }
+`
+
+export const FeatureDesc = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.35;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
-export const FeatureDesc = styled(Text)`
-  font-size: 1.05rem;
-  line-height: 1.5;
-  color: ${({ theme }) => theme.colors.textSecondary};
-`
+export const InfoRow = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 24px 32px;
+  margin: -32px 0 0;
 
-// Tarjeta amarilla con idiomas, plataformas y descarga
-export const InfoCard = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px 48px;
-  padding: 24px 32px;
-  background: ${({ theme }) => theme.colors.accent};
-  border-radius: 28px;
-
-  ${media.sm} {
-    padding: 22px 20px;
+  ${media.md} {
+    grid-template-columns: 1fr;
+    margin: 0;
   }
 `
 
 export const InfoItem = styled.div`
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.12rem;
+  line-height: 1.5;
+  text-align: center;
+
+  dt {
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+
+  dd {
+    margin: 0;
+    color: ${({ theme }) => theme.colors.textPrimary};
+  }
+`
+
+export const Wishlist = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  color: ${({ theme }) => theme.colors.primary};
+  align-items: center;
+  gap: 18px;
+  margin-top: -28px;
+
+  p {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+
+  ${media.md} {
+    margin-top: 0;
+  }
 `
 
-export const InfoLabel = styled.span`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-transform: uppercase;
-`
-
-export const InfoValue = styled.span`
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 1.1rem;
-`
-
-export const DownloadButton = styled.button`
+export const WishlistButton = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-left: auto;
-  padding: 14px 30px;
-  border: none;
-  border-radius: 18px;
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.accent};
+  gap: 16px;
+  padding: 22px 28px;
+  background: ${({ theme }) => theme.colors.accent};
+  border-radius: 30px;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.65rem);
   font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
-  cursor: pointer;
+  color: ${({ theme }) => theme.colors.primary};
   transition: background 0.2s ease, transform 0.2s ease;
 
-  &:hover {
-    background: ${({ theme }) => theme.colors.surfaceHover};
-    transform: translateY(-2px);
+  svg {
+    flex-shrink: 0;
   }
 
-  ${media.sm} {
-    width: 100%;
-    margin-left: 0;
+  &:hover {
+    background: ${({ theme }) => theme.colors.accentHover};
+    transform: translateY(-3px);
+  }
+
+  ${media.md} {
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 22px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
   }
 `
