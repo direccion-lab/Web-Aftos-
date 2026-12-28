@@ -111,7 +111,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
                 {FEATURE_COLUMNS.map((features) => (
                   <S.FeatureColumn key={features[0].titleKey}>
                     {features.map(({ Icon, titleKey, descKey }) => (
-                      <S.FeatureCard key={titleKey} data-snap="0.5">
+                      <S.FeatureCard key={titleKey} data-snap="0.5" data-equal="feature">
                         <S.FeatureTitle>
                           <Icon size={30} strokeWidth={2} aria-hidden="true" />
                           {t(titleKey)}

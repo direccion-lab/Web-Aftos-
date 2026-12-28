@@ -4,6 +4,7 @@ import { type RefObject, useLayoutEffect } from 'react'
 // para que el bloque siguiente empiece siempre sobre una línea.
 // data-snap="0": número entero de cuadros. data-snap="0.5": entero y medio
 // (el medio cuadro que falta es la separación con la tarjeta de abajo).
+// Los bloques con el mismo data-equal miden todos lo que el más alto.
 export const useGridSnap = (ref: RefObject<HTMLElement | null>, language: string) => {
   // biome-ignore lint/correctness/useExhaustiveDependencies: al cambiar de idioma cambia el alto de los textos
   useLayoutEffect(() => {
@@ -18,7 +19,12 @@ export const useGridSnap = (ref: RefObject<HTMLElement | null>, language: string
       if (!cell) return
       const blocks = [...root.querySelectorAll<HTMLElement>('[data-snap]')]
       for (const block of blocks) block.style.minHeight = ''
-      const heights = blocks.map((block) => block.offsetHeight)
+      const natural = blocks.map((block) => block.offsetHeight)
+      const heights = blocks.map(({ dataset }, i) =>
+        dataset.equal
+          ? Math.max(...natural.filter((_, j) => blocks[j].dataset.equal === dataset.equal))
+          : natural[i]
+      )
       blocks.forEach((block, i) => {
         const extra = Number(block.dataset.snap)
         const cells = Math.ceil(heights[i] / cell - extra - 0.02) + extra

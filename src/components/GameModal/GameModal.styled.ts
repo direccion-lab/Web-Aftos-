@@ -295,22 +295,23 @@ export const FeatureColumn = styled.div`
   gap: calc(var(--cell) / 2);
 `
 
+// Todas miden lo mismo (useGridSnap), con los títulos alineados por filas
 export const FeatureCard = styled.article`
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-  padding: 22px 40px;
+  gap: 12px;
+  padding: 24px 28px 18px;
   background: ${({ theme }) => theme.colors.primary};
   border: 3px solid ${({ theme }) => theme.colors.accent};
   border-radius: 30px;
 
   ${media.lg} {
-    padding: 20px 24px;
+    padding: 20px 22px 14px;
   }
 
   ${media.md} {
-    gap: 14px;
+    gap: 10px;
+    padding: 18px 20px 12px;
     border-radius: 24px;
   }
 `
@@ -335,7 +336,7 @@ export const FeatureDesc = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1rem, 1.3vw, 1.1rem);
-  line-height: 1.35;
+  line-height: 1.32;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
