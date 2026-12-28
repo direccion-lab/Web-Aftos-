@@ -212,7 +212,7 @@ export const Content = styled.div`
     linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     url("${TEXTURE}");
-  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1800px 967px;
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1920px 1120px;
   background-position: 0 -1px, -1px 0, 0 0;
 
   ${media.md} {

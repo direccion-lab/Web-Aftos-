@@ -1,4 +1,5 @@
 import BANNER from '@assets/Banner_team.png'
+import { BREAKPOINTS } from '@theme/breakpoints'
 import { X } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -31,68 +32,80 @@ const paragraphs = (text: string) =>
     .map((part) => part.trim())
     .filter(Boolean)
 
-type Layer = PillarId | 'none'
+type Layer = PillarId | 'none' | 'both'
 
 // Todas las variantes se apilan en el mismo hueco: la zona mide lo que la más
 // alta, así nada de debajo se mueve al abrir o cerrar un banner.
-const LAYERS: Layer[] = ['none', 'mission', 'values', 'vision']
+// 'both' (Misión y Visión a la vez) solo existe en pantallas anchas.
+const LAYERS: Layer[] = ['none', 'mission', 'vision', 'both', 'values']
+
+const OPEN_IN: Record<Layer, PillarId[]> = {
+  none: [],
+  mission: ['mission'],
+  vision: ['vision'],
+  both: ['mission', 'vision'],
+  values: ['values'],
+}
+
+const isWide = () => window.matchMedia(`(min-width: ${BREAKPOINTS.lg + 1}px)`).matches
 
 export const AboutPage = () => {
   const { t } = useTranslation()
-  const [open, setOpen] = useState<PillarId | null>(null)
-  const closeRefs = useRef<Partial<Record<PillarId, HTMLButtonElement | null>>>({})
-  const wordRefs = useRef<Partial<Record<PillarId, HTMLButtonElement | null>>>({})
-  const lastOpened = useRef<PillarId | null>(null)
+  const [layer, setLayer] = useState<Layer>('none')
+  const pillarsRef = useRef<HTMLDivElement>(null)
+  const focusNext = useRef<string | null>(null)
 
   // Al abrir, el foco va a la X; al cerrar, vuelve a la palabra
+  // biome-ignore lint/correctness/useExhaustiveDependencies: el foco se mueve cuando cambia la variante visible
   useEffect(() => {
-    if (open) closeRefs.current[open]?.focus()
-    else if (lastOpened.current) wordRefs.current[lastOpened.current]?.focus()
-  }, [open])
+    if (!focusNext.current) return
+    pillarsRef.current
+      ?.querySelector<HTMLElement>(`[data-active="true"] [data-focus="${focusNext.current}"]`)
+      ?.focus({ preventScroll: true })
+    focusNext.current = null
+  }, [layer])
+
+  // Si la ventana se estrecha con los dos abiertos, se queda solo uno
+  useEffect(() => {
+    if (layer !== 'both') return
+    const onResize = () => {
+      if (!isWide()) setLayer('mission')
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [layer])
 
   const show = (id: PillarId) => {
-    lastOpened.current = id
-    setOpen(id)
+    focusNext.current = `close-${id}`
+    const other = layer === 'mission' || layer === 'vision'
+    setLayer(other && id !== 'values' && isWide() ? 'both' : id)
+  }
+
+  const close = (id: PillarId) => {
+    focusNext.current = `word-${id}`
+    if (layer === 'both') setLayer(id === 'mission' ? 'vision' : 'mission')
+    else setLayer('none')
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') setOpen(null)
+    if (event.key !== 'Escape' || layer === 'none') return
+    focusNext.current = `word-${OPEN_IN[layer][0]}`
+    setLayer('none')
   }
 
   const closeButton = (id: PillarId) => (
     <S.CloseButton
-      ref={(el) => {
-        closeRefs.current[id] = el
-      }}
       type="button"
+      data-focus={`close-${id}`}
       aria-label={t(TRANSLATION.ABOUT.CLOSE)}
-      onClick={() => setOpen(null)}
+      onClick={() => close(id)}
     >
-      <X size={40} strokeWidth={2.6} />
+      <X strokeWidth={2.6} />
     </S.CloseButton>
   )
 
-  // En la fila cerrada, guardamos la palabra para devolverle el foco
-  const word = (pillar: (typeof PILLARS)[number], layer: Layer) => (
-    <S.Word
-      key={pillar.id}
-      ref={
-        layer === 'none'
-          ? (el) => {
-              wordRefs.current[pillar.id] = el
-            }
-          : undefined
-      }
-      type="button"
-      $accent={pillar.id === 'values'}
-      onClick={() => show(pillar.id)}
-    >
-      {t(pillar.labelKey)}
-    </S.Word>
-  )
-
-  const renderLayer = (layer: Layer) => {
-    if (layer === 'values') {
+  const renderLayer = (current: Layer) => {
+    if (current === 'values') {
       return (
         <S.Opened $wide role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
           <S.ValuesGrid>
@@ -108,7 +121,7 @@ export const AboutPage = () => {
       )
     }
     return PILLARS.map((pillar) =>
-      pillar.id !== 'values' && layer === pillar.id ? (
+      pillar.id !== 'values' && OPEN_IN[current].includes(pillar.id) ? (
         <S.Opened key={pillar.id} role="region" aria-label={t(pillar.labelKey)}>
           <S.Box>
             {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
@@ -118,7 +131,15 @@ export const AboutPage = () => {
           {closeButton(pillar.id)}
         </S.Opened>
       ) : (
-        word(pillar, layer)
+        <S.Word
+          key={pillar.id}
+          type="button"
+          data-focus={`word-${pillar.id}`}
+          $accent={pillar.id === 'values'}
+          onClick={() => show(pillar.id)}
+        >
+          {t(pillar.labelKey)}
+        </S.Word>
       )
     )
   }
@@ -134,12 +155,19 @@ export const AboutPage = () => {
         </S.Card>
       </S.Banner>
 
-      <S.Pillars onKeyDown={onKeyDown}>
-        {LAYERS.map((layer) => {
-          const active = (open ?? 'none') === layer
+      <S.Pillars ref={pillarsRef} onKeyDown={onKeyDown} data-grid-center>
+        {LAYERS.map((item) => {
+          const active = layer === item
           return (
-            <S.Layer key={layer} $active={active} aria-hidden={!active} inert={!active}>
-              {renderLayer(layer)}
+            <S.Layer
+              key={item}
+              $active={active}
+              $wideOnly={item === 'both'}
+              data-active={active}
+              aria-hidden={!active}
+              inert={!active}
+            >
+              {renderLayer(item)}
             </S.Layer>
           )
         })}
