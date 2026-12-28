@@ -32,6 +32,14 @@ const paragraphs = (text: string) =>
     .map((part) => part.trim())
     .filter(Boolean)
 
+// Tres recortes de la misma foto. Para cambiar la foto, basta con sustituir BANNER;
+// si es otra distinta, ajusta focus (qué parte se ve, de izquierda a derecha).
+const SNAPSHOTS = [
+  { focus: '16%', left: 0, top: 1.9, tilt: -5 },
+  { focus: '97%', left: 53.4, top: 6, tilt: 4 },
+  { focus: '62%', left: 27.8, top: 41, tilt: -1.5 },
+]
+
 type Layer = PillarId | 'none' | 'both'
 
 // Todas las variantes se apilan en el mismo hueco: la zona mide lo que la más
@@ -152,14 +160,27 @@ export const AboutPage = () => {
 
   return (
     <S.Section>
-      <S.Banner>
-        <S.Photo src={BANNER} alt="" aria-hidden="true" />
-        <S.Card>
-          <S.CardTitle>{t(TRANSLATION.ABOUT.ABOUT_TITLE)}</S.CardTitle>
-          <S.CardText>{t(TRANSLATION.ABOUT.ABOUT_P1)}</S.CardText>
-          <S.CardText>{t(TRANSLATION.ABOUT.ABOUT_P2)}</S.CardText>
-        </S.Card>
-      </S.Banner>
+      <S.Intro>
+        <div>
+          <S.IntroTitle>{t(TRANSLATION.ABOUT.ABOUT_TITLE)}</S.IntroTitle>
+          <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P1)}</S.IntroText>
+          <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P2)}</S.IntroText>
+        </div>
+        <S.Photos>
+          <S.PhotoStack>
+            {SNAPSHOTS.map((snapshot) => (
+              <S.Snapshot
+                key={snapshot.focus}
+                $src={BANNER}
+                $left={snapshot.left}
+                $top={snapshot.top}
+                $tilt={snapshot.tilt}
+                $focus={snapshot.focus}
+              />
+            ))}
+          </S.PhotoStack>
+        </S.Photos>
+      </S.Intro>
 
       <S.Pillars ref={pillarsRef} onKeyDown={onKeyDown} data-grid-block>
         {LAYERS.map((item) => {

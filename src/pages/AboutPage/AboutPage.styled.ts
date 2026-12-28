@@ -1,109 +1,122 @@
-import TEXTURE from '@assets/texture-bg.webp'
 import { media } from '@theme/breakpoints'
 import styled, { css, keyframes } from 'styled-components'
 
 export const Section = styled.div`
-  --strip: 40px;
-  position: relative;
+  --cell: calc(100cqw / 15);
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   container-type: inline-size;
-  padding: var(--strip) 0 0;
-
-  /* Franja entre el vídeo y la foto: solo azul y textura, sin cuadrícula */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--strip);
-    background: ${({ theme }) => theme.colors.primary} url("${TEXTURE}") 0 0 / 1920px 1120px;
-  }
-
-  ${media.md} {
-    --strip: 28px;
-  }
 `
 
-// Foto del equipo a sangre (de borde a borde) con la tarjeta amarilla encima
-export const Banner = styled.div`
-  position: relative;
-  width: 100%;
-  min-height: clamp(380px, 33vw, 680px);
-  display: flex;
-  justify-content: flex-end;
-  padding-right: 20%;
-  overflow: hidden;
+// Texto a la izquierda y fotos a la derecha, con dos cuadros libres a cada lado.
+// En tablet y móvil, las fotos pasan debajo del texto.
+export const Intro = styled.div`
+  --cell: calc(100cqw / 15);
+  width: calc(var(--cell) * 11);
+  min-height: calc(var(--cell) * 5);
+  margin-top: calc(var(--cell) * 0.75);
+  display: grid;
+  grid-template-columns: calc(var(--cell) * 4.7) calc(var(--cell) * 5.75);
+  justify-content: space-between;
+  align-items: center;
 
   ${media.lg} {
-    padding-right: 6%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 40px;
+    margin: 48px 0 24px;
   }
 
   ${media.md} {
-    min-height: 0;
-    flex-direction: column;
-    padding-right: 0;
+    width: calc(100% - 48px);
+    gap: 32px;
+    margin-top: 36px;
   }
 `
 
-export const Photo = styled.img`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.85) brightness(0.92);
-
-  ${media.md} {
-    position: static;
-    height: 220px;
-  }
-`
-
-export const Card = styled.div`
-  position: relative;
-  align-self: flex-start;
-  width: min(520px, 100%);
-  padding: 36px 44px 44px;
-  background: ${({ theme }) => theme.colors.accent};
-  border-radius: 0 0 40px 40px;
-  color: ${({ theme }) => theme.colors.primary};
-
-  ${media.md} {
-    width: 100%;
-    padding: 28px 24px 32px;
-    border-radius: 0;
-  }
-`
-
-export const CardTitle = styled.h2`
+export const IntroTitle = styled.h2`
   margin: 0 0 22px;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.8rem, 2.4vw, 3.8rem);
   font-weight: 800;
   line-height: 1.1;
   text-transform: uppercase;
-  text-align: center;
+  color: ${({ theme }) => theme.colors.accent};
 `
 
-export const CardText = styled.p`
+export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  font-size: clamp(1rem, 1vw, 1.6rem);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.textPrimary};
 
   & + & {
-    margin-top: 1.1em;
+    margin-top: 1em;
+  }
+`
+
+// Las medidas de las fotos son relativas a este bloque (cqw): el conjunto se
+// encoge entero sin descolocarse
+export const Photos = styled.div`
+  width: 100%;
+  container-type: inline-size;
+
+  ${media.lg} {
+    max-width: 560px;
+  }
+`
+
+export const PhotoStack = styled.div`
+  position: relative;
+  height: 87cqw;
+`
+
+// Foto pegada con cinta amarilla. $focus elige qué zona de la foto se ve.
+export const Snapshot = styled.div<{
+  $left: number
+  $top: number
+  $tilt: number
+  $focus: string
+  $src: string
+}>`
+  position: absolute;
+  left: ${({ $left }) => $left}cqw;
+  top: ${({ $top }) => $top}cqw;
+  width: 46cqw;
+  height: 44.6cqw;
+  padding: 1.9cqw;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: rotate(${({ $tilt }) => $tilt}deg);
+
+  &::before {
+    content: '';
+    display: block;
+    height: 37cqw;
+    background: url("${({ $src }) => $src}") ${({ $focus }) => $focus} 40% / auto 116%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -2.2cqw;
+    left: 50%;
+    width: 15cqw;
+    height: 4.4cqw;
+    background: ${({ theme }) => theme.colors.accent};
+    opacity: 0.88;
+    transform: translateX(-50%) rotate(-3deg);
   }
 `
 
 // Fila MISIÓN · VALORES · VISIÓN: al pulsar, la palabra se cambia por su banner.
 // Se mide en cuadros del fondo (--cell): deja dos a cada lado y reparte los once
 // del centro en tres huecos iguales, los mismos para las palabras y los banners.
-// En vertical van tres cuadros justos desde la foto hasta el título del equipo
+// En vertical van tres cuadros justos desde «Sobre nosotros» hasta el título del equipo
 // (GridBackground), con los banners en el centro.
 export const Pillars = styled.div`
   --cell: calc(100cqw / 15);
