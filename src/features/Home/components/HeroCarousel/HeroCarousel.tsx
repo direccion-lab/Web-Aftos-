@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -122,10 +123,10 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       <S.BottomVignette />
 
       <S.ArrowButton $side="left" onClick={prev} aria-label="Previous slide">
-        ‹
+        <ChevronLeft size={56} strokeWidth={2.5} />
       </S.ArrowButton>
       <S.ArrowButton $side="right" onClick={next} aria-label="Next slide">
-        ›
+        <ChevronRight size={56} strokeWidth={2.5} />
       </S.ArrowButton>
 
       <S.Indicators>

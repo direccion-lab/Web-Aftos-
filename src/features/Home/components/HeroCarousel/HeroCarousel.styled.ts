@@ -235,42 +235,37 @@ export const ActionLink = styled.a`
   }
 `
 
+// Mismas flechas que el carrusel del equipo, centradas en el primer y el último
+// cuadro de la cuadrícula. El contorno azul las separa de los planos claros del vídeo.
 export const ArrowButton = styled.button<{ $side: 'left' | 'right' }>`
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  ${({ $side }) => ($side === 'left' ? 'left: 16px;' : 'right: 16px;')}
+  ${({ $side }) => $side}: max(8px, calc(100% / 30 - 32px));
   z-index: 5;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.colors.borderLight};
-  background: ${({ theme }) => theme.colors.overlay};
-  backdrop-filter: blur(12px);
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 1.2rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 80px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.colors.textPrimary};
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  opacity: 0.6;
+  transition: color 0.2s ease;
+
+  svg {
+    filter: drop-shadow(0 0 1.5px ${({ theme }) => theme.colors.primary})
+      drop-shadow(0 0 6px ${({ theme }) => theme.colors.primary});
+  }
 
   &:hover {
-    opacity: 1;
-    border-color: ${({ theme }) => theme.colors.accentMuted};
-    color: #fff;
-    transform: translateY(-50%) scale(1.08);
+    color: ${({ theme }) => theme.colors.accent};
   }
 
-  &:active {
-    transform: translateY(-50%) scale(0.95);
-  }
-
-  @media (min-width: 768px) {
-    width: 52px;
-    height: 52px;
-    ${({ $side }) => ($side === 'left' ? 'left: 28px;' : 'right: 28px;')}
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 12px;
   }
 
   @media (max-width: 768px) {
