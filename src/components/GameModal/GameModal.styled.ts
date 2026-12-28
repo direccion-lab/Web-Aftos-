@@ -299,19 +299,20 @@ export const FeatureColumn = styled.div`
 export const FeatureCard = styled.article`
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 24px 28px 18px;
+  gap: 18px;
+  padding: 38px 40px 20px;
   background: ${({ theme }) => theme.colors.primary};
   border: 3px solid ${({ theme }) => theme.colors.accent};
   border-radius: 30px;
 
   ${media.lg} {
-    padding: 20px 22px 14px;
+    gap: 14px;
+    padding: 24px 24px 14px;
   }
 
   ${media.md} {
     gap: 10px;
-    padding: 18px 20px 12px;
+    padding: 30px 20px 12px;
     border-radius: 24px;
   }
 `
