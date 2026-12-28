@@ -8,6 +8,19 @@ export const Title = styled(HandTitle)`
   text-shadow: 0 0 14px ${({ theme }) => theme.colors.primary}, 0 0 4px ${({ theme }) => theme.colors.primary};
 `
 
+// Ocupa una fila de la cuadrícula: el título queda en el centro y la portada
+// empieza justo en la línea de abajo
+export const Heading = styled.div`
+  display: grid;
+  place-items: center;
+  height: calc(100cqw / 15);
+  text-align: center;
+
+  ${media.md} {
+    height: calc(100cqw / 6);
+  }
+`
+
 export const Section = styled.div`
   width: 100%;
   padding: 24px 0 40px;
@@ -27,8 +40,8 @@ export const Panel = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(36px, 5vw, 84px);
-  padding: clamp(48px, 7vw, 130px) 20px clamp(90px, 9vw, 150px);
+  container-type: inline-size;
+  padding: clamp(48px, 7vw, 130px) 0 clamp(90px, 9vw, 150px);
 
   &::before {
     content: '';
@@ -40,7 +53,7 @@ export const Panel = styled.div`
   }
 
   ${media.md} {
-    padding: 40px 12px 64px;
+    padding: 40px 0 64px;
 
     &::before {
       background-size: auto 100%;
@@ -50,7 +63,7 @@ export const Panel = styled.div`
 
 export const CoverButton = styled.button`
   position: relative;
-  width: min(956px, 100%);
+  width: min(956px, 100% - 40px);
   aspect-ratio: 16 / 9;
   padding: 0;
   background: ${({ theme }) => theme.colors.primary};
@@ -71,6 +84,7 @@ export const CoverButton = styled.button`
   }
 
   ${media.md} {
+    width: calc(100% - 24px);
     border-radius: 24px;
   }
 `

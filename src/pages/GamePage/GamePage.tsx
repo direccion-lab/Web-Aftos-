@@ -12,7 +12,9 @@ export const GamePage = () => {
   return (
     <S.Section>
       <S.Panel>
-        <S.Title>{t(TRANSLATION.GAMES.IN_PROGRESS)}</S.Title>
+        <S.Heading data-grid-start>
+          <S.Title>{t(TRANSLATION.GAMES.IN_PROGRESS)}</S.Title>
+        </S.Heading>
 
         <S.CoverButton type="button" onClick={() => setModalOpen(true)}>
           <S.Cover src={gameCover} alt={t(TRANSLATION.GAMES.GAME_1_TITLE)} loading="lazy" />
