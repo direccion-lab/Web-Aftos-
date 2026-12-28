@@ -1,6 +1,5 @@
 import methosLogo from '@assets/logo-methos.svg'
 import { useTranslation } from 'react-i18next'
-import { HandTitle } from '@/components/SectionTitle/SectionTitle'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './SponsorPage.styled'
 
@@ -20,7 +19,7 @@ export const SponsorPage = () => {
   return (
     <S.Section>
       <S.Heading data-grid-start>
-        <HandTitle>{t(TRANSLATION.SPONSORS.PAGE_TITLE)}</HandTitle>
+        <S.Title>{t(TRANSLATION.SPONSORS.PAGE_TITLE)}</S.Title>
       </S.Heading>
       <S.Band>
         {SPONSORS.map((sponsor) => (

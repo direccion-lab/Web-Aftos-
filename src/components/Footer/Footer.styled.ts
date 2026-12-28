@@ -16,16 +16,19 @@ export const FooterWrapper = styled.footer`
   background-color: ${({ theme }) => theme.colors.primary};
 `
 
+// Once cuadros de ancho, como el resto de la página: dos libres a cada lado.
+// Los tamaños crecen con la pantalla para que la fila llene el ancho.
 export const Inner = styled.div`
-  max-width: 1180px;
+  width: calc(100% * 11 / 15);
   margin: 0 auto;
-  padding: 28px 24px 30px;
+  padding: 28px 0 30px;
   display: flex;
   flex-direction: column;
   gap: 36px;
 
   ${media.md} {
-    padding: 28px 20px 32px;
+    width: calc(100% - 40px);
+    padding: 28px 0 32px;
     gap: 28px;
   }
 `
@@ -33,7 +36,7 @@ export const Inner = styled.div`
 export const TopRow = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 24px;
 
   ${media.md} {
@@ -44,18 +47,17 @@ export const TopRow = styled.div`
 `
 
 export const Quote = styled.p`
-  max-width: 470px;
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  font-size: clamp(1.5rem, 1.9vw, 3.2rem);
   line-height: 1.15;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
 export const Copyright = styled.p`
-  margin: 6px 0 0;
+  margin: 0;
   font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 1.05vw, 1.8rem);
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.md} {
@@ -68,7 +70,7 @@ export const BottomRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
 
   ${media.xl} {
     flex-wrap: wrap;
@@ -80,7 +82,7 @@ export const BottomRow = styled.div`
 export const Divider = styled.span`
   flex-shrink: 0;
   width: 3px;
-  height: 56px;
+  height: clamp(48px, 3.2vw, 84px);
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 2px;
 
@@ -96,7 +98,7 @@ export const LogoButton = styled.button`
   cursor: pointer;
 
   img {
-    height: 64px;
+    height: clamp(54px, 3.8vw, 98px);
     width: auto;
     display: block;
   }
@@ -105,7 +107,12 @@ export const LogoButton = styled.button`
 export const Socials = styled.div`
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(14px, 1.3vw, 34px);
+
+  svg {
+    width: clamp(23px, 1.5vw, 40px);
+    height: auto;
+  }
 `
 
 export const SocialLink = styled.a`
@@ -121,7 +128,7 @@ export const SocialLink = styled.a`
 
 export const Email = styled.a`
   font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 1.05vw, 1.8rem);
   color: ${({ theme }) => theme.colors.textPrimary};
   text-decoration: none;
 
@@ -133,7 +140,7 @@ export const Email = styled.a`
 
 export const LegalLinks = styled.div`
   display: flex;
-  gap: 20px;
+  gap: clamp(10px, 1.2vw, 32px);
 `
 
 export const LegalLink = styled.button`
@@ -147,10 +154,12 @@ export const LegalLink = styled.button`
   border: none;
   cursor: pointer;
   font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 0.85rem;
+  font-size: clamp(0.82rem, 0.8vw, 1.35rem);
   color: ${({ theme }) => theme.colors.textPrimary};
 
   svg {
+    width: clamp(27px, 1.7vw, 44px);
+    height: auto;
     color: ${({ theme }) => theme.colors.accent};
   }
 
@@ -160,6 +169,9 @@ export const LegalLink = styled.button`
 `
 
 export const TopButton = styled.button`
+  --size: clamp(46px, 2.9vw, 76px);
+  /* El dibujo de la flecha deja aire a los lados: así su punta llega al margen */
+  margin-right: calc(var(--size) * -0.17);
   display: grid;
   place-items: center;
   padding: 0;
@@ -168,6 +180,15 @@ export const TopButton = styled.button`
   cursor: pointer;
   color: ${({ theme }) => theme.colors.textPrimary};
   transition: color 0.2s ease, transform 0.2s ease;
+
+  svg {
+    width: var(--size);
+    height: auto;
+  }
+
+  ${media.xl} {
+    margin-right: 0;
+  }
 
   &:hover {
     color: ${({ theme }) => theme.colors.accent};

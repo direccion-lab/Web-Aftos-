@@ -1,5 +1,6 @@
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
+import { HandTitle } from '@/components/SectionTitle/SectionTitle'
 
 export const Section = styled.div`
   width: 100%;
@@ -18,6 +19,10 @@ export const Heading = styled.div`
   ${media.md} {
     height: calc(100cqw / 6);
   }
+`
+
+export const Title = styled(HandTitle)`
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
 `
 
 // Franja azul con líneas amarillas arriba y abajo
