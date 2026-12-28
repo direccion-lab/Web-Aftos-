@@ -1,16 +1,28 @@
+import TEXTURE from '@assets/texture-bg.webp'
 import { media } from '@theme/breakpoints'
 import styled, { css, keyframes } from 'styled-components'
 
 export const Section = styled.div`
+  --strip: 40px;
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   container-type: inline-size;
-  padding: 40px 0 0;
+  padding: var(--strip) 0 0;
+
+  /* Franja entre el vídeo y la foto: solo azul y textura, sin cuadrícula */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--strip);
+    background: ${({ theme }) => theme.colors.primary} url("${TEXTURE}") 0 0 / 1920px 1120px;
+  }
 
   ${media.md} {
-    padding: 28px 0 0;
+    --strip: 28px;
   }
 `
 

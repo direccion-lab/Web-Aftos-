@@ -244,11 +244,12 @@ export const SectionTitle = styled.h3`
 `
 
 export const StoryCard = styled.div`
+  /* Nueve cuadros de ancho: uno menos por lado que el resto del contenido */
+  width: calc(var(--cell) * 9);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.5em;
-  width: 100%;
   padding: 36px clamp(20px, 5vw, 76px);
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 48px;
@@ -269,6 +270,7 @@ export const StoryCard = styled.div`
   }
 
   ${media.md} {
+    width: 100%;
     padding: 28px 20px;
     border-radius: 28px;
     line-height: 1.45;
