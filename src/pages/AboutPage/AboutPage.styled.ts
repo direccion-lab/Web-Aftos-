@@ -15,7 +15,7 @@ export const Section = styled.div`
 export const Intro = styled.div`
   --cell: calc(100cqw / 15);
   width: calc(var(--cell) * 11);
-  min-height: calc(var(--cell) * 4);
+  min-height: calc(var(--cell) * 3);
   margin-top: calc(var(--cell) * 0.75);
   display: grid;
   grid-template-columns: calc(var(--cell) * 4.7) calc(var(--cell) * 5.75);
@@ -79,19 +79,18 @@ export const IntroText = styled.p`
 // Las medidas de las fotos son relativas a este bloque (cqw): el conjunto se
 // encoge entero sin descolocarse
 export const Photos = styled.div`
-  justify-self: end;
-  width: 78%;
+  align-self: end;
+  width: 100%;
   container-type: inline-size;
 
   ${media.lg} {
-    justify-self: center;
-    max-width: 440px;
+    max-width: 620px;
   }
 `
 
 export const PhotoStack = styled.div`
   position: relative;
-  height: 87cqw;
+  height: 48cqw;
 `
 
 // Foto pegada con cinta amarilla
@@ -99,9 +98,9 @@ export const Snapshot = styled.div<{ $left: number; $top: number; $tilt: number 
   position: absolute;
   left: ${({ $left }) => $left}cqw;
   top: ${({ $top }) => $top}cqw;
-  width: 46cqw;
-  height: 44.6cqw;
-  padding: 1.9cqw;
+  width: 35.8cqw;
+  height: 34.7cqw;
+  padding: 1.5cqw;
   background: #fff;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
   transform: rotate(${({ $tilt }) => $tilt}deg);
@@ -109,17 +108,17 @@ export const Snapshot = styled.div<{ $left: number; $top: number; $tilt: number 
   img {
     display: block;
     width: 100%;
-    height: 37cqw;
+    height: 28.8cqw;
     object-fit: cover;
   }
 
   &::after {
     content: '';
     position: absolute;
-    top: -2.2cqw;
+    top: -1.7cqw;
     left: 50%;
-    width: 15cqw;
-    height: 4.4cqw;
+    width: 11.7cqw;
+    height: 3.4cqw;
     background: ${({ theme }) => theme.colors.accent};
     opacity: 0.88;
     transform: translateX(-50%) rotate(-3deg);

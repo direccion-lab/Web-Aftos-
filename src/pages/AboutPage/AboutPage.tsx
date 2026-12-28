@@ -36,9 +36,9 @@ const paragraphs = (text: string) =>
 
 // Fotos pegadas junto al texto. La última queda por encima de las otras dos.
 const SNAPSHOTS = [
-  { src: TEAM, left: 0, top: 1.9, tilt: -5 },
-  { src: DRAWING, left: 53.4, top: 6, tilt: 4 },
-  { src: STAND, left: 27.8, top: 41, tilt: -1.5 },
+  { src: TEAM, left: 0.5, top: 3, tilt: -5 },
+  { src: DRAWING, left: 63.5, top: 4, tilt: 4 },
+  { src: STAND, left: 32, top: 11.5, tilt: -1.5 },
 ]
 
 type Layer = PillarId | 'none' | 'both'
