@@ -29,16 +29,22 @@ export const Heading = styled.div`
   }
 `
 
+// Como en la plantilla: dos tarjetas de 5 × 3,1 cuadros con uno de separación.
+// Si el texto necesita más alto, crecen las dos a la vez.
 export const Grid = styled.div`
-  width: calc(100% - 48px);
-  max-width: 1410px;
+  --cell: calc(100cqw / 15);
+  width: calc(var(--cell) * 11);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 8vw, 128px);
+  grid-auto-rows: minmax(calc(var(--cell) * 3.1), auto);
+  gap: var(--cell);
   align-items: stretch;
 
   ${media.lg} {
+    width: calc(100% - 48px);
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 32px;
     max-width: 680px;
   }
 
@@ -52,8 +58,9 @@ export const Grid = styled.div`
 export const InfoCard = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 44px clamp(24px, 4.5vw, 68px);
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(26px, 1.6vw, 44px) clamp(24px, 2.9vw, 80px);
   background: ${({ theme }) => theme.colors.primary};
   border: 4px solid ${({ theme }) => theme.colors.accent};
   border-radius: 36px;
@@ -68,8 +75,8 @@ export const InfoCard = styled.div`
 export const InfoText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.body};
-  font-size: clamp(1.05rem, 1.2vw, 1.2rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 0.95vw, 1.6rem);
+  line-height: 1.25;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
@@ -92,7 +99,7 @@ export const Socials = styled.div`
   display: flex;
   justify-content: space-around;
   gap: 16px;
-  padding: 8px 0;
+  padding: 2px 0;
 `
 
 export const SocialLink = styled.a`
@@ -118,8 +125,8 @@ export const SocialLink = styled.a`
 export const FormCard = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 34px clamp(20px, 2.4vw, 34px) 22px;
+  gap: 12px;
+  padding: clamp(24px, 1.5vw, 40px) clamp(20px, 1.7vw, 46px) clamp(16px, 1vw, 26px);
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 36px;
 
@@ -140,15 +147,17 @@ export const FormRow = styled.div`
   }
 `
 
-export const FieldGroup = styled.div`
+// $grow: el mensaje ocupa todo el alto que sobra, así no queda hueco abajo
+export const FieldGroup = styled.div<{ $grow?: boolean }>`
+  flex: ${({ $grow }) => ($grow ? '1 1 auto' : 'none')};
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 `
 
 export const Label = styled.label`
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 0.85vw, 1.4rem);
   font-weight: 700;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.primary};
@@ -156,10 +165,10 @@ export const Label = styled.label`
 
 const fieldStyles = `
   width: 100%;
-  padding: 10px 14px;
+  padding: 8px 14px;
   border: none;
   border-radius: 12px;
-  font-size: 1rem;
+  font-size: clamp(1rem, 0.8vw, 1.3rem);
   line-height: 1.4;
   outline: none;
   transition: box-shadow 0.2s ease;
@@ -211,7 +220,8 @@ export const Select = styled.select`
 
 export const Textarea = styled.textarea`
   ${fieldStyles}
-  min-height: 130px;
+  flex: 1 1 auto;
+  min-height: 100px;
   resize: vertical;
   font-family: ${({ theme }) => theme.fonts.heading};
   background: ${({ theme }) => theme.colors.primary};
@@ -231,7 +241,6 @@ export const SubmitButton = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 4px;
   padding: 7px 18px;
   background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.accent};

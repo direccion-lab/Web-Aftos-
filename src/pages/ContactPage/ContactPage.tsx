@@ -141,7 +141,7 @@ export const ContactPage = () => {
             </S.Select>
           </S.FieldGroup>
 
-          <S.FieldGroup>
+          <S.FieldGroup $grow>
             <S.Label htmlFor="contact-message">{t(TRANSLATION.CONTACT.LABEL_MESSAGE)}</S.Label>
             <S.Textarea
               id="contact-message"
