@@ -49,7 +49,7 @@ export const TopRow = styled.div`
 export const Quote = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: clamp(1.5rem, 1.9vw, 3.2rem);
+  font-size: clamp(1.25rem, 1.35vw, 2.3rem);
   line-height: 1.15;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
