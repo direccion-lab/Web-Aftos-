@@ -31,11 +31,11 @@ const routes: RouteObject[] = [
         path: ROUTES.COOKIES,
         element: <LegalPage kind="cookies" />,
       },
+      {
+        path: '*',
+        element: <NotFoundPage />,
+      },
     ],
-  },
-  {
-    path: '*',
-    element: <NotFoundPage />,
   },
 ]
 

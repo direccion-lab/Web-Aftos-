@@ -31,7 +31,6 @@ export const HomePage = () => {
       id: 'afesis',
       backgroundImage: '',
       backgroundVideo: trailerVideo,
-      logoImage: '/images/hero/game-1-logo.png',
       titleKey: TRANSLATION.HOME.SLIDE_1_TITLE,
       descriptionKey: TRANSLATION.HOME.SLIDE_1_DESC,
       actionLinks: [
