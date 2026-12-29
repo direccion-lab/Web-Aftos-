@@ -320,8 +320,8 @@ export const StoryPhoto = styled.figure`
     float: none;
     flex: none;
     width: clamp(112px, 35.4vw, 190px);
-    margin: 0;
-    padding: 7px 7px 0;
+    margin: -38px 0 0;
+    padding: 7px 7px 24px;
     transform: rotate(-5deg);
 
     &::after {
@@ -350,8 +350,7 @@ export const PhotoName = styled.figcaption`
   }
 
   ${media.md} {
-    height: 34px;
-    font-size: 2rem;
+    display: none;
   }
 `
 
