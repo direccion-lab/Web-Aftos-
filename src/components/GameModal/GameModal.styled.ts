@@ -1,6 +1,6 @@
 import HERO_BG from '@assets/game-modal-bg.webp'
 import { media } from '@theme/breakpoints'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import { GridContent, gridBackdrop } from '@/components/Modal/Modal.styled'
 
 /* ---- Cabecera: el pueblo se difumina y deja ver la cuadrícula y la textura ---- */
@@ -146,38 +146,101 @@ export const Section = styled.section`
   align-items: center;
 `
 
-export const StoryCard = styled.div`
-  /* Nueve cuadros de ancho: uno menos por lado que el resto del contenido */
-  width: calc(var(--cell) * 9);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.5em;
-  padding: 36px clamp(20px, 5vw, 76px);
+// Cinta adhesiva amarilla, como la de las fotos de «Sobre nosotros»
+const tape = css`
+  content: '';
+  position: absolute;
+  left: 50%;
   background: ${({ theme }) => theme.colors.accent};
-  border-radius: 48px;
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1.02rem, 1.6vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: center;
-  color: ${({ theme }) => theme.colors.primary};
+`
 
-  p {
-    margin: 0;
+// Nota de papel pegada con cinta. Ocupa nueve cuadros de ancho y un número entero de alto
+// (useGridSnap); la foto de Dimas sobresale por la derecha.
+export const StoryNote = styled.div`
+  position: relative;
+  width: calc(var(--cell) * 9);
+  padding: 56px calc(var(--cell) * 0.65) 40px;
+  background: #f7f0de;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  transform: rotate(-1deg);
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: clamp(1.08rem, 1.6vw, 1.22rem);
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.primary};
+  -webkit-text-stroke: 0.25px currentColor;
+
+  &::before {
+    ${tape}
+    top: calc(var(--cell) * -0.14);
+    width: 170px;
+    height: 38px;
+    opacity: 0.92;
+    transform: translateX(-50%) rotate(-2deg);
   }
 
-  strong {
-    font-size: 1.12em;
-    font-weight: 700;
+  p {
+    margin: 0 0 0.95em;
   }
 
   ${media.md} {
     width: 100%;
-    padding: 28px 20px;
-    border-radius: 28px;
-    line-height: 1.45;
+    padding: 44px 24px 28px;
+
+    &::before {
+      width: 120px;
+      height: 30px;
+    }
   }
+`
+
+export const StoryPhoto = styled.figure`
+  position: relative;
+  float: right;
+  width: calc(var(--cell) * 2.8);
+  margin: 6px calc(var(--cell) * -1.15) 14px 34px;
+  padding: 10px 10px 38px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: rotate(5deg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &::after {
+    ${tape}
+    top: -12px;
+    width: 92px;
+    height: 26px;
+    opacity: 0.88;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  ${media.md} {
+    float: none;
+    width: min(210px, 72%);
+    margin: 0 auto 28px;
+    padding-bottom: 30px;
+    transform: rotate(3deg);
+  }
+`
+
+// Subrayada con rotulador
+export const StoryQuestion = styled.strong`
+  font-size: 1.45em;
+  font-weight: 400;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.8px currentColor;
+  background: linear-gradient(
+    transparent 58%,
+    ${({ theme }) => theme.colors.accent} 58%,
+    ${({ theme }) => theme.colors.accent} 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 `
 
 export const FeatureColumns = styled.div`

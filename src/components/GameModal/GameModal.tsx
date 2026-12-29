@@ -1,4 +1,5 @@
 import GAME_LOGO from '@assets/afesis-logo.webp'
+import DIMAS from '@assets/story-dimas.webp'
 import {
   Activity,
   Clock,
@@ -73,14 +74,17 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
       <S.Body>
         <S.Section>
           <GridTitle data-cell>{t(T.STORY_TITLE)}</GridTitle>
-          <S.StoryCard data-snap="0">
+          <S.StoryNote data-snap="0">
+            <S.StoryPhoto>
+              <img src={DIMAS} alt="Dimas Durán" width={700} height={686} />
+            </S.StoryPhoto>
             {t(T.STORY_DESC)
               .split('\n\n')
               .map((text) => (
                 <p key={text}>{text}</p>
               ))}
-            <strong>{t(T.STORY_QUESTION)}</strong>
-          </S.StoryCard>
+            <S.StoryQuestion>{t(T.STORY_QUESTION)}</S.StoryQuestion>
+          </S.StoryNote>
         </S.Section>
 
         <S.Section>
