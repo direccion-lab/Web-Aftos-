@@ -37,31 +37,33 @@ export const Intro = styled.div`
   }
 `
 
-// El título ocupa la primera fila de cuadros y el texto empieza debajo de la línea.
-// Cada renglón mide un cuarto de cuadro: las líneas del fondo caen siempre entre renglones.
-// El bloque queda centrado con el de las fotos.
+// El centro del bloque de texto coincide con el de las fotos, ocupe los renglones que ocupe.
+// Se mide desde lo alto de las mayúsculas del título hasta la base del último renglón (0.728em
+// es la altura de mayúscula de Inter), sin el aire que deja el interlineado.
+// En español, el título queda en la primera fila de cuadros y el texto debajo de la línea.
 export const IntroCopy = styled.div`
-  align-self: start;
+  --leading: max(1.5em, calc(var(--cell) * 0.25));
+  align-self: center;
+  margin-bottom: calc(var(--cell) * 0.04);
+
+  ${media.lg} {
+    margin-bottom: 0;
+  }
 `
 
 export const IntroTitle = styled.h2`
-  display: flex;
-  align-items: flex-end;
-  height: var(--cell);
-  margin: 0 0 calc(var(--cell) * 0.25);
-  padding-bottom: calc(var(--cell) * 0.12);
+  margin: 0 0 calc(var(--cell) * 0.37 + 0.186em);
 
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1.8rem, 2.4vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 0.728;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.accent};
 
   ${media.lg} {
-    height: auto;
     margin-bottom: 18px;
-    padding: 0;
+    line-height: 1.1;
   }
 `
 
@@ -70,11 +72,19 @@ export const IntroText = styled.p`
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: calc(clamp(1rem, 1vw, 1.6rem) - 1pt);
   font-weight: 400;
-  line-height: max(1.5em, calc(var(--cell) * 0.25));
+  line-height: var(--leading);
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.lg} {
     font-size: 1rem;
+  }
+
+  &:last-child {
+    margin-bottom: calc((0.728em - var(--leading)) / 2);
+
+    ${media.lg} {
+      margin-bottom: 0;
+    }
   }
 
   & + & {
