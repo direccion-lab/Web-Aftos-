@@ -82,6 +82,7 @@ export const Panel = styled.div<{ $open: boolean; $rows: number }>`
 export const PanelBody = styled.div`
   ${gridText}
   padding-top: var(--line);
+  text-align: right;
 `
 
 export const Title = styled.h3`
