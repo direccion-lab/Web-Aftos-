@@ -231,17 +231,16 @@ export const PhotoName = styled.figcaption`
   display: grid;
   place-items: center;
   height: 52px;
-  font-family: 'Kaushan Script', ${({ theme }) => theme.fonts.hand};
-  font-size: 2.05rem;
+  font-family: 'Homemade Apple', ${({ theme }) => theme.fonts.hand};
+  font-size: 1.75rem;
   line-height: 1;
-  letter-spacing: 0.04em;
-  -webkit-text-stroke: 0;
+  -webkit-text-stroke: 0.4px currentColor;
   color: ${({ theme }) => theme.colors.primary};
   transform: rotate(-3deg);
 
   ${media.lg} {
-    height: 44px;
-    font-size: 1.7rem;
+    height: 46px;
+    font-size: 1.45rem;
   }
 `
 

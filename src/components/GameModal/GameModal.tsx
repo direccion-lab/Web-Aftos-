@@ -77,7 +77,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
           <S.StoryNote data-snap="0">
             <S.StoryPhoto>
               <img src={DIMAS} alt="" width={700} height={686} />
-              <S.PhotoName>DIMAS</S.PhotoName>
+              <S.PhotoName>Dimas</S.PhotoName>
             </S.StoryPhoto>
             {t(T.STORY_DESC)
               .split('\n\n')
