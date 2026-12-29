@@ -68,10 +68,14 @@ export const IntroTitle = styled.h2`
 export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1rem, 1vw, 1.6rem);
+  font-size: calc(clamp(1rem, 1vw, 1.6rem) - 1pt);
   font-weight: 400;
   line-height: max(1.5em, calc(var(--cell) * 0.25));
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.lg} {
+    font-size: 1rem;
+  }
 
   & + & {
     margin-top: calc(var(--cell) * 0.25);
