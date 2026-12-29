@@ -25,6 +25,9 @@ const frameStyle = ({ width, left, top }: PhotoFrame): CSSProperties => ({
   width: `${width}%`,
   maxWidth: 'none',
   height: 'auto',
+  // Antes de cargar no tiene alto: sin este mínimo quedaría fuera del hueco y el navegador,
+  // que espera a que se vea (loading="lazy"), no la cargaría nunca
+  minHeight: `${100 - top}%`,
   left: `${left}%`,
   top: `${top}%`,
 })
