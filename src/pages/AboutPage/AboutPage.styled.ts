@@ -19,7 +19,7 @@ export const Intro = styled.div`
   min-height: calc(var(--cell) * 4);
   margin-top: var(--cell);
   display: grid;
-  grid-template-columns: calc(var(--cell) * 4.7) calc(var(--cell) * 5.75);
+  grid-template-columns: calc(var(--cell) * 5) calc(var(--cell) * 5.75);
   justify-content: space-between;
   align-items: center;
 
