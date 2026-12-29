@@ -57,6 +57,7 @@ export const TRANSLATION = {
     TAG_2: 'tag2',
     TAG_3: 'tag3',
     STORY_TITLE: 'storyTitle',
+    STORY_CHARACTER: 'storyCharacter',
     STORY_DESC: 'storyDesc',
     STORY_QUESTION: 'storyQuestion',
     FEATURES_TITLE: 'featuresTitle',

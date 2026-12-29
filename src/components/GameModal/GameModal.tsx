@@ -78,12 +78,20 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
 
       <S.Body>
         <S.Section>
-          <GridTitle data-cell>{t(T.STORY_TITLE)}</GridTitle>
+          <S.StoryTitle>
+            <GridTitle>{t(T.STORY_TITLE)}</GridTitle>
+          </S.StoryTitle>
           <S.StoryNote data-snap="0">
-            <S.StoryPhoto>
-              <img src={DIMAS} alt="" width={700} height={686} />
-              <S.PhotoName>Dimas</S.PhotoName>
-            </S.StoryPhoto>
+            <S.StoryHead>
+              <S.StoryPhoto>
+                <img src={DIMAS} alt="" width={700} height={686} />
+                <S.PhotoName>Dimas</S.PhotoName>
+              </S.StoryPhoto>
+              <S.StoryHeading>
+                <h3>{t(T.STORY_TITLE)}</h3>
+                <span>{t(T.STORY_CHARACTER)}</span>
+              </S.StoryHeading>
+            </S.StoryHead>
             {t(T.STORY_DESC)
               .split('\n\n')
               .map((text) => (
@@ -94,7 +102,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
         </S.Section>
 
         <S.Section>
-          <GridTitle>{t(T.FEATURES_TITLE)}</GridTitle>
+          <GridTitle data-cell>{t(T.FEATURES_TITLE)}</GridTitle>
           <S.FeatureColumns data-snap-group>
             {FEATURE_COLUMNS.map((features) => (
               <S.FeatureColumn key={features[0].titleKey}>

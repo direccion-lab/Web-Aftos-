@@ -233,13 +233,60 @@ export const StoryNote = styled.div`
 
   ${media.md} {
     width: 100%;
-    padding: 46px 20px 24px;
+    padding: 26px 20px 24px;
+    transform: rotate(-0.8deg);
     font-size: 1rem;
     line-height: 1.42;
 
     &::before {
-      width: 120px;
-      height: 30px;
+      display: none;
+    }
+  }
+`
+
+// En móvil el título va dentro de la nota, junto a la foto, como la cabecera de una ficha
+export const StoryTitle = styled.div`
+  ${media.md} {
+    display: none;
+  }
+`
+
+export const StoryHead = styled.div`
+  display: contents;
+
+  ${media.md} {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 20px -34px;
+  }
+`
+
+export const StoryHeading = styled.div`
+  display: none;
+
+  ${media.md} {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: clamp(1.3rem, 7.2vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin: 10px 0;
+      border-radius: 2px;
+      background: ${({ theme }) => theme.colors.accent};
     }
   }
 `
@@ -271,14 +318,16 @@ export const StoryPhoto = styled.figure`
 
   ${media.md} {
     float: none;
-    width: min(168px, 60%);
-    margin: 0 auto 22px;
-    padding: 8px 8px 0;
-    transform: rotate(3deg);
+    flex: none;
+    width: clamp(112px, 35.4vw, 190px);
+    margin: 0;
+    padding: 7px 7px 0;
+    transform: rotate(-5deg);
 
     &::after {
-      width: 72px;
-      height: 20px;
+      top: -9px;
+      width: 62px;
+      height: 19px;
     }
   }
 `
@@ -301,8 +350,8 @@ export const PhotoName = styled.figcaption`
   }
 
   ${media.md} {
-    height: 38px;
-    font-size: 2.2rem;
+    height: 34px;
+    font-size: 2rem;
   }
 `
 
