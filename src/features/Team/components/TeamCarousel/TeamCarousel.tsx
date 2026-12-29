@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Github } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SocialIcon } from '@/components/SocialIcons/SocialIcons'
 import { TRANSLATION } from '@/i18n/translations/keys'
@@ -17,6 +17,8 @@ export interface TeamMember {
   bioKey: string
   initials: string
   image?: string
+  /** Encuadre propio de la foto, si el general (arriba y centrada) no le va bien */
+  imageStyle?: CSSProperties
   socials: TeamMemberSocial[]
 }
 
@@ -80,7 +82,12 @@ export const TeamCarousel = ({ members }: TeamCarouselProps) => {
             <S.Card key={member.id}>
               <S.Photo>
                 {member.image ? (
-                  <img src={member.image} alt={t(member.nameKey)} loading="lazy" />
+                  <img
+                    src={member.image}
+                    alt={t(member.nameKey)}
+                    loading="lazy"
+                    style={member.imageStyle}
+                  />
                 ) : (
                   <S.Initials>{member.initials}</S.Initials>
                 )}

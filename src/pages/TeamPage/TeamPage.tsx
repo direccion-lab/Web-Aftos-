@@ -54,6 +54,12 @@ const TEAM_MEMBERS: TeamMember[] = [
     bioKey: TRANSLATION.TEAM.MEMBER_8_BIO,
     initials: 'FS',
     image: rrhhImg,
+    // Más cerca y más arriba, con el aire sobre la cabeza parecido al de los demás
+    imageStyle: {
+      objectPosition: '50% 30%',
+      transform: 'scale(1.15)',
+      transformOrigin: '24% 0',
+    },
     socials: [],
   },
   {

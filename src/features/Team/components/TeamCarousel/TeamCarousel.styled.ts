@@ -70,6 +70,7 @@ export const Photo = styled.div`
   position: relative;
   flex: none;
   aspect-ratio: 1.03;
+  overflow: hidden;
   background: ${({ theme }) => theme.colors.surface};
 
   img {
