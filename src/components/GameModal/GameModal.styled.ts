@@ -26,12 +26,12 @@ export const Hero = styled.header`
     background: url(${HERO_BG}) center top / cover no-repeat;
     mask-image: linear-gradient(
       to bottom,
-      #000 34%,
-      rgba(0, 0, 0, 0.9) 42%,
-      rgba(0, 0, 0, 0.65) 52%,
-      rgba(0, 0, 0, 0.35) 62%,
-      rgba(0, 0, 0, 0.1) 74%,
-      transparent 84%
+      #000 24%,
+      rgba(0, 0, 0, 0.9) 32%,
+      rgba(0, 0, 0, 0.65) 42%,
+      rgba(0, 0, 0, 0.35) 52%,
+      rgba(0, 0, 0, 0.1) 63%,
+      transparent 73%
     );
   }
 
