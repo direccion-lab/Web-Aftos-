@@ -37,22 +37,19 @@ export const Intro = styled.div`
   }
 `
 
-// El centro del bloque de texto coincide con el de las fotos, ocupe los renglones que ocupe.
-// Se mide desde lo alto de las mayúsculas del título hasta la base del último renglón (0.728em
-// es la altura de mayúscula de Inter), sin el aire que deja el interlineado.
-// En español, el título queda en la primera fila de cuadros y el texto debajo de la línea.
+// Título y texto se apoyan en las líneas del fondo, como en un cuaderno: el título en la
+// primera, y cada cuatro renglones (de un cuarto de cuadro) uno descansa en la siguiente.
+// 0.728em es la altura de mayúscula de Inter: con ella se sabe dónde cae la base de la letra.
 export const IntroCopy = styled.div`
   --leading: max(1.5em, calc(var(--cell) * 0.25));
-  align-self: center;
-  margin-bottom: calc(var(--cell) * 0.04);
-
-  ${media.lg} {
-    margin-bottom: 0;
-  }
+  align-self: start;
 `
 
 export const IntroTitle = styled.h2`
-  margin: 0 0 calc(var(--cell) * 0.37 + 0.186em);
+  display: flex;
+  align-items: flex-end;
+  height: var(--cell);
+  margin: 0;
 
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(1.8rem, 2.4vw, 3.8rem);
@@ -62,6 +59,7 @@ export const IntroTitle = styled.h2`
   color: ${({ theme }) => theme.colors.accent};
 
   ${media.lg} {
+    height: auto;
     margin-bottom: 18px;
     line-height: 1.1;
   }
@@ -79,11 +77,12 @@ export const IntroText = styled.p`
     font-size: 1rem;
   }
 
-  &:last-child {
-    margin-bottom: calc((0.728em - var(--leading)) / 2);
+  /* La base del primer renglón, medio cuadro por debajo de la del título */
+  h2 + & {
+    margin-top: calc(var(--cell) * 0.5 - (var(--leading) + 0.728em) / 2);
 
     ${media.lg} {
-      margin-bottom: 0;
+      margin-top: 0;
     }
   }
 
