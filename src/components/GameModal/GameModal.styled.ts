@@ -14,7 +14,9 @@ export const Hero = styled.header`
   align-items: center;
   gap: 48px;
   min-height: 660px;
-  padding: 100px clamp(20px, 7.5vw, 86px) 56px;
+  /* Las líneas de la cuadrícula se cuentan desde el borde de abajo */
+  --cell: calc(100cqw / 13);
+  padding: 100px var(--cell) var(--cell);
 
   /* Se hace transparente poco a poco, sin velo de color encima, como la ilustración
      de la página principal */
@@ -66,21 +68,23 @@ export const HeroRow = styled.div`
   }
 `
 
-// Ocho cuadros del fondo: empieza en la primera línea y acaba en la novena
+// Ocho cuadros del fondo de ancho y dos de alto: el título en uno y el texto en el otro
 export const Intro = styled.div`
-  --cell: calc(100cqw / 13);
   display: flex;
   flex-direction: column;
-  gap: 20px;
   min-width: 0;
   width: calc(var(--cell) * 8);
 
   ${media.md} {
+    gap: 20px;
     width: 100%;
   }
 `
 
 export const Title = styled.h2`
+  display: flex;
+  align-items: center;
+  min-height: var(--cell);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
   font-size: clamp(1.6rem, 3vw, 2.1rem);
@@ -88,14 +92,26 @@ export const Title = styled.h2`
   line-height: 1.2;
   color: ${({ theme }) => theme.colors.accent};
   -webkit-text-stroke: 0.6px currentColor;
+
+  ${media.md} {
+    min-height: 0;
+  }
 `
 
 export const IntroText = styled.p`
+  display: flex;
+  align-items: center;
+  min-height: var(--cell);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: calc(clamp(1rem, 1.4vw, 1.12rem) - 1pt);
-  line-height: 1.4;
+  line-height: 1.2;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.md} {
+    min-height: 0;
+    line-height: 1.4;
+  }
 `
 
 export const Tags = styled.ul`
@@ -103,14 +119,16 @@ export const Tags = styled.ul`
   flex-direction: column;
   align-items: flex-end;
   flex-shrink: 0;
-  gap: 26px;
+  gap: 16px;
   margin: 0;
-  padding: 0;
+  /* La primera etiqueta queda a la altura del título */
+  padding: calc(var(--cell) / 2 - 18px) 0 0;
   list-style: none;
 
   ${media.md} {
     flex-flow: row wrap;
     gap: 10px;
+    padding: 0;
   }
 `
 

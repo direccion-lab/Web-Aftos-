@@ -87,6 +87,22 @@ export const AboutPage = () => {
     return () => window.removeEventListener('resize', onResize)
   }, [layer])
 
+  // Al pulsar fuera de los banners, se cierran. El foco se queda donde se ha pulsado
+  useEffect(() => {
+    if (layer === 'none') return
+    const onClick = ({ target }: MouseEvent) => {
+      if (!(target instanceof Element)) return
+      const inside = target.closest('[data-pillar-box], button')
+      if (inside && pillarsRef.current?.contains(inside)) return
+      // Seleccionar texto y soltar fuera no cuenta como pulsar
+      if (window.getSelection()?.toString()) return
+      setJustOpened(null)
+      setLayer('none')
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [layer])
+
   const show = (id: PillarId) => {
     focusNext.current = `close-${id}`
     setJustOpened(id)
@@ -110,7 +126,7 @@ export const AboutPage = () => {
   const closeButton = (id: PillarId) => (
     <S.CloseButton
       type="button"
-      $above={id === 'values'}
+      $middle={id === 'values'}
       data-focus={`close-${id}`}
       aria-label={t(TRANSLATION.ABOUT.CLOSE)}
       onClick={() => close(id)}
@@ -123,15 +139,15 @@ export const AboutPage = () => {
     if (current === 'values') {
       return (
         <S.Opened role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
-          {closeButton('values')}
           <S.ValuesGrid>
             {VALUES.map((value) => (
-              <S.Box key={value.titleKey} $centered>
+              <S.Box key={value.titleKey} $centered data-pillar-box>
                 <S.BoxTitle>{t(value.titleKey)}</S.BoxTitle>
                 <S.BoxText>{t(value.descKey)}</S.BoxText>
               </S.Box>
             ))}
           </S.ValuesGrid>
+          {closeButton('values')}
         </S.Opened>
       )
     }
@@ -140,7 +156,7 @@ export const AboutPage = () => {
       const grows = layer === current && justOpened === pillar.id
       return pillar.id !== 'values' && OPEN_IN[current].includes(pillar.id) ? (
         <S.Opened key={pillar.id} $side={side} role="region" aria-label={t(pillar.labelKey)}>
-          <S.Box $growFrom={grows ? side : undefined}>
+          <S.Box $growFrom={grows ? side : undefined} data-pillar-box>
             {paragraphs(t(TEXT_KEYS[pillar.id])).map((text) => (
               <S.BoxText key={text}>{text}</S.BoxText>
             ))}
