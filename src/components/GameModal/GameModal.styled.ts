@@ -58,7 +58,7 @@ export const HeroRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 32px 64px;
+  gap: 24px;
   width: 100%;
 
   ${media.md} {
@@ -66,11 +66,18 @@ export const HeroRow = styled.div`
   }
 `
 
+// Ocho cuadros del fondo: empieza en la primera línea y acaba en la novena
 export const Intro = styled.div`
+  --cell: calc(100cqw / 13);
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 680px;
+  min-width: 0;
+  width: calc(var(--cell) * 8);
+
+  ${media.md} {
+    width: 100%;
+  }
 `
 
 export const Title = styled.h2`
@@ -86,7 +93,7 @@ export const Title = styled.h2`
 export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-size: calc(clamp(1rem, 1.4vw, 1.12rem) - 1pt);
   line-height: 1.4;
   color: ${({ theme }) => theme.colors.textPrimary};
 `
