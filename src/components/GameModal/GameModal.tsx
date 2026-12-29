@@ -63,17 +63,17 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
     <Modal isOpen={isOpen} onClose={onClose} label={t(T.TITLE)} scrollRef={scrollRef}>
       <S.Hero>
         <S.GameLogo src={GAME_LOGO} alt="" />
-        <S.HeroRow>
-          <S.Intro>
-            <S.Title>{t(T.TITLE)}</S.Title>
+        <S.HeroInfo>
+          <S.Title>{t(T.TITLE)}</S.Title>
+          <S.HeroRow>
             <S.IntroText>{t(T.INTRO)}</S.IntroText>
-          </S.Intro>
-          <S.Tags>
-            {TAGS.map((tag) => (
-              <S.Tag key={tag}>{t(tag)}</S.Tag>
-            ))}
-          </S.Tags>
-        </S.HeroRow>
+            <S.Tags>
+              {TAGS.map((tag) => (
+                <S.Tag key={tag}>{t(tag)}</S.Tag>
+              ))}
+            </S.Tags>
+          </S.HeroRow>
+        </S.HeroInfo>
       </S.Hero>
 
       <S.Body>

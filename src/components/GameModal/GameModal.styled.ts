@@ -61,54 +61,57 @@ export const GameLogo = styled.img`
   }
 `
 
-export const HeroRow = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
+// El título se apoya en una línea de la cuadrícula; debajo, el texto y las etiquetas van
+// centrados en dos filas de cuadros
+export const HeroInfo = styled.div`
   width: 100%;
-
-  ${media.md} {
-    flex-direction: column;
-    gap: 18px;
-  }
-`
-
-// Cinco cuadros del fondo de ancho: el título ocupa una fila y el texto las dos siguientes
-export const Intro = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  width: calc(var(--cell) * 5);
-
-  ${media.md} {
-    gap: 10px;
-    width: 100%;
-  }
 `
 
 export const Title = styled.h2`
   display: flex;
-  align-items: center;
-  min-height: var(--cell);
+  align-items: flex-end;
+  height: var(--cell);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 400;
-  line-height: 1.2;
+  /* Con este interlineado, la base de las letras de Delius cae en el borde de abajo */
+  line-height: 0.74;
   color: ${({ theme }) => theme.colors.accent};
   -webkit-text-stroke: 0.6px currentColor;
 
   ${media.md} {
-    min-height: 0;
+    height: auto;
+    margin-bottom: 10px;
     font-size: clamp(1.3rem, 6.4cqw, 2rem);
+    line-height: 1.2;
   }
 `
 
-export const IntroText = styled.p`
-  display: flex;
-  align-items: center;
+export const HeroRow = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--cell) * 5)) auto;
+  justify-content: space-between;
+  align-content: center;
+  gap: 24px;
   min-height: calc(var(--cell) * 2);
+
+  /* Con cuadros más pequeños, el texto necesita más ancho */
+  ${media.lg} {
+    grid-template-columns: minmax(0, calc(var(--cell) * 7)) auto;
+    padding-top: 14px;
+  }
+
+  ${media.md} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-height: 0;
+    padding-top: 0;
+  }
+`
+
+// Cinco cuadros del fondo de ancho
+export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: calc(clamp(1rem, 1.4vw, 1.12rem) - 1pt);
@@ -116,20 +119,20 @@ export const IntroText = styled.p`
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.md} {
-    min-height: 0;
     font-size: 1rem;
   }
 `
 
+// El texto marca el alto: la primera etiqueta empieza donde sus letras, la última acaba en
+// su último renglón y la otra queda en el centro (5px es el aire de cada renglón)
 export const Tags = styled.ul`
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: flex-end;
-  flex-shrink: 0;
-  gap: 16px;
+  gap: 8px;
   margin: 0;
-  /* La primera etiqueta queda a la altura del título */
-  padding: calc(var(--cell) / 2 - 18px) 0 0;
+  padding: 5px 0;
   list-style: none;
 
   ${media.md} {
@@ -141,7 +144,8 @@ export const Tags = styled.ul`
 `
 
 export const Tag = styled.li`
-  padding: 6px 20px;
+  padding: 4px 20px;
+  background: ${({ theme }) => theme.colors.primary};
   border: 2px solid ${({ theme }) => theme.colors.accent};
   border-radius: 20px;
   font-family: ${({ theme }) => theme.fonts.heading};
