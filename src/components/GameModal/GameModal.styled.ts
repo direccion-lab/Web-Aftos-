@@ -198,7 +198,7 @@ export const StoryPhoto = styled.figure`
   float: right;
   width: calc(var(--cell) * 2.8);
   margin: 6px calc(var(--cell) * -1.15) 14px 34px;
-  padding: 10px 10px 38px;
+  padding: 10px 10px 0;
   background: #fff;
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
   transform: rotate(5deg);
@@ -222,8 +222,26 @@ export const StoryPhoto = styled.figure`
     float: none;
     width: min(210px, 72%);
     margin: 0 auto 28px;
-    padding-bottom: 30px;
     transform: rotate(3deg);
+  }
+`
+
+// El nombre, escrito a mano en el borde blanco de la foto
+export const PhotoName = styled.figcaption`
+  display: grid;
+  place-items: center;
+  height: 52px;
+  font-family: 'Kaushan Script', ${({ theme }) => theme.fonts.hand};
+  font-size: 2.05rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 0;
+  color: ${({ theme }) => theme.colors.primary};
+  transform: rotate(-3deg);
+
+  ${media.lg} {
+    height: 44px;
+    font-size: 1.7rem;
   }
 `
 

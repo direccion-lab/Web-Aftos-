@@ -76,7 +76,8 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
           <GridTitle data-cell>{t(T.STORY_TITLE)}</GridTitle>
           <S.StoryNote data-snap="0">
             <S.StoryPhoto>
-              <img src={DIMAS} alt="Dimas Durán" width={700} height={686} />
+              <img src={DIMAS} alt="" width={700} height={686} />
+              <S.PhotoName>DIMAS</S.PhotoName>
             </S.StoryPhoto>
             {t(T.STORY_DESC)
               .split('\n\n')
