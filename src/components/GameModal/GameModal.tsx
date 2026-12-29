@@ -27,6 +27,7 @@ interface Feature {
   Icon: LucideIcon
   titleKey: string
   descKey: string
+  order: number
 }
 
 const STEAM_URL = 'https://store.steampowered.com/app/4352080/Afesis_los_cuatro_peldaos/'
@@ -35,17 +36,21 @@ const T = TRANSLATION.GAME_MODAL
 
 const TAGS = [T.TAG_1, T.TAG_2, T.TAG_3]
 
+// En el móvil la descripción sigue al título tras dos puntos
+const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase() + text.slice(1)
+
+// `order` es el puesto en la lista del móvil.
 // Dos columnas independientes: cada tarjeta ocupa lo que necesita su texto
 const FEATURE_COLUMNS: Feature[][] = [
   [
-    { Icon: Activity, titleKey: T.CARE_TITLE, descKey: T.CARE_DESC },
-    { Icon: Wrench, titleKey: T.WORK_TITLE, descKey: T.WORK_DESC },
-    { Icon: Puzzle, titleKey: T.PUZZLES_TITLE, descKey: T.PUZZLES_DESC },
+    { Icon: Activity, titleKey: T.CARE_TITLE, descKey: T.CARE_DESC, order: 6 },
+    { Icon: Wrench, titleKey: T.WORK_TITLE, descKey: T.WORK_DESC, order: 3 },
+    { Icon: Puzzle, titleKey: T.PUZZLES_TITLE, descKey: T.PUZZLES_DESC, order: 4 },
   ],
   [
-    { Icon: MapPin, titleKey: T.EXPLORE_TITLE, descKey: T.EXPLORE_DESC },
-    { Icon: Users, titleKey: T.BONDS_TITLE, descKey: T.BONDS_DESC },
-    { Icon: Clock, titleKey: T.TIME_TITLE, descKey: T.TIME_DESC },
+    { Icon: MapPin, titleKey: T.EXPLORE_TITLE, descKey: T.EXPLORE_DESC, order: 1 },
+    { Icon: Users, titleKey: T.BONDS_TITLE, descKey: T.BONDS_DESC, order: 2 },
+    { Icon: Clock, titleKey: T.TIME_TITLE, descKey: T.TIME_DESC, order: 5 },
   ],
 ]
 
@@ -90,16 +95,16 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
 
         <S.Section>
           <GridTitle>{t(T.FEATURES_TITLE)}</GridTitle>
-          <S.FeatureColumns>
+          <S.FeatureColumns data-snap-group>
             {FEATURE_COLUMNS.map((features) => (
               <S.FeatureColumn key={features[0].titleKey}>
-                {features.map(({ Icon, titleKey, descKey }) => (
-                  <S.FeatureCard key={titleKey} data-snap="0.5" data-equal="feature">
+                {features.map(({ Icon, titleKey, descKey, order }) => (
+                  <S.FeatureCard key={titleKey} $order={order} data-snap="0.5" data-equal="feature">
                     <S.FeatureTitle>
                       <Icon size={30} strokeWidth={2} aria-hidden="true" />
                       {t(titleKey)}
                     </S.FeatureTitle>
-                    <S.FeatureDesc>{t(descKey)}</S.FeatureDesc>
+                    <S.FeatureDesc>{lowerFirst(t(descKey))}</S.FeatureDesc>
                   </S.FeatureCard>
                 ))}
               </S.FeatureColumn>

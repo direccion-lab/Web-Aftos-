@@ -1,3 +1,4 @@
+import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
 // Título dentro de una píldora amarilla ("NUESTRO EQUIPO", "CONTÁCTANOS")
@@ -15,6 +16,11 @@ export const PillTitle = styled.h2`
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 24px;
   text-align: center;
+
+  ${media.md} {
+    padding: 10px 32px;
+    font-size: clamp(1.3rem, 6.6vw, 2rem);
+  }
 `
 
 // Título amarillo con letra manuscrita ("JUEGO EN PROCESO...", "SPONSORS")

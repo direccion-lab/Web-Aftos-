@@ -24,8 +24,9 @@ export const Heading = styled.div`
     box-sizing: content-box;
   }
 
+  /* En el móvil el título va dentro de la tarjeta (CardTitle) */
   ${media.md} {
-    --cell: calc(100cqw / 6);
+    display: none;
   }
 `
 
@@ -68,6 +69,22 @@ export const InfoCard = styled.div`
   ${media.md} {
     padding: 28px 22px;
     border-radius: 26px;
+  }
+`
+
+export const CardTitle = styled.h2`
+  display: none;
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.7rem, 8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.accent};
+
+  ${media.md} {
+    display: block;
   }
 `
 

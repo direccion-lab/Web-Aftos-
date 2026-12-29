@@ -129,6 +129,13 @@ export const LangButton = styled.button`
     outline: 2px solid #fff;
     outline-offset: 2px;
   }
+
+  /* En el móvil, solo el nombre del idioma */
+  ${media.md} {
+    > :first-child {
+      display: none !important; /* la bandera lleva sus estilos en línea */
+    }
+  }
 `
 
 export const LangMenu = styled.div`
@@ -177,7 +184,7 @@ export const MenuButton = styled.button`
   height: 44px;
   align-items: center;
   justify-content: center;
-  color: ${({ theme }) => theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.accent};
   background: none;
   border: none;
   border-radius: 10px;

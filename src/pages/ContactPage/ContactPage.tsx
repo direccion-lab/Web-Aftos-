@@ -67,6 +67,7 @@ export const ContactPage = () => {
 
       <S.Grid>
         <S.InfoCard>
+          <S.CardTitle>{t(TRANSLATION.CONTACT.TITLE)}</S.CardTitle>
           <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_1)}</S.InfoText>
           <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_2)}</S.InfoText>
           <S.InfoHighlight>{t(TRANSLATION.CONTACT.INVITE)}</S.InfoHighlight>

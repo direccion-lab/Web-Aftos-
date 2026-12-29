@@ -19,7 +19,7 @@ export const Wrapper = styled.div`
   }
 
   ${media.md} {
-    --gap: 16px;
+    --gap: 12px;
     width: 100%;
   }
 `
@@ -62,7 +62,10 @@ export const Card = styled.article`
   scroll-snap-align: start;
 
   ${media.md} {
-    width: 214px;
+    /* Dos tarjetas y el principio de la tercera */
+    width: clamp(136px, 37vw, 214px);
+    border-width: 3px;
+    border-radius: 24px;
   }
 `
 
@@ -104,6 +107,14 @@ export const Role = styled.p`
   line-height: 1.2;
   text-transform: uppercase;
   text-align: center;
+
+  ${media.sm} {
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+    padding: 4px;
+    font-size: 0.62rem;
+  }
 `
 
 export const Body = styled.div`
@@ -111,6 +122,10 @@ export const Body = styled.div`
   display: flex;
   flex-direction: column;
   padding: 16px 16px 18px;
+
+  ${media.sm} {
+    padding: 12px 12px 14px;
+  }
 `
 
 export const Name = styled.h3`
@@ -120,6 +135,10 @@ export const Name = styled.h3`
   font-weight: 400;
   line-height: 1.2;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.sm} {
+    font-size: 0.95rem;
+  }
 `
 
 export const Line = styled.span`
@@ -129,6 +148,11 @@ export const Line = styled.span`
   margin: 12px 0 14px;
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 2px;
+
+  ${media.sm} {
+    width: 64px;
+    margin: 8px 0 10px;
+  }
 `
 
 export const Quote = styled.p`
@@ -137,6 +161,10 @@ export const Quote = styled.p`
   font-size: clamp(0.92rem, 0.82vw, 1.3rem);
   line-height: 1.25;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.sm} {
+    font-size: 0.82rem;
+  }
 `
 
 export const Socials = styled.div`
@@ -180,10 +208,7 @@ export const Arrow = styled.button<{ $side: 'left' | 'right' }>`
   }
 
   ${media.md} {
-    width: 40px;
-    height: 56px;
-    background: ${({ theme }) => theme.colors.overlay};
-    border-radius: 12px;
-    ${({ $side }) => ($side === 'left' ? 'left: 4px; right: auto;' : 'left: auto; right: 4px;')}
+    /* Se desliza con el dedo: la tarjeta cortada ya indica que hay más */
+    display: none;
   }
 `

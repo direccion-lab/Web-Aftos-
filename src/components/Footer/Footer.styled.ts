@@ -28,8 +28,23 @@ export const Inner = styled.div`
 
   ${media.md} {
     width: calc(100% - 40px);
-    padding: 28px 0 32px;
-    gap: 28px;
+    padding: 24px 0 28px;
+    display: grid;
+    grid-template:
+      'quote quote quote'
+      'logo social email'
+      'line line line'
+      'base base base' / auto 1fr auto;
+    align-items: center;
+    gap: 16px clamp(8px, 3vw, 24px);
+
+    &::before {
+      content: '';
+      grid-area: line;
+      height: 2px;
+      background: ${({ theme }) => theme.colors.accent};
+      border-radius: 2px;
+    }
   }
 `
 
@@ -40,9 +55,7 @@ export const TopRow = styled.div`
   gap: 24px;
 
   ${media.md} {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    display: contents;
   }
 `
 
@@ -52,6 +65,13 @@ export const Quote = styled.p`
   font-size: clamp(1.25rem, 1.35vw, 2.3rem);
   line-height: 1.15;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.md} {
+    grid-area: quote;
+    padding-right: 56px;
+    font-size: 1.15rem;
+    text-wrap: balance;
+  }
 `
 
 export const Copyright = styled.p`
@@ -61,8 +81,11 @@ export const Copyright = styled.p`
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.md} {
-    order: 2;
-    font-size: 1rem;
+    grid-area: base;
+    justify-self: start;
+    max-width: 48%;
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
 `
 
@@ -76,6 +99,10 @@ export const BottomRow = styled.div`
     flex-wrap: wrap;
     justify-content: center;
     gap: 28px 36px;
+  }
+
+  ${media.md} {
+    display: contents;
   }
 `
 
@@ -102,6 +129,14 @@ export const LogoButton = styled.button`
     width: auto;
     display: block;
   }
+
+  ${media.md} {
+    grid-area: logo;
+
+    img {
+      height: clamp(26px, 8vw, 46px);
+    }
+  }
 `
 
 export const Socials = styled.div`
@@ -112,6 +147,16 @@ export const Socials = styled.div`
   svg {
     width: clamp(23px, 1.5vw, 40px);
     height: auto;
+  }
+
+  ${media.md} {
+    grid-area: social;
+    justify-content: center;
+    gap: clamp(6px, 1.9vw, 20px);
+
+    svg {
+      width: clamp(17px, 5vw, 26px);
+    }
   }
 `
 
@@ -132,6 +177,11 @@ export const Email = styled.a`
   color: ${({ theme }) => theme.colors.textPrimary};
   text-decoration: none;
 
+  ${media.md} {
+    grid-area: email;
+    font-size: clamp(0.64rem, 3.3vw, 1rem);
+  }
+
   &:hover {
     color: ${({ theme }) => theme.colors.accent};
     text-decoration: underline;
@@ -141,6 +191,22 @@ export const Email = styled.a`
 export const LegalLinks = styled.div`
   display: flex;
   gap: clamp(10px, 1.2vw, 32px);
+
+  ${media.md} {
+    grid-area: base;
+    justify-self: end;
+    align-items: flex-start;
+    gap: clamp(8px, 3vw, 24px);
+  }
+
+  /* En ruso los nombres son más largos: van en su propia fila */
+  ${media.sm} {
+    &:lang(ru) {
+      grid-row: 5;
+      justify-self: stretch;
+      justify-content: space-between;
+    }
+  }
 `
 
 export const LegalLink = styled.button`
@@ -161,6 +227,12 @@ export const LegalLink = styled.button`
     width: clamp(27px, 1.7vw, 44px);
     height: auto;
     color: ${({ theme }) => theme.colors.accent};
+  }
+
+  ${media.md} {
+    min-width: 0;
+    font-size: 0.76rem;
+    line-height: 1.15;
   }
 
   &:hover {
@@ -188,6 +260,12 @@ export const TopButton = styled.button`
 
   ${media.xl} {
     margin-right: 0;
+  }
+
+  ${media.md} {
+    grid-area: quote;
+    justify-self: end;
+    margin-right: calc(var(--size) * -0.17);
   }
 
   &:hover {

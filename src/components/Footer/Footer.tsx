@@ -8,7 +8,7 @@ import { ROUTES } from '@/router/Routes.type'
 import * as S from './Footer.styled'
 
 export const Footer = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
@@ -52,7 +52,7 @@ export const Footer = () => {
 
           <S.Divider />
 
-          <S.LegalLinks>
+          <S.LegalLinks lang={i18n.language}>
             <S.LegalLink type="button" onClick={() => navigate(ROUTES.LEGAL_NOTICE)}>
               <Scale size={30} strokeWidth={1.6} />
               {t(TRANSLATION.FOOTER.LEGAL_NOTICE)}

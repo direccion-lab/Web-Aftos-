@@ -12,8 +12,8 @@ const heroShadeDesktop = `
 `
 const heroShadeMobile = `
   rgba(29, 50, 83, 0.97) 0%,
-  rgba(29, 50, 83, 0.92) 62%,
-  rgba(29, 50, 83, 0.25) 88%,
+  rgba(29, 50, 83, 0.95) 68%,
+  rgba(29, 50, 83, 0.25) 92%,
   rgba(29, 50, 83, 0.15) 100%
 `
 
@@ -27,8 +27,8 @@ export const CarouselWrapper = styled.section`
   background: ${({ theme }) => theme.colors.primary};
 
   @media (max-width: 768px) {
-    height: 75vh;
-    min-height: 420px;
+    height: 62vh;
+    min-height: 520px;
   }
 `
 
@@ -128,7 +128,7 @@ export const SlideContent = styled.div<{ $active: boolean }>`
 
   @media (max-width: 768px) {
     justify-content: flex-end;
-    padding: 0 24px 100px;
+    padding: 0 24px 64px;
   }
 `
 
@@ -283,7 +283,7 @@ export const Indicators = styled.div`
   gap: 10px;
 
   @media (max-width: 768px) {
-    bottom: 28px;
+    bottom: 24px;
   }
 `
 

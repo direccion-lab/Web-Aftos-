@@ -38,13 +38,13 @@ export const Hero = styled.header`
   }
 
   ${media.md} {
-    gap: 36px;
     min-height: 0;
-    padding: 76px 20px 32px;
+    padding: 158px calc(var(--cell) / 2) 28px;
+    --cell: calc(100cqw / 8);
 
     &::before {
       height: 340px;
-      background: url(${HERO_BG}) 32% top / auto 340px no-repeat;
+      background: url(${HERO_BG}) 32% top / cover no-repeat;
     }
   }
 `
@@ -54,6 +54,11 @@ export const GameLogo = styled.img`
   width: min(370px, 72%);
   height: auto;
   filter: drop-shadow(0 0 10px rgba(0, 40, 110, 0.8));
+
+  /* En el móvil basta con el título, sobre la ilustración */
+  ${media.md} {
+    display: none;
+  }
 `
 
 export const HeroRow = styled.div`
@@ -65,18 +70,19 @@ export const HeroRow = styled.div`
 
   ${media.md} {
     flex-direction: column;
+    gap: 18px;
   }
 `
 
-// Ocho cuadros del fondo de ancho y dos de alto: el título en uno y el texto en el otro
+// Cinco cuadros del fondo de ancho: el título ocupa una fila y el texto las dos siguientes
 export const Intro = styled.div`
   display: flex;
   flex-direction: column;
   min-width: 0;
-  width: calc(var(--cell) * 8);
+  width: calc(var(--cell) * 5);
 
   ${media.md} {
-    gap: 20px;
+    gap: 10px;
     width: 100%;
   }
 `
@@ -95,22 +101,23 @@ export const Title = styled.h2`
 
   ${media.md} {
     min-height: 0;
+    font-size: clamp(1.3rem, 6.4cqw, 2rem);
   }
 `
 
 export const IntroText = styled.p`
   display: flex;
   align-items: center;
-  min-height: var(--cell);
+  min-height: calc(var(--cell) * 2);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: calc(clamp(1rem, 1.4vw, 1.12rem) - 1pt);
-  line-height: 1.2;
+  line-height: 1.35;
   color: ${({ theme }) => theme.colors.textPrimary};
 
   ${media.md} {
     min-height: 0;
-    line-height: 1.4;
+    font-size: 1rem;
   }
 `
 
@@ -127,7 +134,8 @@ export const Tags = styled.ul`
 
   ${media.md} {
     flex-flow: row wrap;
-    gap: 10px;
+    gap: 6px;
+    width: 100%;
     padding: 0;
   }
 `
@@ -142,8 +150,15 @@ export const Tag = styled.li`
   white-space: nowrap;
 
   ${media.md} {
-    padding: 4px 14px;
-    font-size: 0.95rem;
+    flex: 1 1 auto;
+    padding: 4px 6px;
+    border-radius: 9px;
+    font-size: clamp(0.78rem, 3.5cqw, 0.95rem);
+    text-align: center;
+
+    &:last-child {
+      order: -1;
+    }
   }
 `
 
@@ -209,7 +224,9 @@ export const StoryNote = styled.div`
 
   ${media.md} {
     width: 100%;
-    padding: 44px 24px 28px;
+    padding: 46px 20px 24px;
+    font-size: 1rem;
+    line-height: 1.42;
 
     &::before {
       width: 120px;
@@ -245,9 +262,15 @@ export const StoryPhoto = styled.figure`
 
   ${media.md} {
     float: none;
-    width: min(210px, 72%);
-    margin: 0 auto 28px;
+    width: min(168px, 60%);
+    margin: 0 auto 22px;
+    padding: 8px 8px 0;
     transform: rotate(3deg);
+
+    &::after {
+      width: 72px;
+      height: 20px;
+    }
   }
 `
 
@@ -266,6 +289,11 @@ export const PhotoName = styled.figcaption`
   ${media.lg} {
     height: 46px;
     font-size: 2.6rem;
+  }
+
+  ${media.md} {
+    height: 38px;
+    font-size: 2.2rem;
   }
 `
 
@@ -291,9 +319,16 @@ export const FeatureColumns = styled.div`
   gap: var(--cell);
   width: 100%;
 
+  /* En el móvil, un solo recuadro con las seis características en lista */
   ${media.md} {
-    grid-template-columns: 1fr;
-    gap: calc(var(--cell) / 2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 18px;
+    background: ${({ theme }) => theme.colors.primary};
+    border: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 24px;
   }
 `
 
@@ -301,10 +336,15 @@ export const FeatureColumn = styled.div`
   display: flex;
   flex-direction: column;
   gap: calc(var(--cell) / 2);
+
+  ${media.md} {
+    display: contents;
+  }
 `
 
 // Todas miden lo mismo (useGridSnap), con los títulos alineados por filas
-export const FeatureCard = styled.article`
+// $order: su sitio en la lista del móvil
+export const FeatureCard = styled.article<{ $order: number }>`
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -319,9 +359,18 @@ export const FeatureCard = styled.article`
   }
 
   ${media.md} {
-    gap: 10px;
-    padding: 30px 20px 12px;
-    border-radius: 24px;
+    order: ${({ $order }) => $order};
+    display: block;
+    position: relative;
+    /* Aquí no se igualan los altos (useGridSnap) */
+    min-height: 0 !important;
+    padding: 0 0 0 38px;
+    border: none;
+    border-radius: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: 1rem;
+    line-height: 1.32;
+    color: ${({ theme }) => theme.colors.textPrimary};
   }
 `
 
@@ -339,6 +388,28 @@ export const FeatureTitle = styled.h4`
   svg {
     flex-shrink: 0;
   }
+
+  /* «Explora Valdejara: recorre sus calles…», todo seguido */
+  ${media.md} {
+    display: inline;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    color: inherit;
+
+    &::after {
+      content: ': ';
+    }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      color: ${({ theme }) => theme.colors.accent};
+    }
+  }
 `
 
 export const FeatureDesc = styled.p`
@@ -347,9 +418,20 @@ export const FeatureDesc = styled.p`
   font-size: clamp(1rem, 1.3vw, 1.1rem);
   line-height: 1.32;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  /* El texto llega en minúscula, para el móvil. Solo actúa cuando es un bloque */
+  &::first-letter {
+    text-transform: uppercase;
+  }
+
+  ${media.md} {
+    display: inline;
+    font-size: inherit;
+  }
 `
 
-// Empieza en una línea de la cuadrícula y ocupa una fila de cuadros, con los textos en el centro
+// Franja de lado a lado, como la de Sponsors: ocupa justo una fila de cuadros y sus líneas
+// amarillas tienen el grosor del marco de la ventana
 export const InfoRow = styled.dl`
   display: grid;
   /* Los lados miden lo mismo, así el texto de en medio queda en el centro de la ventana */
@@ -357,8 +439,13 @@ export const InfoRow = styled.dl`
   justify-items: center;
   gap: 24px 32px;
   align-content: center;
+  box-sizing: border-box;
   min-height: var(--cell);
-  margin: calc(var(--cell) / -2) 0 0;
+  margin: calc(var(--cell) * -1) calc(var(--cell) * -1) 0;
+  padding: 0 var(--cell);
+  background: ${({ theme }) => theme.colors.primary};
+  border: solid ${({ theme }) => theme.colors.accent};
+  border-width: 3px 0;
 
   > :first-child {
     justify-self: start;
@@ -370,12 +457,19 @@ export const InfoRow = styled.dl`
 
   ${media.md} {
     grid-template-columns: 1fr;
-    margin: 0;
+    justify-items: start;
+    gap: 10px;
+    min-height: calc(var(--cell) * 2);
+    margin: 0 calc(var(--cell) / -2);
+    padding: 0 calc(var(--cell) / 2);
 
-    > :first-child,
     > :last-child {
-      justify-self: center;
+      justify-self: start;
     }
+  }
+
+  ${media.xs} {
+    min-height: calc(var(--cell) * 3);
   }
 `
 
@@ -393,6 +487,21 @@ export const InfoItem = styled.div`
   dd {
     margin: 0;
     color: ${({ theme }) => theme.colors.textPrimary};
+  }
+
+  ${media.md} {
+    font-size: clamp(0.72rem, 3.55cqw, 1.05rem);
+    line-height: 1.35;
+    text-align: left;
+
+    dt,
+    dd {
+      display: inline;
+    }
+
+    dt::after {
+      content: ': ';
+    }
   }
 `
 
@@ -414,7 +523,7 @@ export const Wishlist = styled.div`
   }
 
   ${media.md} {
-    margin-top: 0;
+    gap: 10px;
   }
 `
 
@@ -446,13 +555,15 @@ export const WishlistButton = styled.a`
   }
 
   ${media.md} {
-    gap: 12px;
-    padding: 16px 18px;
-    border-radius: 22px;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 10px;
+    border-radius: 14px;
+    font-size: clamp(0.8rem, 3.75cqw, 1.3rem);
 
     svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
     }
   }
 `

@@ -166,7 +166,7 @@ export const Pillars = styled.div`
 
   ${media.md} {
     width: calc(100% - 24px);
-    padding: 24px 0;
+    padding: 24px 0 40px;
   }
 `
 
@@ -183,12 +183,14 @@ export const Layer = styled.div<{ $active: boolean; $closed: boolean; $wideOnly:
     opacity 0.25s ease,
     visibility 0s ${({ $active }) => ($active ? '0s' : '0.25s')};
 
+  /* En el móvil, las palabras van apiladas a la derecha y el banner abierto ocupa
+     el sitio de la suya: solo cuenta el alto de lo que se ve */
   ${media.md} {
-    display: ${({ $wideOnly }) => ($wideOnly ? 'none' : 'flex')};
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: center;
-    gap: 16px 8px;
+    display: ${({ $active, $wideOnly }) => ($active && !$wideOnly ? 'flex' : 'none')};
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    transform: none;
   }
 `
 
@@ -239,8 +241,14 @@ export const Word = styled.button<{ $accent: boolean }>`
   }
 
   ${media.md} {
+    flex: none;
+    align-self: flex-end;
+    padding: 0 12px;
+    font-size: clamp(2.6rem, 14.5vw, 6rem);
+    line-height: 1.05;
+
     &::before {
-      inset: -6px 0;
+      inset: 0;
       border-radius: 16px;
     }
   }
@@ -257,8 +265,8 @@ export const Opened = styled.div<{ $side?: Side }>`
   grid-column: ${({ $side }) => ($side ? 'auto' : '1 / -1')};
 
   ${media.md} {
-    flex: 1 1 100%;
-    width: auto;
+    width: 100%;
+    margin: 8px 0;
     display: flex;
     align-items: flex-start;
     gap: 6px;

@@ -124,7 +124,7 @@ export const Navbar = () => {
             aria-label={t(TRANSLATION.NAV.MENU)}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={34} /> : <Menu size={34} />}
           </S.MenuButton>
         </S.Right>
       </S.Nav>

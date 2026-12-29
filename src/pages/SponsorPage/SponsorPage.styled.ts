@@ -39,7 +39,7 @@ export const Band = styled.div`
   border-bottom: 4px solid ${({ theme }) => theme.colors.accent};
 
   ${media.md} {
-    padding: 18px 16px;
+    padding: 11px 16px;
   }
 `
 
@@ -54,6 +54,10 @@ export const SponsorLink = styled.a`
   img {
     width: min(240px, 60vw);
     height: auto;
+
+    ${media.md} {
+      width: 136px;
+    }
   }
 
   &:hover {
