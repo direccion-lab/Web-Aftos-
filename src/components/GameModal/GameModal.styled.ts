@@ -231,8 +231,8 @@ export const PhotoName = styled.figcaption`
   display: grid;
   place-items: center;
   height: 52px;
-  font-family: 'Homemade Apple', ${({ theme }) => theme.fonts.hand};
-  font-size: 1.75rem;
+  font-family: 'Reenie Beanie', ${({ theme }) => theme.fonts.hand};
+  font-size: 3.2rem;
   line-height: 1;
   -webkit-text-stroke: 0.4px currentColor;
   color: ${({ theme }) => theme.colors.primary};
@@ -240,7 +240,7 @@ export const PhotoName = styled.figcaption`
 
   ${media.lg} {
     height: 46px;
-    font-size: 1.45rem;
+    font-size: 2.6rem;
   }
 `
 
@@ -324,16 +324,33 @@ export const FeatureDesc = styled.p`
   color: ${({ theme }) => theme.colors.textPrimary};
 `
 
+// Empieza en una línea de la cuadrícula y ocupa una fila de cuadros, con los textos en el centro
 export const InfoRow = styled.dl`
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
+  /* Los lados miden lo mismo, así el texto de en medio queda en el centro de la ventana */
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
   gap: 24px 32px;
+  align-content: center;
+  min-height: var(--cell);
   margin: calc(var(--cell) / -2) 0 0;
+
+  > :first-child {
+    justify-self: start;
+  }
+
+  > :last-child {
+    justify-self: end;
+  }
 
   ${media.md} {
     grid-template-columns: 1fr;
     margin: 0;
+
+    > :first-child,
+    > :last-child {
+      justify-self: center;
+    }
   }
 `
 
@@ -359,7 +376,8 @@ export const Wishlist = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  margin-top: -28px;
+  /* El botón queda dentro de su fila de cuadros */
+  margin-top: calc(var(--cell) * -0.42);
 
   p {
     margin: 0;
