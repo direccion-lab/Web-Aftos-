@@ -64,7 +64,18 @@ export const WordText = styled.span<{ $accent: boolean; $pressed: boolean }>`
     `}
 `
 
+// Al abrirse tapa los cuadros que ocupa, de lado a lado, con azul liso para que se lea mejor.
+// Del fondo solo deja una línea vertical y una horizontal, que se cruzan abajo a la izquierda,
+// donde el texto alineado a la derecha deja más hueco (la horizontal pasa entre dos renglones)
 export const Panel = styled.div<{ $open: boolean; $rows: number }>`
+  --bleed: calc(var(--cell) * 3 - 50%);
+  margin-inline: calc(var(--bleed) * -1);
+  padding-inline: var(--bleed);
+  background:
+    linear-gradient(${({ theme }) => theme.colors.grid} 0 0) calc(var(--cell) - 1px) 0 / 2px 100%,
+    linear-gradient(${({ theme }) => theme.colors.grid} 0 0) 0 calc(100% - var(--cell) + 1px) / 100% 2px,
+    linear-gradient(${({ theme }) => theme.colors.primary} 0 0) 0 1px / 100% calc(100% - 2px);
+  background-repeat: no-repeat;
   height: ${({ $open, $rows }) => ($open ? `calc(var(--cell) * ${$rows})` : '0px')};
   overflow: hidden;
   opacity: ${({ $open }) => ($open ? 1 : 0)};
