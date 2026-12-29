@@ -1,7 +1,7 @@
 import TEXTURE from '@assets/texture-bg.webp'
 import { fadeInUp } from '@theme/animations'
 import { media } from '@theme/breakpoints'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 export const Overlay = styled.div<{ $visible: boolean }>`
   position: fixed;
@@ -92,12 +92,7 @@ export const CloseButton = styled.button`
 
 /* ---- Cuerpo con la cuadrícula y la textura de la web ---- */
 
-export const GridContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  --cell: calc(100cqw / 13);
-  gap: var(--cell);
-  padding: 0 var(--cell) 80px;
+export const gridBackdrop = css`
   background-image:
     linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
@@ -106,9 +101,21 @@ export const GridContent = styled.div`
   background-position: 0 -1px, -1px 0, 0 0;
 
   ${media.md} {
+    background-position: 0 -1px, calc(var(--cell) / 2 - 1px) 0, 0 0;
+  }
+`
+
+export const GridContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  --cell: calc(100cqw / 13);
+  gap: var(--cell);
+  padding: 0 var(--cell) 80px;
+  ${gridBackdrop}
+
+  ${media.md} {
     --cell: calc(100cqw / 8);
     padding: 0 calc(var(--cell) / 2) 44px;
-    background-position: 0 -1px, calc(var(--cell) / 2 - 1px) 0, 0 0;
   }
 `
 

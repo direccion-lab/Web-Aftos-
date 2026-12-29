@@ -12,7 +12,7 @@ import {
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '@/components/Modal/Modal'
-import { GridContent, GridTitle } from '@/components/Modal/Modal.styled'
+import { GridTitle } from '@/components/Modal/Modal.styled'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './GameModal.styled'
 import { useGridSnap } from './useGridSnap'
@@ -70,7 +70,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
         </S.HeroRow>
       </S.Hero>
 
-      <GridContent>
+      <S.Body>
         <S.Section>
           <GridTitle data-cell>{t(T.STORY_TITLE)}</GridTitle>
           <S.StoryCard data-snap="0">
@@ -125,7 +125,7 @@ export const GameModal = ({ isOpen, onClose }: GameModalProps) => {
             <Heart size={30} fill="currentColor" aria-hidden="true" />
           </S.WishlistButton>
         </S.Wishlist>
-      </GridContent>
+      </S.Body>
     </Modal>
   )
 }

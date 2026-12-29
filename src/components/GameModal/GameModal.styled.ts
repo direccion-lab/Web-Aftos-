@@ -1,10 +1,13 @@
 import HERO_BG from '@assets/game-modal-bg.webp'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
+import { GridContent, gridBackdrop } from '@/components/Modal/Modal.styled'
 
-/* ---- Cabecera: el pueblo se funde con el azul de la ficha ---- */
+/* ---- Cabecera: el pueblo se difumina y deja ver la cuadrícula y la textura ---- */
 
 export const Hero = styled.header`
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -12,28 +15,35 @@ export const Hero = styled.header`
   gap: 48px;
   min-height: 660px;
   padding: 100px clamp(20px, 7.5vw, 86px) 56px;
-  background:
-    linear-gradient(
+
+  /* Se hace transparente poco a poco, sin velo de color encima, como la ilustración
+     de la página principal */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(${HERO_BG}) center top / cover no-repeat;
+    mask-image: linear-gradient(
       to bottom,
-      rgba(29, 50, 83, 0) 30%,
-      rgba(29, 50, 83, 0.72) 62%,
-      rgba(29, 50, 83, 0.94) 88%,
-      ${({ theme }) => theme.colors.primary} 100%
-    ),
-    url(${HERO_BG}) center top / cover no-repeat;
+      #000 34%,
+      rgba(0, 0, 0, 0.9) 42%,
+      rgba(0, 0, 0, 0.65) 52%,
+      rgba(0, 0, 0, 0.35) 62%,
+      rgba(0, 0, 0, 0.1) 74%,
+      transparent 84%
+    );
+  }
 
   ${media.md} {
     gap: 36px;
     min-height: 0;
     padding: 76px 20px 32px;
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(29, 50, 83, 0) 80px,
-        rgba(29, 50, 83, 0.9) 280px,
-        ${({ theme }) => theme.colors.primary} 340px
-      ),
-      url(${HERO_BG}) 32% top / auto 340px no-repeat;
+
+    &::before {
+      height: 340px;
+      background: url(${HERO_BG}) 32% top / auto 340px no-repeat;
+    }
   }
 `
 
@@ -113,6 +123,22 @@ export const Tag = styled.li`
 `
 
 /* ---- Cuerpo ---- */
+
+// El fondo de cuadros sigue hacia arriba por detrás de la cabecera, un número entero
+// de cuadros para que las líneas no se corten. Lo que sobresale de la ventana no se ve.
+export const Body = styled(GridContent)`
+  position: relative;
+  z-index: 0;
+  background: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--cell) * -24) 0 0;
+    z-index: -1;
+    ${gridBackdrop}
+  }
+`
 
 export const Section = styled.section`
   display: flex;
