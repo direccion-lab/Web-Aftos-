@@ -260,16 +260,26 @@ export const Opened = styled.div<{ $side?: Side }>`
     flex: 1 1 100%;
     width: auto;
     display: flex;
-    align-items: flex-start;
+    flex-direction: ${({ $side }) => ($side ? 'row' : 'column')};
+    align-items: ${({ $side }) => ($side ? 'flex-start' : 'stretch')};
     gap: 6px;
   }
 `
 
-// La X queda fuera del banner, en el hueco de la derecha
-export const CloseButton = styled.button`
+// La X queda fuera del banner: en el hueco de la derecha o, en Valores, encima
+// del banner del medio
+export const CloseButton = styled.button<{ $above: boolean }>`
   position: absolute;
-  top: 0;
-  left: calc(100% + var(--cell) * 0.1);
+  ${({ $above }) =>
+    $above
+      ? css`
+          bottom: 100%;
+          left: calc(50% - var(--cell) * 0.23);
+        `
+      : css`
+          top: 0;
+          left: calc(100% + var(--cell) * 0.1);
+        `}
   display: grid;
   place-items: center;
   width: calc(var(--cell) * 0.46);
@@ -284,6 +294,7 @@ export const CloseButton = styled.button`
   ${media.md} {
     position: static;
     flex: none;
+    align-self: ${({ $above }) => ($above ? 'center' : 'auto')};
     width: 44px;
     height: 44px;
   }

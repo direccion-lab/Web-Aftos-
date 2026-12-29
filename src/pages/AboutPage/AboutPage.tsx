@@ -110,6 +110,7 @@ export const AboutPage = () => {
   const closeButton = (id: PillarId) => (
     <S.CloseButton
       type="button"
+      $above={id === 'values'}
       data-focus={`close-${id}`}
       aria-label={t(TRANSLATION.ABOUT.CLOSE)}
       onClick={() => close(id)}
@@ -122,6 +123,7 @@ export const AboutPage = () => {
     if (current === 'values') {
       return (
         <S.Opened role="region" aria-label={t(TRANSLATION.ABOUT.VALUES_EYEBROW)}>
+          {closeButton('values')}
           <S.ValuesGrid>
             {VALUES.map((value) => (
               <S.Box key={value.titleKey} $centered>
@@ -130,7 +132,6 @@ export const AboutPage = () => {
               </S.Box>
             ))}
           </S.ValuesGrid>
-          {closeButton('values')}
         </S.Opened>
       )
     }
