@@ -10,6 +10,25 @@ export interface TeamMemberSocial {
   url: string
 }
 
+/** Encuadre propio de una foto. Todo en % del hueco de la tarjeta */
+interface PhotoFrame {
+  /** Ancho de la foto: 100 la ajusta al hueco */
+  width: number
+  /** Cuánto se desplaza desde la esquina superior izquierda */
+  left: number
+  top: number
+  /** Color de relleno, si la foto no cubre el hueco */
+  background?: string
+}
+
+const frameStyle = ({ width, left, top }: PhotoFrame): CSSProperties => ({
+  width: `${width}%`,
+  maxWidth: 'none',
+  height: 'auto',
+  left: `${left}%`,
+  top: `${top}%`,
+})
+
 export interface TeamMember {
   id: string
   nameKey: string
@@ -17,8 +36,7 @@ export interface TeamMember {
   bioKey: string
   initials: string
   image?: string
-  /** Encuadre propio de la foto, si el general (arriba y centrada) no le va bien */
-  imageStyle?: CSSProperties
+  frame?: PhotoFrame
   socials: TeamMemberSocial[]
 }
 
@@ -80,13 +98,13 @@ export const TeamCarousel = ({ members }: TeamCarouselProps) => {
         <S.Track>
           {members.map((member) => (
             <S.Card key={member.id}>
-              <S.Photo>
+              <S.Photo style={{ background: member.frame?.background }}>
                 {member.image ? (
                   <img
                     src={member.image}
                     alt={t(member.nameKey)}
                     loading="lazy"
-                    style={member.imageStyle}
+                    style={member.frame && frameStyle(member.frame)}
                   />
                 ) : (
                   <S.Initials>{member.initials}</S.Initials>
