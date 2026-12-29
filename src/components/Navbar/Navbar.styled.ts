@@ -130,11 +130,15 @@ export const LangButton = styled.button`
     outline-offset: 2px;
   }
 
-  /* En el móvil, solo el nombre del idioma */
-  ${media.md} {
-    > :first-child {
-      display: none !important; /* la bandera lleva sus estilos en línea */
-    }
+  ${media.xs} {
+    gap: 7px;
+    padding: 6px 10px;
+  }
+
+  @media (max-width: 350px) {
+    gap: 5px;
+    padding: 6px 8px;
+    font-size: 0.85rem;
   }
 `
 

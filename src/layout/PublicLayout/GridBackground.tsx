@@ -8,6 +8,7 @@ import * as S from './PublicLayout.styled'
 // otra. --row-shift baja medio cuadro lo que deba quedar en mitad de una fila
 // cuando el número de filas es par.
 // Si el bloque tiene --grid-rows: free, él mismo mide cuadros enteros y no se toca su alto.
+// Los bloques con data-grid-rows, si tienen --grid-rows: snap, también acaban en una línea.
 // Los bloques con data-grid-start bajan lo justo para empezar en la línea siguiente
 // (o suben, si la anterior está a menos de un 15 % de cuadro).
 export const GridBackground = () => {
@@ -35,6 +36,11 @@ export const GridBackground = () => {
       }
       const cell = Number.parseFloat(getComputedStyle(pattern).backgroundSize)
       if (!cell) return
+      for (const block of document.querySelectorAll<HTMLElement>('[data-grid-rows]')) {
+        block.style.minHeight = ''
+        if (getComputedStyle(block).getPropertyValue('--grid-rows').trim() !== 'snap') continue
+        block.style.minHeight = `${Math.ceil(block.offsetHeight / cell - 0.05) * cell}px`
+      }
       target.style.minHeight = ''
       const free = getComputedStyle(target).getPropertyValue('--grid-rows').trim() === 'free'
       const rows = Math.ceil(target.offsetHeight / cell - 0.02)

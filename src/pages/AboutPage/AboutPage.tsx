@@ -191,7 +191,7 @@ export const AboutPage = () => {
   return (
     <S.Section>
       <S.Intro>
-        <S.IntroCopy>
+        <S.IntroCopy data-grid-rows>
           <S.IntroTitle>{t(TRANSLATION.ABOUT.ABOUT_TITLE)}</S.IntroTitle>
           <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P1)}</S.IntroText>
           <S.IntroText>{t(TRANSLATION.ABOUT.ABOUT_P2)}</S.IntroText>

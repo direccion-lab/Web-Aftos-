@@ -1,5 +1,6 @@
 import { media } from '@theme/breakpoints'
 import styled, { css, keyframes } from 'styled-components'
+import { gridText } from './gridText'
 
 export const Section = styled.div`
   --cell: calc(100cqw / 15);
@@ -31,9 +32,10 @@ export const Intro = styled.div`
   }
 
   ${media.md} {
+    --cell: calc(100cqw / 6);
     width: calc(100% - 48px);
-    gap: 32px;
-    margin: 36px 0 0;
+    gap: 0;
+    margin: 16px 0 0;
   }
 `
 
@@ -43,6 +45,13 @@ export const Intro = styled.div`
 export const IntroCopy = styled.div`
   --leading: max(1.5em, calc(var(--cell) * 0.25));
   align-self: start;
+
+  /* El título ocupa una fila de cuadros y el texto, las siguientes (GridBackground
+     redondea el alto a filas enteras) */
+  ${media.md} {
+    --grid-rows: snap;
+  }
+  ${gridText}
 `
 
 export const IntroTitle = styled.h2`
@@ -63,6 +72,12 @@ export const IntroTitle = styled.h2`
     margin-bottom: 18px;
     line-height: 1.1;
   }
+
+  ${media.md} {
+    align-items: center;
+    height: var(--cell);
+    margin-bottom: 0;
+  }
 `
 
 export const IntroText = styled.p`
@@ -75,6 +90,11 @@ export const IntroText = styled.p`
 
   ${media.lg} {
     font-size: 1rem;
+  }
+
+  ${media.md} {
+    font-size: inherit;
+    line-height: inherit;
   }
 
   /* La base del primer renglón, medio cuadro por debajo de la del título */
@@ -92,6 +112,10 @@ export const IntroText = styled.p`
     ${media.lg} {
       margin-top: 1em;
     }
+
+    ${media.md} {
+      margin-top: var(--line);
+    }
   }
 `
 
@@ -108,6 +132,17 @@ export const Photos = styled.div`
     justify-self: center;
     margin-right: 0;
     max-width: 440px;
+  }
+
+  /* De margen a margen del texto, en cinco filas de cuadros */
+  ${media.md} {
+    display: grid;
+    align-content: center;
+    position: relative;
+    left: 0.45%;
+    width: 97.3%;
+    max-width: none;
+    height: calc(var(--cell) * 5);
   }
 `
 

@@ -60,7 +60,7 @@ const SnappedPanel = ({ id, open, children }: SnappedPanelProps) => {
     const measure = () => {
       const word = body.parentElement?.previousElementSibling
       const cell = word?.getBoundingClientRect().height
-      if (cell) setRows(Math.ceil(body.offsetHeight / cell))
+      if (cell) setRows(Math.ceil(body.offsetHeight / cell - 0.05))
     }
     const observer = new ResizeObserver(measure)
     observer.observe(body)

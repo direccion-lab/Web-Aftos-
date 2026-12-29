@@ -1,5 +1,6 @@
 import { media } from '@theme/breakpoints'
 import styled, { css, keyframes } from 'styled-components'
+import { gridText } from './gridText'
 
 // Solo en móvil. Cada palabra ocupa una fila de cuadros y el texto, un número entero de
 // ellas: así lo de debajo sigue cuadrando con el fondo, esté abierto o cerrado
@@ -79,15 +80,16 @@ export const Panel = styled.div<{ $open: boolean; $rows: number }>`
 `
 
 export const PanelBody = styled.div`
-  padding: 8px 0 14px;
+  ${gridText}
+  padding-top: var(--line);
 `
 
 export const Title = styled.h3`
-  margin: 0 0 4px;
+  margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: 1.15rem;
+  font-size: 1.12em;
   font-weight: 400;
-  line-height: 1.3;
+  line-height: var(--line);
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.accent};
   -webkit-text-stroke: 0.3px currentColor;
@@ -96,15 +98,13 @@ export const Title = styled.h3`
 export const Text = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: 1rem;
-  line-height: 1.5;
   color: ${({ theme }) => theme.colors.textPrimary};
 
   & + & {
-    margin-top: 1em;
+    margin-top: var(--line);
   }
 
   & + h3 {
-    margin-top: 1.1em;
+    margin-top: var(--line);
   }
 `
