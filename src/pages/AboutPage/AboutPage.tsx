@@ -35,10 +35,11 @@ const paragraphs = (text: string) =>
     .filter(Boolean)
 
 // Fotos pegadas junto al texto. La última queda por encima de las otras dos.
+// Con sus cintas, van de una línea del fondo a la cuarta siguiente, sin pasarse.
 const SNAPSHOTS = [
-  { src: TEAM, left: 0, top: 1.9, tilt: -5 },
-  { src: DRAWING, left: 53.4, top: 6, tilt: 4 },
-  { src: STAND, left: 27.8, top: 41, tilt: -1.5 },
+  { src: TEAM, left: 0, top: 3.6, tilt: -5 },
+  { src: DRAWING, left: 53.4, top: 7.6, tilt: 4 },
+  { src: STAND, left: 27.8, top: 41.4, tilt: -1.5 },
 ]
 
 type Layer = PillarId | 'none' | 'both'
