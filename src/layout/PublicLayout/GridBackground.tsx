@@ -7,6 +7,7 @@ import * as S from './PublicLayout.styled'
 // empiece en una línea, y su alto se ajusta a cuadros enteros para que acabe en
 // otra. --row-shift baja medio cuadro lo que deba quedar en mitad de una fila
 // cuando el número de filas es par.
+// Si el bloque tiene --grid-rows: free, él mismo mide cuadros enteros y no se toca su alto.
 // Los bloques con data-grid-start bajan lo justo para empezar en la línea siguiente
 // (o suben, si la anterior está a menos de un 15 % de cuadro).
 export const GridBackground = () => {
@@ -21,6 +22,12 @@ export const GridBackground = () => {
     const target = document.querySelector<HTMLElement>('[data-grid-block]')
 
     const align = () => {
+      // Mientras se despliega un texto no se recoloca nada: acaba midiendo cuadros enteros
+      const unfolding = target
+        ?.getAnimations({ subtree: true })
+        .some((a) => a instanceof CSSTransition && a.transitionProperty === 'height')
+      if (unfolding) return
+
       const pattern = layer.firstElementChild
       if (!pattern || !target) {
         setOffset(0)
@@ -29,8 +36,9 @@ export const GridBackground = () => {
       const cell = Number.parseFloat(getComputedStyle(pattern).backgroundSize)
       if (!cell) return
       target.style.minHeight = ''
+      const free = getComputedStyle(target).getPropertyValue('--grid-rows').trim() === 'free'
       const rows = Math.ceil(target.offsetHeight / cell - 0.02)
-      target.style.minHeight = `${rows * cell}px`
+      if (!free) target.style.minHeight = `${rows * cell}px`
       target.style.setProperty('--row-shift', rows % 2 ? '0px' : `${cell / 2}px`)
       const topOf = (el: HTMLElement) =>
         el.getBoundingClientRect().top - layer.getBoundingClientRect().top

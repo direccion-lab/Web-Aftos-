@@ -7,6 +7,7 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATION } from '@/i18n/translations/keys'
 import * as S from './AboutPage.styled'
+import { type PillarItem, PillarList } from './PillarList'
 
 type PillarId = 'mission' | 'values' | 'vision'
 
@@ -177,6 +178,16 @@ export const AboutPage = () => {
     })
   }
 
+  const mobilePillars: PillarItem[] = PILLARS.map(({ id, labelKey }) => ({
+    id,
+    label: t(labelKey),
+    accent: id === 'values',
+    content:
+      id === 'values'
+        ? VALUES.map(({ titleKey, descKey }) => ({ title: t(titleKey), text: t(descKey) }))
+        : paragraphs(t(TEXT_KEYS[id])).map((text) => ({ text })),
+  }))
+
   return (
     <S.Section>
       <S.Intro>
@@ -209,7 +220,6 @@ export const AboutPage = () => {
               key={item}
               $active={active}
               $closed={item === 'none'}
-              $wideOnly={item === 'both'}
               data-active={active}
               aria-hidden={!active}
               inert={!active}
@@ -218,6 +228,7 @@ export const AboutPage = () => {
             </S.Layer>
           )
         })}
+        <PillarList items={mobilePillars} />
       </S.Pillars>
     </S.Section>
   )

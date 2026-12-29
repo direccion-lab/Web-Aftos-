@@ -14,6 +14,19 @@ export const FooterWrapper = styled.footer`
     ),
     url(${FOOTER_BG}) center top / cover no-repeat;
   background-color: ${({ theme }) => theme.colors.primary};
+
+  /* En el móvil la línea amarilla está a unos 130px: desde ahí es casi todo azul */
+  ${media.md} {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(29, 50, 83, 0.25) 0,
+        rgba(29, 50, 83, 0.6) 60px,
+        rgba(29, 50, 83, 0.94) 125px,
+        ${({ theme }) => theme.colors.primary} 165px
+      ),
+      url(${FOOTER_BG});
+  }
 `
 
 // Once cuadros de ancho, como el resto de la página: dos libres a cada lado.

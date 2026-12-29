@@ -33,7 +33,7 @@ export const Intro = styled.div`
   ${media.md} {
     width: calc(100% - 48px);
     gap: 32px;
-    margin-top: 36px;
+    margin: 36px 0 0;
   }
 `
 
@@ -165,12 +165,16 @@ export const Pillars = styled.div`
   padding: 18px 0;
 
   ${media.md} {
-    width: calc(100% - 24px);
-    padding: 24px 0 40px;
+    /* Las palabras y sus textos van en PillarList, que ya mide filas enteras */
+    --cell: calc(100cqw / 6);
+    --grid-rows: free;
+    display: block;
+    width: calc(100% - 48px);
+    padding: 0;
   }
 `
 
-export const Layer = styled.div<{ $active: boolean; $closed: boolean; $wideOnly: boolean }>`
+export const Layer = styled.div<{ $active: boolean; $closed: boolean }>`
   grid-area: 1 / 1;
   transform: ${({ $closed }) => ($closed ? 'translateY(var(--row-shift, 0px))' : 'none')};
   min-width: 0;
@@ -183,14 +187,8 @@ export const Layer = styled.div<{ $active: boolean; $closed: boolean; $wideOnly:
     opacity 0.25s ease,
     visibility 0s ${({ $active }) => ($active ? '0s' : '0.25s')};
 
-  /* En el móvil, las palabras van apiladas a la derecha y el banner abierto ocupa
-     el sitio de la suya: solo cuenta el alto de lo que se ve */
   ${media.md} {
-    display: ${({ $active, $wideOnly }) => ($active && !$wideOnly ? 'flex' : 'none')};
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    transform: none;
+    display: none;
   }
 `
 
@@ -240,18 +238,6 @@ export const Word = styled.button<{ $accent: boolean }>`
     color: ${({ theme }) => theme.colors.accent};
   }
 
-  ${media.md} {
-    flex: none;
-    align-self: flex-end;
-    padding: 0 12px;
-    font-size: clamp(2.6rem, 14.5vw, 6rem);
-    line-height: 1.05;
-
-    &::before {
-      inset: 0;
-      border-radius: 16px;
-    }
-  }
 `
 
 type Side = 'left' | 'right'
@@ -263,14 +249,6 @@ export const Opened = styled.div<{ $side?: Side }>`
   position: relative;
   min-width: 0;
   grid-column: ${({ $side }) => ($side ? 'auto' : '1 / -1')};
-
-  ${media.md} {
-    width: 100%;
-    margin: 8px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-  }
 `
 
 // La X queda fuera del banner, en el hueco de su derecha. En Valores, el del medio
@@ -288,13 +266,6 @@ export const CloseButton = styled.button<{ $middle: boolean }>`
   svg {
     width: 100%;
     height: 100%;
-  }
-
-  ${media.md} {
-    position: static;
-    flex: none;
-    width: 44px;
-    height: 44px;
   }
   background: none;
   border: none;
@@ -320,25 +291,6 @@ export const ValuesGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
-
-  /* En el móvil, las tres tarjetas se deslizan en horizontal */
-  ${media.md} {
-    height: auto;
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    > div {
-      flex: 0 0 84%;
-      scroll-snap-align: start;
-    }
-  }
 `
 
 const growRight = keyframes`
@@ -403,13 +355,6 @@ export const Box = styled.div<{ $centered?: boolean; $growFrom?: Side }>`
       justify-content: flex-start;
       padding-top: calc(var(--cell) * 0.42);
     `}
-
-  ${media.md} {
-    height: auto;
-    min-height: 0;
-    justify-content: flex-start;
-    padding: 20px 18px;
-  }
 `
 
 export const BoxTitle = styled.h3`

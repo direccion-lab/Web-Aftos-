@@ -36,7 +36,8 @@ export const Scroller = styled.div`
 
   ${media.md} {
     padding: 8px 20px 12px;
-    scroll-padding: 0 20px;
+    /* Se desliza libre, sin saltar de tarjeta en tarjeta */
+    scroll-snap-type: none;
   }
 `
 
