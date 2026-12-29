@@ -61,8 +61,8 @@ export const GameLogo = styled.img`
   }
 `
 
-// El título se apoya en una línea de la cuadrícula; debajo, el texto y las etiquetas van
-// centrados en dos filas de cuadros
+// El título se apoya en una línea de la cuadrícula; el texto y las etiquetas, en la que
+// está dos filas más abajo
 export const HeroInfo = styled.div`
   width: 100%;
 `
@@ -73,7 +73,8 @@ export const Title = styled.h2`
   height: var(--cell);
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.hand};
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  /* En español ocupa cinco cuadros de ancho, como el texto */
+  font-size: calc(var(--cell) * 0.4075);
   font-weight: 400;
   /* Con este interlineado, la base de las letras de Delius cae en el borde de abajo */
   line-height: 0.74;
@@ -92,8 +93,11 @@ export const HeroRow = styled.div`
   display: grid;
   grid-template-columns: minmax(0, calc(var(--cell) * 5)) auto;
   justify-content: space-between;
-  align-content: center;
+  align-content: end;
   gap: 24px;
+  position: relative;
+  /* El aire de debajo del último renglón */
+  top: 4px;
   min-height: calc(var(--cell) * 2);
 
   /* Con cuadros más pequeños, el texto necesita más ancho */
@@ -105,6 +109,7 @@ export const HeroRow = styled.div`
   ${media.md} {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+    top: 0;
     min-height: 0;
     padding-top: 0;
   }
