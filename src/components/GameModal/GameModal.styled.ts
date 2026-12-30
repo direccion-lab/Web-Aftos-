@@ -589,6 +589,7 @@ export const WishlistButton = styled.a`
   justify-content: center;
   gap: 16px;
   box-sizing: border-box;
+  width: calc(var(--cell) * 7);
   height: var(--cell);
   padding: 0 28px;
   background: ${({ theme }) => theme.colors.accent};
@@ -614,7 +615,6 @@ export const WishlistButton = styled.a`
 
   ${media.md} {
     gap: 10px;
-    width: 100%;
     padding: 0 10px;
     border-radius: 14px;
     font-size: clamp(0.8rem, 3.75cqw, 1.3rem);

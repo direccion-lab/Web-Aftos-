@@ -43,14 +43,19 @@ export const Frame = styled.div<{ $visible: boolean }>`
   }
 `
 
-// La cuadrícula tiene 13 cuadros de ancho en ordenador y 8 en móvil. Los textos,
-// las tarjetas y las separaciones se miden en cuadros (--cell) para que encajen.
 export const Scroll = styled.div`
-  container-type: inline-size;
   width: 100%;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: ${({ theme }) => theme.colors.accent} transparent;
+`
+
+// La cuadrícula tiene 13 cuadros de ancho en ordenador y 8 en móvil. Los textos,
+// las tarjetas y las separaciones se miden en cuadros (--cell) para que encajen.
+// Va dentro de Scroll para medir solo el hueco que deja libre la barra de desplazamiento;
+// si no, el último cuadro queda medio tapado y lo centrado se ve corrido a la izquierda.
+export const Content = styled.div`
+  container-type: inline-size;
 `
 
 export const CloseButton = styled.button`

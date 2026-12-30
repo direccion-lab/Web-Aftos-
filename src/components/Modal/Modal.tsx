@@ -57,7 +57,9 @@ export const Modal = ({ isOpen, onClose, label, scrollRef, children }: ModalProp
         >
           <X size={40} strokeWidth={3.6} />
         </S.CloseButton>
-        <S.Scroll ref={scrollRef}>{children}</S.Scroll>
+        <S.Scroll ref={scrollRef}>
+          <S.Content>{children}</S.Content>
+        </S.Scroll>
       </S.Frame>
     </S.Overlay>
   )
