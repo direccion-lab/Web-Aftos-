@@ -10,7 +10,6 @@ export interface SocialLink {
 
 // Redes del estudio, en el orden en que se muestran
 export const STUDIO_SOCIALS: SocialLink[] = [
-  { network: 'x', url: 'https://x.com/Aftos_Studio', label: 'X' },
   { network: 'instagram', url: 'https://www.instagram.com/aftos_studio', label: 'Instagram' },
   { network: 'tiktok', url: 'https://www.tiktok.com/@aftos_studio', label: 'TikTok' },
   {

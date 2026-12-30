@@ -13,9 +13,6 @@ import * as S from './ContactPage.styled'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
-// En contacto se muestran todas las redes menos X
-const CONTACT_SOCIALS = STUDIO_SOCIALS.filter(({ network }) => network !== 'x')
-
 export const ContactPage = () => {
   const { t } = useTranslation()
   const formRef = useRef<HTMLFormElement>(null)
@@ -82,7 +79,7 @@ export const ContactPage = () => {
             <S.EmailLink href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</S.EmailLink>
           </S.InfoText>
           <S.Socials>
-            {CONTACT_SOCIALS.map((social) => (
+            {STUDIO_SOCIALS.map((social) => (
               <S.SocialLink
                 key={social.network}
                 href={social.url}
