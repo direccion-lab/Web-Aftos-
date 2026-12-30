@@ -1,113 +1,123 @@
-import { fadeInUp } from '@theme/animations'
+import GAME_BG from '@assets/game-bg.webp'
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
+import { HandTitle } from '@/components/SectionTitle/SectionTitle'
 
-export const PageWrapper = styled.main`
-  width: 100%;
-  background: ${({ theme }) => theme.colors.primary};
-  padding: 40px 24px 80px;
-
-  ${media.minMd} {
-    padding: 60px 40px 100px;
-  }
+// El título se lee mejor encima de la luna
+export const Title = styled(HandTitle)`
+  text-shadow: 0 0 14px ${({ theme }) => theme.colors.primary}, 0 0 4px ${({ theme }) => theme.colors.primary};
 `
 
-export const Container = styled.div`
-  max-width: 1200px;
-  margin: 0 auto;
-`
-
-export const Header = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 40px;
-  animation: ${fadeInUp} 0.5s ease;
-
-  ${media.sm} {
-    flex-direction: column;
-    gap: 20px;
-  }
-`
-
-export const Title = styled.h1`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 0;
-`
-
-export const Filters = styled.div`
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-`
-
-export const FilterButton = styled.button<{ $active: boolean }>`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  padding: 10px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  white-space: nowrap;
-
-  background: ${({ $active, theme }) =>
-    $active ? theme.colors.accentMuted : theme.colors.divider};
-  border: 1px solid ${({ $active, theme }) =>
-    $active ? theme.colors.accent : theme.colors.borderLight};
-  color: ${({ $active, theme }) => ($active ? theme.colors.accent : theme.colors.textSecondary)};
-
-  &:hover {
-    background: ${({ $active, theme }) =>
-      $active ? theme.colors.accentMuted : theme.colors.border};
-    color: ${({ $active, theme }) => ($active ? theme.colors.accent : theme.colors.textPrimary)};
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0) scale(0.97);
-  }
-`
-
-export const GamesGrid = styled.div`
+// Ocupa una fila de la cuadrícula: el título queda en el centro y la portada
+// empieza justo en la línea de abajo
+export const Heading = styled.div`
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  max-width: 720px;
+  place-items: center;
+  height: calc(100cqw / 15);
+  text-align: center;
 
-  @media (max-width: 540px) {
-    max-width: 100%;
-    gap: 16px;
+  ${media.md} {
+    height: calc(100cqw / 6);
   }
 `
 
-export const EmptyState = styled.div`
-  grid-column: 1 / -1;
+export const Section = styled.div`
+  width: 100%;
+  padding: 24px 0 40px;
+
+  ${media.md} {
+    padding: 16px 0 32px;
+  }
+`
+
+// Se alinea arriba para que la torre y la luna no se corten en pantallas anchas.
+// Fondo con el pueblo de Afesis en azul, a sangre (de borde a borde)
+// que se va haciendo transparente abajo para fundirse con el fondo de la web
+export const Panel = styled.div`
+  position: relative;
+  isolation: isolate;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 80px 24px;
-  text-align: center;
-  gap: 12px;
+  container-type: inline-size;
+  padding: clamp(48px, 7vw, 130px) 0 clamp(90px, 9vw, 150px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(${GAME_BG}) center top / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 4%, #000 45%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+  }
+
+  ${media.md} {
+    padding: 40px 0 64px;
+
+    &::before {
+      background-size: auto 100%;
+    }
+  }
 `
 
-export const EmptyIcon = styled.span`
-  font-size: 2.5rem;
-  opacity: 0.4;
+export const CoverButton = styled.button`
+  position: relative;
+  width: min(956px, 100% - 40px);
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 4px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 36px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px rgba(251, 216, 86, 0.6);
+  }
+
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.textPrimary};
+    outline-offset: 6px;
+  }
+
+  ${media.md} {
+    width: calc(100% - 24px);
+    border-radius: 24px;
+  }
 `
 
-export const EmptyText = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 1rem;
-  color: ${({ theme }) => theme.colors.textMuted};
-  margin: 0;
+export const Cover = styled.img`
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+`
+
+export const Discover = styled.span`
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  padding: 0.18em 1.2em;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 4px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 26px;
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: clamp(1.3rem, 3vw, 2.6rem);
+  line-height: 1.3;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  white-space: nowrap;
+  transition: background 0.2s ease;
+
+  button:hover > & {
+    background: ${({ theme }) => theme.colors.surface};
+  }
+
+  ${media.md} {
+    border-width: 3px;
+    border-radius: 18px;
+  }
 `

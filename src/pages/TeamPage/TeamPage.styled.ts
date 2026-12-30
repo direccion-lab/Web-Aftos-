@@ -1,26 +1,31 @@
 import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
-export const PageWrapper = styled.main`
+export const Section = styled.div`
   width: 100%;
-  min-height: 100vh;
-  background: ${({ theme }) => theme.colors.primary};
   display: flex;
   flex-direction: column;
-  gap: 60px;
-  padding-bottom: 80px;
+  align-items: center;
+  container-type: inline-size;
+  padding: 0 0 64px;
 
-  ${media.minMd} {
-    gap: 80px;
-    padding-bottom: 100px;
+  ${media.md} {
+    padding: 0 0 48px;
   }
 `
 
-export const CarouselContainer = styled.div`
-  width: 100%;
-  padding: 0 24px;
+// El título empieza en una línea del fondo y las tarjetas en la siguiente (los
+// 8px son el margen superior del carrusel)
+export const Heading = styled.div`
+  min-height: calc(100cqw / 15 - 8px);
+  padding-bottom: 20px;
 
-  ${media.minMd} {
-    padding: 0 40px;
+  ${media.xxl} {
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+
+  ${media.md} {
+    padding-bottom: 28px;
   }
 `

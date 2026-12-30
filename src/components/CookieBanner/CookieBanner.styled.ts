@@ -1,10 +1,11 @@
 import { media } from '@theme/breakpoints'
+import { Link } from 'react-router-dom'
 import styled, { keyframes } from 'styled-components'
 
 // Colores de marca fijos: el aviso se ve igual en tema claro y oscuro
 const YELLOW = '#FFD758'
-const NAVY = '#151A2E'
-const NAVY_HOVER = '#232A4A'
+const NAVY = '#1D3253'
+const NAVY_HOVER = '#26405C'
 
 const popIn = keyframes`
   from { opacity: 0; transform: translateY(24px) scale(0.96); }
@@ -107,19 +108,33 @@ export const Button = styled.button`
   }
 `
 
-export const Cookie = styled.div`
+export const MoreLink = styled(Link)`
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+
+  &:hover {
+    color: ${NAVY_HOVER};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${NAVY};
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+`
+
+export const Cookie = styled.img`
+  display: block;
   width: 168px;
-  margin-top: 4px;
+  height: auto;
+  margin-top: 6px;
   margin-right: -6px;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
   transform-origin: 50% 60%;
   animation: ${wobble} 1.2s ease-in-out 0.5s 1;
-
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

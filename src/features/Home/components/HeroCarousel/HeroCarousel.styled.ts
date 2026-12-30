@@ -1,4 +1,21 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
+
+// Velo azul entre el vídeo y el texto. El tráiler tiene planos casi blancos,
+// así que detrás del texto tiene que ser casi opaco. Las medidas siguen la
+// posición del texto (su margen + 500px), no el ancho de la pantalla.
+const heroShadeDesktop = `
+  rgba(29, 50, 83, 0.96) 0%,
+  rgba(29, 50, 83, 0.94) calc(max(8%, 100px) + 500px),
+  rgba(29, 50, 83, 0.55) calc(max(8%, 100px) + 640px),
+  rgba(29, 50, 83, 0.1) calc(max(8%, 100px) + 860px),
+  transparent 100%
+`
+const heroShadeMobile = `
+  rgba(29, 50, 83, 0.97) 0%,
+  rgba(29, 50, 83, 0.95) 68%,
+  rgba(29, 50, 83, 0.25) 92%,
+  rgba(29, 50, 83, 0.15) 100%
+`
 
 export const CarouselWrapper = styled.section`
   position: relative;
@@ -10,8 +27,8 @@ export const CarouselWrapper = styled.section`
   background: ${({ theme }) => theme.colors.primary};
 
   @media (max-width: 768px) {
-    height: 75vh;
-    min-height: 420px;
+    height: 62vh;
+    min-height: 520px;
   }
 `
 
@@ -45,18 +62,13 @@ export const SlideImage = styled.div<{ $src: string; $active: boolean }>`
     inset: 0;
     background: linear-gradient(
       to right,
-      rgba(21, 26, 46, 0.88) 0%,
-      rgba(21, 26, 46, 0.55) 40%,
-      rgba(21, 26, 46, 0.15) 65%,
-      transparent 100%
+      ${heroShadeDesktop}
     );
 
     @media (max-width: 768px) {
       background: linear-gradient(
         to top,
-        rgba(21, 26, 46, 0.95) 0%,
-        rgba(21, 26, 46, 0.6) 50%,
-        rgba(21, 26, 46, 0.3) 100%
+        ${heroShadeMobile}
       );
     }
   }
@@ -78,18 +90,13 @@ export const SlideVideoOverlay = styled.div`
   pointer-events: none;
   background: linear-gradient(
     to right,
-    rgba(21, 26, 46, 0.88) 0%,
-    rgba(21, 26, 46, 0.55) 40%,
-    rgba(21, 26, 46, 0.15) 65%,
-    transparent 100%
+    ${heroShadeDesktop}
   );
 
   @media (max-width: 768px) {
     background: linear-gradient(
       to top,
-      rgba(21, 26, 46, 0.95) 0%,
-      rgba(21, 26, 46, 0.6) 50%,
-      rgba(21, 26, 46, 0.3) 100%
+      ${heroShadeMobile}
     );
   }
 `
@@ -116,13 +123,12 @@ export const SlideContent = styled.div<{ $active: boolean }>`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 8%;
-  max-width: 700px;
+  /* deja sitio a la flecha en pantallas medianas */
+  padding-left: max(8%, 100px);
 
   @media (max-width: 768px) {
     justify-content: flex-end;
-    padding: 0 24px 100px;
-    max-width: 100%;
+    padding: 0 24px 64px;
   }
 `
 
@@ -142,11 +148,12 @@ export const GameLogo = styled.img<{ $active: boolean }>`
 `
 
 export const SlideTitle = styled.h2<{ $active: boolean }>`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
+  font-weight: 800;
   color: #fff;
   line-height: 1.1;
+  max-width: 500px;
   margin: 0 0 16px;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
   opacity: ${({ $active }) => ($active ? 1 : 0)};
@@ -155,15 +162,14 @@ export const SlideTitle = styled.h2<{ $active: boolean }>`
 `
 
 export const SlideDescription = styled.p<{ $active: boolean }>`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 400;
-  color: ${({ theme }) => theme.colors.tertiary};
-  opacity: 0.85;
-  line-height: 1.6;
+  color: ${({ theme }) => theme.colors.textPrimary};
+  line-height: 1.5;
   margin: 0;
   max-width: 480px;
-  opacity: ${({ $active }) => ($active ? 0.85 : 0)};
+  opacity: ${({ $active }) => ($active ? 1 : 0)};
   transform: ${({ $active }) => ($active ? 'translateY(0)' : 'translateY(20px)')};
   transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
 `
@@ -188,10 +194,10 @@ export const ActionLink = styled.a`
   padding: 12px 24px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(21, 26, 46, 0.5);
+  background: rgba(29, 50, 83, 0.5);
   backdrop-filter: blur(12px);
   color: #fff;
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
+  font-family: ${({ theme }) => theme.fonts.heading};
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -207,7 +213,7 @@ export const ActionLink = styled.a`
   }
 
   &:hover {
-    background: rgba(21, 26, 46, 0.7);
+    background: rgba(29, 50, 83, 0.7);
     border-color: ${({ theme }) => theme.colors.accent}66;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
       0 0 20px ${({ theme }) => theme.colors.accentMuted};
@@ -229,45 +235,40 @@ export const ActionLink = styled.a`
   }
 `
 
+// Mismas flechas que el carrusel del equipo, centradas en el primer y el último
+// cuadro de la cuadrícula. El contorno azul las separa de los planos claros del vídeo.
 export const ArrowButton = styled.button<{ $side: 'left' | 'right' }>`
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  ${({ $side }) => ($side === 'left' ? 'left: 16px;' : 'right: 16px;')}
+  ${({ $side }) => $side}: max(8px, calc(100% / 30 - 32px));
   z-index: 5;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid ${({ theme }) => theme.colors.borderLight};
-  background: ${({ theme }) => theme.colors.overlay};
-  backdrop-filter: blur(12px);
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-size: 1.2rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 80px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.colors.textPrimary};
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  opacity: 0.6;
+  transition: color 0.2s ease;
+
+  svg {
+    filter: drop-shadow(0 0 1.5px ${({ theme }) => theme.colors.primary})
+      drop-shadow(0 0 6px ${({ theme }) => theme.colors.primary});
+  }
 
   &:hover {
-    opacity: 1;
-    border-color: ${({ theme }) => theme.colors.accentMuted};
-    color: #fff;
-    transform: translateY(-50%) scale(1.08);
+    color: ${({ theme }) => theme.colors.accent};
   }
 
-  &:active {
-    transform: translateY(-50%) scale(0.95);
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 12px;
   }
 
-  @media (min-width: 768px) {
-    width: 52px;
-    height: 52px;
-    ${({ $side }) => ($side === 'left' ? 'left: 28px;' : 'right: 28px;')}
-  }
-
-  @media (max-width: 480px) {
+  @media (max-width: 768px) {
     display: none;
   }
 `
@@ -282,7 +283,7 @@ export const Indicators = styled.div`
   gap: 10px;
 
   @media (max-width: 768px) {
-    bottom: 28px;
+    bottom: 24px;
   }
 `
 
@@ -302,27 +303,4 @@ export const Indicator = styled.button<{ $active: boolean }>`
     background: ${({ $active, theme }) =>
       $active ? theme.colors.accent : 'rgba(192, 213, 235, 0.45)'};
   }
-`
-
-export const ProgressBar = styled.div<{ $active: boolean; $duration: number }>`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  z-index: 6;
-  background: linear-gradient(
-    90deg,
-    ${({ theme }) => theme.colors.accent},
-    ${({ theme }) => theme.colors.accentSoft}
-  );
-  ${({ $active, $duration }) =>
-    $active
-      ? css`
-          width: 100%;
-          transition: width ${$duration}ms linear;
-        `
-      : css`
-          width: 0%;
-          transition: none;
-        `}
 `

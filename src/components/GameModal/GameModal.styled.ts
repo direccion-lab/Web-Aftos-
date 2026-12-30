@@ -1,501 +1,628 @@
-import { fadeIn, fadeInUp } from '@theme/animations'
+import HERO_BG from '@assets/game-modal-bg.webp'
 import { media } from '@theme/breakpoints'
-import styled, { keyframes } from 'styled-components'
+import styled, { css } from 'styled-components'
+import { GridContent, gridBackdrop } from '@/components/Modal/Modal.styled'
 
-const glitch = keyframes`
-  0%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
-  10% { clip-path: inset(10% 0 60% 0); transform: translate(-4px, 1px); }
-  20% { clip-path: inset(40% 0 30% 0); transform: translate(4px, -1px); }
-  30% { clip-path: inset(70% 0 10% 0); transform: translate(-2px, 2px); }
-  40% { clip-path: inset(20% 0 70% 0); transform: translate(3px, -2px); }
-  50% { clip-path: inset(55% 0 20% 0); transform: translate(-3px, 1px); }
-  60% { clip-path: inset(80% 0 5%  0); transform: translate(2px, -1px); }
-  70% { clip-path: inset(30% 0 50% 0); transform: translate(-4px, 2px); }
-  80% { clip-path: inset(5%  0 80% 0); transform: translate(4px, -2px); }
-  90% { clip-path: inset(60% 0 15% 0); transform: translate(-2px, 1px); }
-`
+/* ---- Cabecera: el pueblo se difumina y deja ver la cuadrícula y la textura ---- */
 
-const pulse = keyframes`
-  0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.1), 0 0 60px rgba(255,255,255,0.05); }
-  50%       { box-shadow: 0 0 40px rgba(255,255,255,0.2), 0 0 100px rgba(255,255,255,0.1); }
-`
-
-const floatDown = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(5px); }
-`
-
-const runeGlow = keyframes`
-  0%, 100% { opacity: 0.3; }
-  50%       { opacity: 1; }
-`
-
-export const Overlay = styled.div<{ $visible: boolean }>`
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  pointer-events: ${({ $visible }) => ($visible ? 'all' : 'none')};
-  transition: opacity 0.4s ease;
-`
-
-export const Modal = styled.div<{ $visible: boolean }>`
+export const Hero = styled.header`
   position: relative;
-  width: 100%;
-  max-width: 90%;
-  max-height: 70vh;
-  background: ${({ theme }) => theme.colors.primary};
-  border-radius: 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  animation: ${({ $visible }) => ($visible ? fadeInUp : 'none')} 0.4s ease;
-
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  box-shadow:
-    0 0 0 1px ${({ theme }) => theme.colors.accent}55,
-    0 32px 100px rgba(0, 0, 0, 0.7),
-    0 0 80px ${({ theme }) => theme.colors.accentMuted},
-    inset 0 1px 0 ${({ theme }) => theme.colors.accent}22;
-
-  &::-webkit-scrollbar { width: 4px; }
-  &::-webkit-scrollbar-track { background: transparent; }
-  &::-webkit-scrollbar-thumb {
-    background: ${({ theme }) => theme.colors.accent}66;
-    border-radius: 2px;
-  }
-
-  ${media.sm} {
-    max-height: 92vh;
-    border-radius: 14px;
-  }
-`
-
-export const ModalHeader = styled.div<{ $coverImage?: string }>`
-  width: 100%;
-  height: 200px;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.accent}33;
-
-  background:
-    linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%),
-    ${({ $coverImage }) => ($coverImage ? `url(${$coverImage})` : 'none')};
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      transparent 50%,
-      ${({ theme }) => theme.colors.accent}05 50%
-    );
-    background-size: 100% 4px;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  ${media.sm} {
-    height: 140px;
-  }
-`
-
-export const HeaderRunes = styled.div`
-  position: absolute;
-  inset: 0;
+  z-index: 1;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
   gap: 48px;
-  z-index: 3;
-  font-size: 2rem;
-  color: ${({ theme }) => theme.colors.accent};
+  min-height: 660px;
+  /* Las líneas de la cuadrícula se cuentan desde el borde de abajo */
+  --cell: calc(100cqw / 13);
+  padding: 100px var(--cell) var(--cell);
 
-  span {
-    animation: ${runeGlow} 2s ease-in-out infinite;
-
-    &:nth-child(2) { animation-delay: 0.4s; font-size: 2.8rem; }
-    &:nth-child(3) { animation-delay: 0.8s; }
-    &:nth-child(4) { animation-delay: 1.2s; }
-    &:nth-child(5) { animation-delay: 1.6s; }
-  }
-`
-
-export const CloseButton = styled.button`
-  position: sticky;
-  top: 16px;
-  float: right;
-  margin-right: 16px;
-  z-index: 10;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  border: 1px solid ${({ theme }) => theme.colors.accent}44;
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.textSecondary};
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.accent}22;
-    color: ${({ theme }) => theme.colors.accent};
-    border-color: ${({ theme }) => theme.colors.accent};
-    box-shadow: 0 0 12px ${({ theme }) => theme.colors.accent}44;
-  }
-`
-
-export const Content = styled.div`
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  animation: ${fadeIn} 0.5s ease backwards;
-  animation-delay: 0.1s;
-
-  ${media.sm} {
-    padding: 24px;
-    gap: 28px;
-  }
-`
-
-export const ModalTitle = styled.h2`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.accent};
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin: 0;
-  line-height: 1.2;
-  position: relative;
-
-  /* capa glitch 1 */
+  /* Se hace transparente poco a poco, sin velo de color encima, como la ilustración
+     de la página principal */
   &::before {
-    content: attr(data-text);
+    content: '';
     position: absolute;
     inset: 0;
-    color: #ff0055;
-    animation: ${glitch} 4s infinite;
-    animation-delay: 0.5s;
-    mix-blend-mode: screen;
+    z-index: -1;
+    background: url(${HERO_BG}) center top / cover no-repeat;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 24%,
+      rgba(0, 0, 0, 0.9) 32%,
+      rgba(0, 0, 0, 0.65) 42%,
+      rgba(0, 0, 0, 0.35) 52%,
+      rgba(0, 0, 0, 0.1) 63%,
+      transparent 73%
+    );
   }
 
-  &::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    color: #00eeff;
-    animation: ${glitch} 4s infinite reverse;
-    animation-delay: 1s;
-    mix-blend-mode: screen;
+  ${media.md} {
+    min-height: 0;
+    padding: 158px calc(var(--cell) / 2) 28px;
+    --cell: calc(100cqw / 8);
+
+    &::before {
+      height: 340px;
+      background: url(${HERO_BG}) 32% top / cover no-repeat;
+    }
   }
 `
 
-export const Section = styled.div`
+export const GameLogo = styled.img`
+  display: block;
+  width: min(370px, 72%);
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(0, 40, 110, 0.8));
+
+  /* En el móvil basta con el título, sobre la ilustración */
+  ${media.md} {
+    display: none;
+  }
+`
+
+// El título se apoya en una línea de la cuadrícula; el texto y las etiquetas, en la que
+// está dos filas más abajo
+export const HeroInfo = styled.div`
+  width: 100%;
+`
+
+export const Title = styled.h2`
+  display: flex;
+  align-items: flex-end;
+  height: var(--cell);
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.hand};
+  /* En español ocupa cinco cuadros de ancho, como el texto */
+  font-size: calc(var(--cell) * 0.4075);
+  font-weight: 400;
+  /* Con este interlineado, la base de las letras de Delius cae en el borde de abajo */
+  line-height: 0.74;
+  color: ${({ theme }) => theme.colors.accent};
+  -webkit-text-stroke: 0.6px currentColor;
+
+  ${media.md} {
+    height: auto;
+    margin-bottom: 10px;
+    font-size: clamp(1.3rem, 6.4cqw, 2rem);
+    line-height: 1.2;
+  }
+`
+
+export const HeroRow = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--cell) * 5)) auto;
+  justify-content: space-between;
+  align-content: end;
+  gap: 24px;
+  position: relative;
+  /* El aire de debajo del último renglón */
+  top: 4px;
+  min-height: calc(var(--cell) * 2);
+
+  /* Con cuadros más pequeños, el texto necesita más ancho */
+  ${media.lg} {
+    grid-template-columns: minmax(0, calc(var(--cell) * 7)) auto;
+    padding-top: 14px;
+  }
+
+  ${media.md} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    top: 0;
+    min-height: 0;
+    padding-top: 0;
+  }
+`
+
+// Cinco cuadros del fondo de ancho
+export const IntroText = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  /* Crece con los cuadros: así parte los renglones igual con o sin barra de desplazamiento */
+  font-size: clamp(0.95rem, calc(var(--cell) * 0.193), calc(1.12rem - 1pt));
+  line-height: 1.35;
+  color: ${({ theme }) => theme.colors.textPrimary};
+
+  ${media.md} {
+    font-size: 1rem;
+  }
+`
+
+// El texto marca el alto: la primera etiqueta empieza donde sus letras, la última acaba en
+// su último renglón y la otra queda en el centro (5px es el aire de cada renglón)
+export const Tags = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 0;
+  list-style: none;
+
+  ${media.md} {
+    flex-flow: row wrap;
+    gap: 6px;
+    width: 100%;
+    padding: 0;
+  }
 `
 
-export const SectionTitle = styled.h3`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: clamp(1rem, 2.5vw, 1.3rem);
-  font-weight: 700;
+export const Tag = styled.li`
+  padding: 4px 20px;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 2px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 20px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.05rem;
   color: ${({ theme }) => theme.colors.textPrimary};
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  white-space: nowrap;
+
+  ${media.md} {
+    flex: 1 1 auto;
+    padding: 4px 6px;
+    border-radius: 9px;
+    font-size: clamp(0.78rem, 3.5cqw, 0.95rem);
+    text-align: center;
+
+    &:last-child {
+      order: -1;
+    }
+  }
+`
+
+/* ---- Cuerpo ---- */
+
+// El fondo de cuadros sigue hacia arriba por detrás de la cabecera, un número entero
+// de cuadros para que las líneas no se corten. Lo que sobresale de la ventana no se ve.
+export const Body = styled(GridContent)`
+  position: relative;
+  z-index: 0;
+  background: none;
 
   &::before {
     content: '';
-    width: 3px;
-    height: 18px;
-    border-radius: 2px;
-    background: ${({ theme }) => theme.colors.accent};
-    box-shadow: 0 0 8px ${({ theme }) => theme.colors.accent};
+    position: absolute;
+    inset: calc(var(--cell) * -24) 0 0;
+    z-index: -1;
+    ${gridBackdrop}
   }
 `
 
-export const Text = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.88rem, 1.5vw, 0.95rem);
-  color: ${({ theme }) => theme.colors.textSecondary};
-  line-height: 1.75;
-  margin: 0;
-`
-
-export const HighlightText = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.92rem, 1.5vw, 1rem);
-  font-weight: 500;
-  color: ${({ theme }) => theme.colors.textPrimary};
-  line-height: 1.7;
-  margin: 0;
-  padding: 20px 24px;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.accent}33;
-  border-left: 3px solid ${({ theme }) => theme.colors.accent};
-  box-shadow: inset 0 0 40px ${({ theme }) => theme.colors.accent}08;
-`
-
-export const Divider = styled.div`
+export const Section = styled.section`
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+`
+
+// Cinta adhesiva amarilla, como la de las fotos de «Sobre nosotros»
+const tape = css`
+  content: '';
+  position: absolute;
+  left: 50%;
+  background: ${({ theme }) => theme.colors.accent};
+`
+
+// Nota de papel pegada con cinta. Ocupa nueve cuadros de ancho y un número entero de alto
+// (useGridSnap); la foto de Dimas sobresale por la derecha.
+export const StoryNote = styled.div`
+  position: relative;
+  width: calc(var(--cell) * 9);
+  padding: 56px calc(var(--cell) * 0.65) 40px;
+  background: #f7f0de;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  transform: rotate(-1deg);
+  font-family: ${({ theme }) => theme.fonts.hand};
+  font-size: clamp(1.08rem, 1.6vw, 1.22rem);
+  line-height: 1.5;
+  color: ${({ theme }) => theme.colors.primary};
+  -webkit-text-stroke: 0.25px currentColor;
+
+  &::before {
+    ${tape}
+    top: calc(var(--cell) * -0.14);
+    width: 170px;
+    height: 38px;
+    opacity: 0.92;
+    transform: translateX(-50%) rotate(-2deg);
+  }
+
+  p {
+    margin: 0 0 0.95em;
+  }
+
+  ${media.md} {
+    width: 100%;
+    padding: 26px 20px 24px;
+    transform: rotate(-0.8deg);
+    font-size: 1rem;
+    line-height: 1.42;
+
+    &::before {
+      display: none;
+    }
+  }
+`
+
+// En móvil el título va dentro de la nota, junto a la foto, como la cabecera de una ficha
+export const StoryTitle = styled.div`
+  ${media.md} {
+    display: none;
+  }
+`
+
+export const StoryHead = styled.div`
+  display: contents;
+
+  ${media.md} {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 20px -34px;
+  }
+`
+
+export const StoryHeading = styled.div`
+  display: none;
+
+  ${media.md} {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: clamp(1.3rem, 7.2vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin: 10px 0;
+      border-radius: 2px;
+      background: ${({ theme }) => theme.colors.accent};
+    }
+  }
+`
+
+export const StoryPhoto = styled.figure`
+  position: relative;
+  float: right;
+  width: calc(var(--cell) * 2.8);
+  margin: 6px calc(var(--cell) * -1.15) 14px 34px;
+  padding: 10px 10px 0;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: rotate(5deg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &::after {
+    ${tape}
+    top: -12px;
+    width: 92px;
+    height: 26px;
+    opacity: 0.88;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+
+  ${media.md} {
+    float: none;
+    flex: none;
+    width: clamp(112px, 35.4vw, 190px);
+    margin: -38px 0 0;
+    padding: 7px 7px 24px;
+    transform: rotate(-5deg);
+
+    &::after {
+      top: -9px;
+      width: 62px;
+      height: 19px;
+    }
+  }
+`
+
+// El nombre, escrito a mano en el borde blanco de la foto
+export const PhotoName = styled.figcaption`
+  display: grid;
+  place-items: center;
+  height: 52px;
+  font-family: 'Reenie Beanie', ${({ theme }) => theme.fonts.hand};
+  font-size: 3.2rem;
+  line-height: 1;
+  -webkit-text-stroke: 0.4px currentColor;
+  color: ${({ theme }) => theme.colors.primary};
+  transform: rotate(-3deg);
+
+  ${media.lg} {
+    height: 46px;
+    font-size: 2.6rem;
+  }
+
+  ${media.md} {
+    display: none;
+  }
+`
+
+// Subrayada con rotulador
+export const StoryQuestion = styled.strong`
+  font-size: 1.45em;
+  font-weight: 400;
+  line-height: 1.35;
+  -webkit-text-stroke: 0.8px currentColor;
+  background: linear-gradient(
+    transparent 58%,
+    ${({ theme }) => theme.colors.accent} 58%,
+    ${({ theme }) => theme.colors.accent} 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+`
+
+export const FeatureColumns = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--cell) * 5));
+  gap: var(--cell);
   width: 100%;
 
-  &::before,
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-  }
-
-  &::before {
-    background: linear-gradient(90deg, transparent, ${({ theme }) => theme.colors.accent}44);
-  }
-
-  &::after {
-    background: linear-gradient(90deg, ${({ theme }) => theme.colors.accent}44, transparent);
+  /* En el móvil, un solo recuadro con las seis características en lista */
+  ${media.md} {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 18px;
+    background: ${({ theme }) => theme.colors.primary};
+    border: 3px solid ${({ theme }) => theme.colors.accent};
+    border-radius: 24px;
   }
 `
 
-export const DividerDot = styled.span`
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.colors.accent};
-  box-shadow: 0 0 10px ${({ theme }) => theme.colors.accent},
-              0 0 20px ${({ theme }) => theme.colors.accent}88;
-  flex-shrink: 0;
-`
-
-export const FeatureGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-
-  ${media.sm} {
-    grid-template-columns: 1fr;
-  }
-`
-
-export const FeatureCard = styled.div`
+export const FeatureColumn = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.colors.surface};
-  position: relative;
-  overflow: hidden;
-  cursor: default;
-  transition: transform 0.3s ease;
+  gap: calc(var(--cell) / 2);
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    padding: 1px;
-    background: linear-gradient(
-      var(--angle, 0deg),
-      transparent 40%,
-      ${({ theme }) => theme.colors.accent}88,
-      transparent 60%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 60px;
-    background: radial-gradient(
-      circle at top left,
-      ${({ theme }) => theme.colors.accent}22,
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &:hover {
-    transform: translateY(-3px);
-
-    &::before { opacity: 1; }
-    &::after  { opacity: 1; }
+  ${media.md} {
+    display: contents;
   }
 `
 
-export const FeatureIcon = styled.span`
-  font-size: 1.4rem;
-  line-height: 1;
+// Todas miden lo mismo (useGridSnap), con los títulos alineados por filas
+// $order: su sitio en la lista del móvil
+export const FeatureCard = styled.article<{ $order: number }>`
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 38px 40px 20px;
+  background: ${({ theme }) => theme.colors.primary};
+  border: 3px solid ${({ theme }) => theme.colors.accent};
+  border-radius: 30px;
+
+  ${media.lg} {
+    gap: 14px;
+    padding: 24px 24px 14px;
+  }
+
+  ${media.md} {
+    order: ${({ $order }) => $order};
+    display: block;
+    position: relative;
+    /* Aquí no se igualan los altos (useGridSnap) */
+    min-height: 0 !important;
+    padding: 0 0 0 38px;
+    border: none;
+    border-radius: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: 1rem;
+    line-height: 1.32;
+    color: ${({ theme }) => theme.colors.textPrimary};
+  }
 `
 
 export const FeatureTitle = styled.h4`
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.accent};
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: ${({ theme }) => theme.colors.accent};
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  /* «Explora Valdejara: recorre sus calles…», todo seguido */
+  ${media.md} {
+    display: inline;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    color: inherit;
+
+    &::after {
+      content: ': ';
+    }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      color: ${({ theme }) => theme.colors.accent};
+    }
+  }
 `
 
 export const FeatureDesc = styled.p`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.colors.textMuted};
-  line-height: 1.6;
   margin: 0;
-`
-
-export const InfoRow = styled.div`
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-`
-
-export const InfoBadge = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 24px;
-  border-radius: 10px;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.accent}22;
-  flex: 1;
-  min-width: 180px;
-  transition: border-color 0.2s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.accent}55;
-  }
-`
-
-export const InfoLabel = styled.span`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accent};
-`
-
-export const InfoValue = styled.span`
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.32;
   color: ${({ theme }) => theme.colors.textPrimary};
+
+  /* El texto llega en minúscula, para el móvil. Solo actúa cuando es un bloque */
+  &::first-letter {
+    text-transform: uppercase;
+  }
+
+  ${media.md} {
+    display: inline;
+    font-size: inherit;
+  }
 `
 
-export const DownloadButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: 100%;
-  padding: 20px 32px;
-  border-radius: 14px;
-  border: none;
-  background: linear-gradient(
-    135deg,
-    ${({ theme }) => theme.colors.accent}dd,
-    ${({ theme }) => theme.colors.accent}88
-  );
-  color: ${({ theme }) => theme.colors.primary};
-  font-family: 'Rajdhani', 'Barlow Condensed', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  animation: ${pulse} 3s ease-in-out infinite;
+// Franja de lado a lado, como la de Sponsors: ocupa justo una fila de cuadros y sus líneas
+// amarillas tienen el grosor del marco de la ventana
+export const InfoRow = styled.dl`
+  display: grid;
+  /* Los lados miden lo mismo, así el texto de en medio queda en el centro de la ventana */
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
+  gap: 24px 32px;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: var(--cell);
+  margin: calc(var(--cell) * -1) calc(var(--cell) * -1) 0;
+  padding: 0 var(--cell);
+  background: ${({ theme }) => theme.colors.primary};
+  border: solid ${({ theme }) => theme.colors.accent};
+  border-width: 3px 0;
 
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-      120deg,
-      transparent,
-      rgba(255, 255, 255, 0.25),
-      transparent
-    );
-    transition: left 0.6s ease;
+  > :first-child {
+    justify-self: start;
   }
 
-  &::after {
-    content: '⟨  ⟩';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    font-size: 1.4rem;
-    color: rgba(255,255,255,0.15);
-    pointer-events: none;
-    letter-spacing: 0;
+  > :last-child {
+    justify-self: end;
   }
 
-  &:hover {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow:
-      0 0 40px ${({ theme }) => theme.colors.accent}88,
-      0 12px 40px ${({ theme }) => theme.colors.accent}44;
+  ${media.md} {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 10px;
+    min-height: calc(var(--cell) * 2);
+    margin: 0 calc(var(--cell) / -2);
+    padding: 0 calc(var(--cell) / 2);
 
-    &::before { left: 150%; }
-
-    svg {
-      animation: ${floatDown} 0.7s ease infinite;
+    > :last-child {
+      justify-self: start;
     }
   }
 
-  &:active {
-    transform: translateY(0) scale(0.99);
+  ${media.xs} {
+    min-height: calc(var(--cell) * 3);
   }
+`
+
+export const InfoItem = styled.div`
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.12rem;
+  line-height: 1.5;
+  text-align: center;
+
+  dt {
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+
+  dd {
+    margin: 0;
+    color: ${({ theme }) => theme.colors.textPrimary};
+  }
+
+  ${media.md} {
+    font-size: clamp(0.72rem, 3.55cqw, 1.05rem);
+    line-height: 1.35;
+    text-align: left;
+
+    dt,
+    dd {
+      display: inline;
+    }
+
+    dt::after {
+      content: ': ';
+    }
+  }
+`
+
+export const Wishlist = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* La frase ocupa una fila de cuadros y el botón la siguiente, de línea a línea */
+  margin-top: calc(var(--cell) * -1);
+
+  p {
+    display: flex;
+    align-items: center;
+    height: var(--cell);
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.heading};
+    font-size: clamp(0.85rem, 4.8cqw, 1.15rem);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    color: ${({ theme }) => theme.colors.accent};
+  }
+`
+
+export const WishlistButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: calc(var(--cell) * 7);
+  height: var(--cell);
+  padding: 0 28px;
+  background: ${({ theme }) => theme.colors.accent};
+  border-radius: 30px;
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: clamp(1.05rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.primary};
+  transition: background 0.2s ease, transform 0.2s ease;
 
   svg {
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,0.5));
+    flex-shrink: 0;
   }
 
-  span {
-    position: relative;
-    z-index: 1;
+  &:hover {
+    background: ${({ theme }) => theme.colors.accentHover};
+    transform: translateY(-3px);
+  }
+
+  ${media.md} {
+    gap: 10px;
+    padding: 0 10px;
+    border-radius: 14px;
+    font-size: clamp(0.8rem, 3.75cqw, 1.3rem);
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
   }
 `

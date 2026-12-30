@@ -1,8 +1,9 @@
+import COOKIE from '@assets/cookie.webp'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TRANSLATION } from '@/i18n/translations/keys'
+import { ROUTES } from '@/router/Routes.type'
 import * as S from './CookieBanner.styled'
-import { CookieIllustration } from './CookieIllustration'
 import {
   type CookieConsent,
   getCookieConsent,
@@ -27,7 +28,10 @@ export const CookieBanner = () => {
     <S.Wrapper aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-text">
       <S.Bubble>
         <S.Title id="cookie-banner-title">{t(TRANSLATION.COOKIES.TITLE)}</S.Title>
-        <S.Text id="cookie-banner-text">{t(TRANSLATION.COOKIES.TEXT)}</S.Text>
+        <S.Text id="cookie-banner-text">
+          {t(TRANSLATION.COOKIES.TEXT)}{' '}
+          <S.MoreLink to={ROUTES.COOKIES}>{t(TRANSLATION.COOKIES.MORE)}</S.MoreLink>
+        </S.Text>
         <S.Actions>
           <S.Button type="button" onClick={() => choose('accepted')}>
             {t(TRANSLATION.COOKIES.ACCEPT)}
@@ -37,9 +41,7 @@ export const CookieBanner = () => {
           </S.Button>
         </S.Actions>
       </S.Bubble>
-      <S.Cookie>
-        <CookieIllustration />
-      </S.Cookie>
+      <S.Cookie src={COOKIE} alt="" width={206} height={161} />
     </S.Wrapper>
   )
 }

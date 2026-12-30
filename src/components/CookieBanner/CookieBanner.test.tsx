@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeAll, describe, expect, it } from 'vitest'
 import i18n from '@/i18n/config'
 import { CookieBanner } from './CookieBanner'
@@ -8,7 +9,9 @@ import { getCookieConsent, openCookieSettings } from './cookieConsent'
 const renderBanner = () =>
   render(
     <I18nextProvider i18n={i18n}>
-      <CookieBanner />
+      <MemoryRouter>
+        <CookieBanner />
+      </MemoryRouter>
     </I18nextProvider>
   )
 
@@ -31,7 +34,15 @@ describe('CookieBanner', () => {
     expect(getCookieConsent()).toBe('rejected')
   })
 
-  it('no sale si ya se eligió, y vuelve con "Configurar cookies"', () => {
+  it('enlaza a la política de cookies', () => {
+    renderBanner()
+    expect(screen.getByRole('link', { name: 'Más información' })).toHaveAttribute(
+      'href',
+      '/cookies'
+    )
+  })
+
+  it('no sale si ya se eligió, y vuelve con "Cambiar mi elección"', () => {
     renderBanner()
     fireEvent.click(screen.getByRole('button', { name: 'Ñam, acepto' }))
     expect(getCookieConsent()).toBe('accepted')

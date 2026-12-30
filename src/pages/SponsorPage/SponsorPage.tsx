@@ -1,60 +1,39 @@
-import { SponsorCard, type SponsorData } from '@features/index'
-import { Mail } from 'lucide-react'
+import methosLogo from '@assets/logo-methos.svg'
 import { useTranslation } from 'react-i18next'
-import { CTABanner } from '@/components/CTABanner/CTABanner'
-import { HeroSection } from '@/components/HeroSection/HeroSection'
 import { TRANSLATION } from '@/i18n/translations/keys'
-import { SECTION_IDS } from '@/router/Routes.type'
 import * as S from './SponsorPage.styled'
 
-const SPONSORS: SponsorData[] = [
+// Para añadir un sponsor, copia una entrada y pon su logo en `logo`.
+const SPONSORS = [
   {
     id: 'fundacion-methos',
     name: 'Fundación Methos',
-    initials: 'FM',
+    logo: methosLogo,
     websiteUrl: 'https://fundacion-methos.es',
   },
 ]
-
-const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
 
 export const SponsorPage = () => {
   const { t } = useTranslation()
 
   return (
-    <S.PageWrapper>
-      <HeroSection
-        eyebrowKey={TRANSLATION.SPONSORS.EYEBROW}
-        titleKey={TRANSLATION.SPONSORS.PAGE_TITLE}
-        subtitleKey={TRANSLATION.SPONSORS.SUBTITLE}
-      />
-
-      <S.GridSection>
-        <S.GridHeader>
-          <S.GridTitle>{t(TRANSLATION.SPONSORS.GRID_TITLE)}</S.GridTitle>
-        </S.GridHeader>
-        <S.SponsorGrid>
-          {SPONSORS.map((sponsor, index) => (
-            <SponsorCard key={sponsor.id} sponsor={sponsor} index={index} />
-          ))}
-        </S.SponsorGrid>
-      </S.GridSection>
-
-      <S.CTAWrapper>
-        <CTABanner
-          eyebrowKey={TRANSLATION.SPONSORS.CTA_EYEBROW}
-          titleKey={TRANSLATION.SPONSORS.CTA_TITLE}
-          descriptionKey={TRANSLATION.SPONSORS.CTA_DESCRIPTION}
-          ctaLabelKey={TRANSLATION.SPONSORS.CTA_BUTTON}
-          icon={<Mail size={16} />}
-          onCTAClick={() => scrollToSection(SECTION_IDS.CONTACT)}
-        />
-      </S.CTAWrapper>
-    </S.PageWrapper>
+    <S.Section>
+      <S.Heading data-grid-start>
+        <S.Title>{t(TRANSLATION.SPONSORS.PAGE_TITLE)}</S.Title>
+      </S.Heading>
+      <S.Band>
+        {SPONSORS.map((sponsor) => (
+          <S.SponsorLink
+            key={sponsor.id}
+            href={sponsor.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={sponsor.name}
+          >
+            <img src={sponsor.logo} alt="" />
+          </S.SponsorLink>
+        ))}
+      </S.Band>
+    </S.Section>
   )
 }

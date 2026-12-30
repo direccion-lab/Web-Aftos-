@@ -2,11 +2,19 @@ import emailjs from '@emailjs/browser'
 import { CheckCircle, Send, XCircle } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { PillTitle } from '@/components/SectionTitle/SectionTitle'
+import { SocialIcon, STUDIO_EMAIL, STUDIO_SOCIALS } from '@/components/SocialIcons/SocialIcons'
+import { COMPANY } from '@/constants/Company.constants'
 import { EMAILJS_CONFIG } from '@/constants/EmailJS.constants'
 import { TRANSLATION } from '@/i18n/translations/keys'
+import { ROUTES } from '@/router/Routes.type'
 import * as S from './ContactPage.styled'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
+
+// En contacto se muestran todas las redes menos X
+const CONTACT_SOCIALS = STUDIO_SOCIALS.filter(({ network }) => network !== 'x')
 
 export const ContactPage = () => {
   const { t } = useTranslation()
@@ -58,18 +66,37 @@ export const ContactPage = () => {
   }
 
   return (
-    <S.PageWrapper>
-      <S.HeroArea>
-        <S.HeroDecoration />
-        <S.Eyebrow>
-          <S.EyebrowDot />
-          {t(TRANSLATION.CONTACT.EYEBROW)}
-        </S.Eyebrow>
-        <S.Title>{t(TRANSLATION.CONTACT.TITLE)}</S.Title>
-        <S.Subtitle>{t(TRANSLATION.CONTACT.SUBTITLE)}</S.Subtitle>
-      </S.HeroArea>
+    <S.Section>
+      <S.Heading data-grid-start>
+        <PillTitle>{t(TRANSLATION.CONTACT.TITLE)}</PillTitle>
+      </S.Heading>
 
-      <S.FormSection>
+      <S.Grid>
+        <S.InfoCard>
+          <S.CardTitle>{t(TRANSLATION.CONTACT.TITLE)}</S.CardTitle>
+          <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_1)}</S.InfoText>
+          <S.InfoText>{t(TRANSLATION.CONTACT.INTRO_2)}</S.InfoText>
+          <S.InfoHighlight>{t(TRANSLATION.CONTACT.INVITE)}</S.InfoHighlight>
+          <S.InfoText>
+            {t(TRANSLATION.CONTACT.EMAIL_LABEL)}:{' '}
+            <S.EmailLink href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</S.EmailLink>
+          </S.InfoText>
+          <S.Socials>
+            {CONTACT_SOCIALS.map((social) => (
+              <S.SocialLink
+                key={social.network}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+              >
+                <SocialIcon network={social.network} size={32} />
+              </S.SocialLink>
+            ))}
+          </S.Socials>
+          <S.InfoText>{t(TRANSLATION.CONTACT.FOLLOW)}</S.InfoText>
+        </S.InfoCard>
+
         <S.FormCard ref={formRef} onSubmit={handleSubmit}>
           <S.FormRow>
             <S.FieldGroup>
@@ -121,7 +148,7 @@ export const ContactPage = () => {
             </S.Select>
           </S.FieldGroup>
 
-          <S.FieldGroup>
+          <S.FieldGroup $grow>
             <S.Label htmlFor="contact-message">{t(TRANSLATION.CONTACT.LABEL_MESSAGE)}</S.Label>
             <S.Textarea
               id="contact-message"
@@ -152,12 +179,19 @@ export const ContactPage = () => {
             </S.FeedbackToast>
           )}
 
+          <S.PrivacyNote>
+            {t(TRANSLATION.CONTACT.PRIVACY_NOTE, COMPANY)}{' '}
+            <Link to={ROUTES.PRIVACY} preventScrollReset>
+              {t(TRANSLATION.CONTACT.PRIVACY_LINK)}
+            </Link>
+          </S.PrivacyNote>
+
           <S.SubmitButton type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? <S.Spinner /> : <Send size={16} />}
+            {status === 'sending' ? <S.Spinner /> : <Send size={20} />}
             {status === 'sending' ? t(TRANSLATION.CONTACT.SENDING) : t(TRANSLATION.CONTACT.SUBMIT)}
           </S.SubmitButton>
         </S.FormCard>
-      </S.FormSection>
-    </S.PageWrapper>
+      </S.Grid>
+    </S.Section>
   )
 }

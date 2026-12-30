@@ -1,23 +1,39 @@
+import TEXTURE from '@assets/texture-bg.webp'
+import { media } from '@theme/breakpoints'
 import styled from 'styled-components'
 
-export const SectionBackground = styled.section`
+export const SectionBackground = styled.div`
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  min-height: 100vh; 
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; 
-  background-repeat: no-repeat;
-  background-color: #0b0d17; 
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(11, 13, 23, 0.4) 100%);
-    pointer-events: none;
-}
+  background-color: ${({ theme }) => theme.colors.primary};
+`
+
+// Capa aparte para poder medir los cuadros según el ancho real de la página
+export const GridLayer = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: inline-size;
+  pointer-events: none;
+`
+
+// Cuadrícula de la plantilla: 15 cuadros de ancho, y 6 en móvil. La textura (texture-bg.webp) son las manchas de la plantilla, con
+// transparencia, y se repite sin que se note la unión.
+export const GridPattern = styled.div`
+  --cell: calc(100cqw / 15);
+  height: 100%;
+  background-image:
+    linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
+    linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
+    url("${TEXTURE}");
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1440px 840px;
+  background-position-x: 0, -1px, 0;
+
+  ${media.md} {
+    --cell: calc(100cqw / 6);
+  }
 `

@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -28,7 +29,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
   const { t } = useTranslation()
   const [current, setCurrent] = useState(0)
   const [direction, setDirection] = useState<'left' | 'right'>('right')
-  const [progressActive, setProgressActive] = useState(true)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const total = slides.length
@@ -38,10 +38,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       if (index === current) return
       setDirection(dir ?? (index > current ? 'right' : 'left'))
       setCurrent(index)
-      setProgressActive(false)
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => setProgressActive(true))
-      })
     },
     [current]
   )
@@ -61,10 +57,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [autoAdvanceMs, next])
-
-  useEffect(() => {
-    setProgressActive(true)
-  }, [])
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -131,10 +123,10 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
       <S.BottomVignette />
 
       <S.ArrowButton $side="left" onClick={prev} aria-label="Previous slide">
-        ‹
+        <ChevronLeft size={56} strokeWidth={2.5} />
       </S.ArrowButton>
       <S.ArrowButton $side="right" onClick={next} aria-label="Next slide">
-        ›
+        <ChevronRight size={56} strokeWidth={2.5} />
       </S.ArrowButton>
 
       <S.Indicators>
@@ -147,8 +139,6 @@ export const HeroCarousel = ({ slides, autoAdvanceMs = 7000 }: HeroCarouselProps
           />
         ))}
       </S.Indicators>
-
-      {autoAdvanceMs > 0 && <S.ProgressBar $active={progressActive} $duration={autoAdvanceMs} />}
     </S.CarouselWrapper>
   )
 }
