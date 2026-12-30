@@ -566,21 +566,20 @@ export const Wishlist = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  /* El botón queda dentro de su fila de cuadros */
-  margin-top: calc(var(--cell) * -0.42);
+  /* La frase ocupa una fila de cuadros y el botón la siguiente, de línea a línea */
+  margin-top: calc(var(--cell) * -1);
 
   p {
+    display: flex;
+    align-items: center;
+    height: var(--cell);
     margin: 0;
     font-family: ${({ theme }) => theme.fonts.heading};
-    font-size: 1.15rem;
+    font-size: clamp(0.85rem, 4.8cqw, 1.15rem);
     font-weight: 700;
     text-align: center;
+    line-height: 1.2;
     color: ${({ theme }) => theme.colors.accent};
-  }
-
-  ${media.md} {
-    gap: 10px;
   }
 `
 
@@ -589,7 +588,9 @@ export const WishlistButton = styled.a`
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 22px 28px;
+  box-sizing: border-box;
+  height: var(--cell);
+  padding: 0 28px;
   background: ${({ theme }) => theme.colors.accent};
   border-radius: 30px;
   font-family: ${({ theme }) => theme.fonts.heading};
@@ -614,7 +615,7 @@ export const WishlistButton = styled.a`
   ${media.md} {
     gap: 10px;
     width: 100%;
-    padding: 14px 10px;
+    padding: 0 10px;
     border-radius: 14px;
     font-size: clamp(0.8rem, 3.75cqw, 1.3rem);
 
