@@ -114,8 +114,7 @@ export const EmailLink = styled.a`
 
 export const Socials = styled.div`
   display: flex;
-  justify-content: space-around;
-  gap: 16px;
+  gap: 22px;
   padding: 2px 0;
 `
 
