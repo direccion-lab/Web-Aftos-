@@ -119,7 +119,8 @@ export const HeroRow = styled.div`
 export const IntroText = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: calc(clamp(1rem, 1.4vw, 1.12rem) - 1pt);
+  /* Crece con los cuadros: así parte los renglones igual con o sin barra de desplazamiento */
+  font-size: clamp(0.95rem, calc(var(--cell) * 0.193), calc(1.12rem - 1pt));
   line-height: 1.35;
   color: ${({ theme }) => theme.colors.textPrimary};
 
