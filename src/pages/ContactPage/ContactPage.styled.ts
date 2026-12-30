@@ -238,7 +238,8 @@ export const Select = styled.select`
 export const Textarea = styled.textarea`
   ${fieldStyles}
   flex: 1 1 auto;
-  min-height: 100px;
+  /* En ordenador, lo justo para que la tarjeta no pase de su línea de la cuadrícula */
+  min-height: 66px;
   resize: vertical;
   font-family: ${({ theme }) => theme.fonts.heading};
   background: ${({ theme }) => theme.colors.primary};
@@ -250,6 +251,24 @@ export const Textarea = styled.textarea`
 
   &:focus-visible {
     box-shadow: 0 0 0 3px rgba(29, 50, 83, 0.35);
+  }
+
+  ${media.lg} {
+    min-height: 100px;
+  }
+`
+
+export const PrivacyNote = styled.p`
+  margin: 0;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: ${({ theme }) => theme.colors.primary};
+
+  a {
+    font-weight: 600;
+    color: inherit;
+    text-decoration: underline;
   }
 `
 

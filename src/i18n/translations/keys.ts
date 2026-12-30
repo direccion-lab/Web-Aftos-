@@ -142,6 +142,8 @@ export const TRANSLATION = {
     SUBJECT_OTHER: 'subjectOther',
     SUBMIT: 'submit',
     SENDING: 'sending',
+    PRIVACY_NOTE: 'privacyNote',
+    PRIVACY_LINK: 'privacyLink',
     SUCCESS: 'success',
     ERROR: 'error',
     INTRO_1: 'intro1',

@@ -2,10 +2,13 @@ import emailjs from '@emailjs/browser'
 import { CheckCircle, Send, XCircle } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { PillTitle } from '@/components/SectionTitle/SectionTitle'
 import { SocialIcon, STUDIO_EMAIL, STUDIO_SOCIALS } from '@/components/SocialIcons/SocialIcons'
+import { COMPANY } from '@/constants/Company.constants'
 import { EMAILJS_CONFIG } from '@/constants/EmailJS.constants'
 import { TRANSLATION } from '@/i18n/translations/keys'
+import { ROUTES } from '@/router/Routes.type'
 import * as S from './ContactPage.styled'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
@@ -175,6 +178,13 @@ export const ContactPage = () => {
               <S.FeedbackText>{t(TRANSLATION.CONTACT.ERROR)}</S.FeedbackText>
             </S.FeedbackToast>
           )}
+
+          <S.PrivacyNote>
+            {t(TRANSLATION.CONTACT.PRIVACY_NOTE, COMPANY)}{' '}
+            <Link to={ROUTES.PRIVACY} preventScrollReset>
+              {t(TRANSLATION.CONTACT.PRIVACY_LINK)}
+            </Link>
+          </S.PrivacyNote>
 
           <S.SubmitButton type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? <S.Spinner /> : <Send size={20} />}

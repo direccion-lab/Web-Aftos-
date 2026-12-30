@@ -40,7 +40,18 @@ export const Paragraph = styled.p`
   }
 `
 
-/* ---- Política de cookies ---- */
+export const List = styled.ul`
+  margin: 0.8em 0 0;
+  padding-left: 1.3em;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: ${({ theme }) => theme.colors.textPrimary};
+
+  li::marker {
+    color: ${({ theme }) => theme.colors.accent};
+  }
+`
 
 export const Subheading = styled.h3`
   margin: 32px 0 14px;
@@ -48,7 +59,13 @@ export const Subheading = styled.h3`
   font-size: 1.4rem;
   font-weight: 400;
   color: ${({ theme }) => theme.colors.accent};
+
+  &:first-child {
+    margin-top: 0;
+  }
 `
+
+/* ---- Política de cookies ---- */
 
 export const TableWrapper = styled.div`
   overflow-x: auto;
