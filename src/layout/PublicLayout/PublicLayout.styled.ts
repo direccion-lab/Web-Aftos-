@@ -30,7 +30,7 @@ export const GridPattern = styled.div`
     linear-gradient(${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     linear-gradient(90deg, ${({ theme }) => theme.colors.grid} 2px, transparent 2px),
     url("${TEXTURE}");
-  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1920px 1120px;
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), 1440px 840px;
   background-position-x: 0, -1px, 0;
 
   ${media.md} {
